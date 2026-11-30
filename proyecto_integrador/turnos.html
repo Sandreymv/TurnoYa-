@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#15153F">
   <link rel="icon" type="image/webp" href="img/logo-icono.webp">
   <title>Turnos en vivo | TurnoYa</title>
-  <!-- Aplica antes de pintar las preferencias de accesibilidad guardadas (tamaño de texto y contraste) -->
-  <script>(function(){var h=document.documentElement;try{var t=localStorage.getItem("ty-texto");if(t)h.setAttribute("data-texto",t);if(localStorage.getItem("ty-contraste")==="1")h.setAttribute("data-contraste","alto");}catch(e){}})();</script>
+  <!-- Aplica antes de pintar las preferencias de accesibilidad guardadas (texto, contraste, enlaces, espaciado y letra) -->
+  <script>(function(){var h=document.documentElement;try{var t=localStorage.getItem("ty-texto");if(t&&t!=="0")h.setAttribute("data-texto",t);var o={"ty-contraste":["data-contraste","alto"],"ty-enlaces":["data-enlaces","subrayados"],"ty-espaciado":["data-espaciado","amplio"],"ty-fuente":["data-fuente","legible"]};for(var k in o)if(localStorage.getItem(k)==="1")h.setAttribute(o[k][0],o[k][1]);}catch(e){}})();</script>
   <!-- Materialize CSS (CDN) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
   <!-- Iconos y tipografía -->
@@ -18,7 +18,7 @@
   <!-- Tipografía primaria: Poppins (títulos, logo, botones) · Secundaria: Inter (texto) -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap">
   <!-- Estilos propios (?v= obliga al navegador a descargar la versión nueva) -->
-  <link rel="stylesheet" href="css/style.css?v=20261201">
+  <link rel="stylesheet" href="css/style.css?v=20261202">
 </head>
 <body data-pagina="turnos">
 <a class="saltar" href="#contenido">Saltar al contenido principal</a>
@@ -197,7 +197,7 @@
       </div>
       <div>
         <h2 class="pie-titulo">Accesibilidad</h2>
-        <p>Puedes agrandar el texto y activar el alto contraste desde la barra superior. El sitio no usa animaciones y se puede recorrer con el teclado.</p>
+        <p>Usa el botón «Accesibilidad» de la esquina inferior para agrandar el texto, activar el alto contraste, subrayar enlaces, dar más espacio a las líneas o cambiar a una letra para baja visión. El sitio no usa animaciones y se puede recorrer con el teclado.</p>
       </div>
     </div>
   </div>
@@ -205,9 +205,31 @@
     <div class="container">© 2026 Grupo TurnoYa · Universidad del Valle, Sede Tuluá.</div>
   </div>
 </footer>
+<!-- Botón flotante con las opciones de accesibilidad -->
+<aside class="acc-flotante" aria-label="Opciones de accesibilidad">
+  <div class="acc-panel" id="acc-panel" hidden>
+    <div class="acc-panel-cabeza">
+      <h2 id="acc-titulo" tabindex="-1">Accesibilidad</h2>
+      <button type="button" class="acc-cerrar" id="acc-cerrar" aria-label="Cerrar las opciones de accesibilidad"><i class="material-icons" aria-hidden="true">close</i></button>
+    </div>
+    <p class="acc-grupo-titulo" id="acc-tam-titulo">Tamaño del texto: <b id="acc-tamano">100 %</b></p>
+    <div class="acc-tamanos" role="group" aria-labelledby="acc-tam-titulo">
+      <button type="button" class="acc-tam" data-acc="menos" aria-label="A− reducir el tamaño del texto">A−</button>
+      <button type="button" class="acc-tam" data-acc="normal" aria-label="A tamaño de texto normal">A</button>
+      <button type="button" class="acc-tam" data-acc="mas" aria-label="A+ aumentar el tamaño del texto">A+</button>
+    </div>
+    <p class="acc-grupo-titulo">Ver mejor</p>
+    <button type="button" class="acc-opcion" data-acc="contraste" aria-pressed="false"><i class="material-icons" aria-hidden="true">contrast</i><span>Alto contraste</span><span class="acc-interruptor" aria-hidden="true"></span></button>
+    <button type="button" class="acc-opcion" data-acc="enlaces" aria-pressed="false"><i class="material-icons" aria-hidden="true">link</i><span>Subrayar enlaces</span><span class="acc-interruptor" aria-hidden="true"></span></button>
+    <button type="button" class="acc-opcion" data-acc="espaciado" aria-pressed="false"><i class="material-icons" aria-hidden="true">format_line_spacing</i><span>Más espacio entre líneas</span><span class="acc-interruptor" aria-hidden="true"></span></button>
+    <button type="button" class="acc-opcion" data-acc="fuente" aria-pressed="false"><i class="material-icons" aria-hidden="true">text_fields</i><span>Letra para baja visión</span><span class="acc-interruptor" aria-hidden="true"></span></button>
+    <button type="button" class="btn-flat acc-restablecer" data-acc="restablecer"><i class="material-icons" aria-hidden="true">restart_alt</i>Restablecer todo</button>
+  </div>
+  <button type="button" class="acc-flotante-boton" id="acc-abrir" aria-expanded="false" aria-controls="acc-panel"><i class="material-icons" aria-hidden="true">accessibility_new</i><span>Accesibilidad</span></button>
+</aside>
 <!-- Materialize JS (CDN) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
 <!-- JavaScript propio -->
-<script src="js/main.js?v=20261201"></script>
+<script src="js/main.js?v=20261202"></script>
 </body>
 </html>

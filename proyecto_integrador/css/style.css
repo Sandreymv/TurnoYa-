@@ -1155,11 +1155,11 @@ html { scroll-behavior: auto; }
 /* El foco puesto por JavaScript en contenedores no necesita anillo */
 .vista-entidad:focus, h2[tabindex="-1"]:focus { outline: none !important; box-shadow: none !important; }
 /* Los avisos aparecen abajo para no tapar la cabecera ni el menú */
-#toast-container { top: auto !important; right: 24px !important; bottom: 24px; left: auto; max-width: 90%; }
+#toast-container { top: auto !important; right: auto !important; bottom: 24px; left: 24px; max-width: min(520px, 90%); }
 .collection .collection-item:last-child { border-bottom: 1px solid var(--color-linea); }
 html[data-contraste="alto"] .collection .collection-item:last-child { border-bottom-width: 2px; }
 @media only screen and (max-width: 600px) {
-  #toast-container { left: 16px !important; right: 16px !important; bottom: 16px; min-width: 0; max-width: none; }
+  #toast-container { left: 16px !important; right: 16px !important; bottom: 88px; min-width: 0; max-width: none; }
 }
 
 /* El atributo hidden siempre oculta, aunque la clase defina display */
@@ -1318,4 +1318,80 @@ html[data-contraste="alto"] .collection .collection-item:last-child { border-bot
 }
 @media only screen and (max-width: 600px) {
   .capturas-dos, .leyenda-wave { grid-template-columns: 1fr; }
+}
+
+/* ============ 21. BOTÓN FLOTANTE DE ACCESIBILIDAD ============ */
+.acc-flotante { position: fixed; right: 20px; bottom: 20px; z-index: 10001; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.acc-flotante-boton {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 56px; padding: 0 22px 0 16px;
+  background: var(--color-primario); color: #fff;
+  border: 3px solid #fff; border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(21, 21, 63, 0.35);
+  font-family: var(--fuente-primaria); font-weight: 600; font-size: 1.05rem;
+  cursor: pointer;
+}
+.acc-flotante-boton i { font-size: 1.8rem; }
+.acc-flotante-boton:hover, .acc-flotante-boton[aria-expanded="true"] { background: var(--color-primario-oscuro); }
+
+.acc-panel {
+  width: min(360px, calc(100vw - 32px));
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  background: var(--color-blanco);
+  color: var(--color-texto);
+  border: 2px solid var(--color-texto);
+  border-radius: var(--radio);
+  box-shadow: 0 12px 32px rgba(21, 21, 63, 0.3);
+  padding: 18px 20px 20px;
+}
+.acc-panel-cabeza { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.acc-panel h2 { font-size: var(--texto-lg); margin: 0; }
+.acc-panel h2:focus { outline: none; }
+.acc-cerrar {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--color-claro); color: var(--color-texto); border: none; cursor: pointer;
+}
+.acc-cerrar:hover { background: #dcdcf3; }
+.acc-grupo-titulo { font-family: var(--fuente-primaria); font-weight: 600; font-size: 1rem; color: var(--color-texto-suave); margin: 14px 0 8px; }
+.acc-grupo-titulo b { color: var(--color-primario); }
+.acc-tamanos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.acc-tam {
+  min-height: 48px; border: 2px solid var(--color-primario); border-radius: var(--radio-sm);
+  background: var(--color-blanco); color: var(--color-primario);
+  font-family: var(--fuente-primaria); font-weight: 700; font-size: 1.2rem; cursor: pointer;
+}
+.acc-tam:hover { background: var(--color-claro); }
+.acc-opcion {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  min-height: 54px; padding: 8px 12px; margin-bottom: 8px;
+  background: var(--color-blanco); color: var(--color-texto);
+  border: 2px solid var(--color-linea); border-radius: var(--radio-sm);
+  font-family: var(--fuente-secundaria); font-size: 1.05rem; font-weight: 600; text-align: left; cursor: pointer;
+}
+.acc-opcion i { color: var(--color-primario); font-size: 1.5rem; }
+.acc-opcion span:first-of-type { flex: 1; }
+.acc-opcion:hover { border-color: var(--color-primario); }
+.acc-opcion[aria-pressed="true"] { border-color: var(--color-primario); background: var(--color-claro); }
+/* Interruptor visual: gris apagado, índigo con círculo a la derecha encendido */
+.acc-interruptor { position: relative; flex-shrink: 0; width: 46px; height: 26px; border-radius: 999px; background: #8a8fa3; }
+.acc-interruptor::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+.acc-opcion[aria-pressed="true"] .acc-interruptor { background: var(--color-primario); }
+.acc-opcion[aria-pressed="true"] .acc-interruptor::after { left: 23px; }
+.acc-restablecer { width: 100%; margin-top: 6px; }
+
+/* Opciones nuevas */
+html[data-enlaces="subrayados"] a:not(.btn):not(.btn-flat):not(.acc-flotante-boton) { text-decoration: underline !important; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+html[data-enlaces="subrayados"] .menu-principal a { text-decoration: underline !important; text-underline-offset: 6px; }
+html[data-espaciado="amplio"] body { letter-spacing: 0.03em; word-spacing: 0.12em; }
+html[data-espaciado="amplio"] p, html[data-espaciado="amplio"] li, html[data-espaciado="amplio"] dd, html[data-espaciado="amplio"] td { line-height: 1.9 !important; }
+html[data-espaciado="amplio"] p { margin-bottom: 1.4em; }
+html[data-fuente="legible"] { --fuente-primaria: "Atkinson Hyperlegible", Verdana, sans-serif; --fuente-secundaria: "Atkinson Hyperlegible", Verdana, sans-serif; }
+
+/* Espacio al final para que el botón no tape el pie */
+.pie-copyright { padding-bottom: 88px; }
+@media only screen and (max-width: 600px) {
+  .acc-flotante { right: 12px; bottom: 12px; }
+  .acc-flotante-boton { min-height: 52px; padding: 0 16px 0 12px; font-size: 1rem; }
 }

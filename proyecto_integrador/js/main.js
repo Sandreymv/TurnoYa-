@@ -1,6 +1,6 @@
 /* TurnoYa - JavaScript principal
    Inicializa Materialize e implementa las interacciones:
-   0) Accesibilidad: tamaño del texto, alto contraste y avisos para lectores de pantalla
+   0) Accesibilidad: botón flotante y barra (texto, contraste, enlaces, espaciado, letra) y avisos para lectores de pantalla
    1) Toast de bienvenida (inicio)
    2) Mostrar/ocultar detalles, filtro y cambio de color (avances)
    3) Validación del formulario de contacto (contacto)
@@ -37,11 +37,14 @@ function marcarExpandido(li, abierto) {
 
 /* 0. Accesibilidad */
 // Muestra un aviso en pantalla y lo hace leer al lector de pantalla
-function avisar(texto, duracion) {
-  M.toast({ html: texto, displayLength: duracion || 4000 });
-  // El aviso visual ya se anuncia por #aviso-lector: se oculta a los lectores para no leerlo dos veces
-  var contenedor = document.getElementById("toast-container");
-  if (contenedor) contenedor.setAttribute("aria-hidden", "true");
+// soloLector: el cambio ya se ve en pantalla (p. ej. un interruptor), así que solo se anuncia en voz alta
+function avisar(texto, duracion, soloLector) {
+  if (!soloLector) {
+    M.toast({ html: texto, displayLength: duracion || 4000 });
+    // El aviso visual ya se anuncia por #aviso-lector: se oculta a los lectores para no leerlo dos veces
+    var contenedor = document.getElementById("toast-container");
+    if (contenedor) contenedor.setAttribute("aria-hidden", "true");
+  }
   var region = document.getElementById("aviso-lector");
   if (region) {
     region.textContent = "";
@@ -57,39 +60,97 @@ function guardarPreferencia(clave, valor) {
   try { localStorage.setItem(clave, valor); } catch (e) { /* sin almacenamiento: solo dura esta página */ }
 }
 
+// Opciones que se activan o desactivan: [clave guardada, atributo en <html>, valor]
+var OPCIONES_ACC = {
+  contraste: ["ty-contraste", "data-contraste", "alto", "Alto contraste"],
+  enlaces: ["ty-enlaces", "data-enlaces", "subrayados", "Subrayado de enlaces"],
+  espaciado: ["ty-espaciado", "data-espaciado", "amplio", "Espacio entre líneas"],
+  fuente: ["ty-fuente", "data-fuente", "legible", "Letra para baja visión"]
+};
+
+// Atkinson Hyperlegible: letra diseñada para personas con baja visión (se carga solo si se pide)
+function cargarFuenteLegible() {
+  if (document.getElementById("fuente-legible")) return;
+  var enlace = document.createElement("link");
+  enlace.id = "fuente-legible";
+  enlace.rel = "stylesheet";
+  enlace.href = "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap";
+  document.head.appendChild(enlace);
+}
+
 function iniciarAccesibilidad() {
   var html = document.documentElement;
   var MAXIMO = 3;
   var nivel = parseInt(leerPreferencia("ty-texto"), 10) || 0;
-  var botonContraste = document.querySelector('[data-acc="contraste"]');
 
   function aplicarTexto() {
     if (nivel > 0) html.setAttribute("data-texto", nivel); else html.removeAttribute("data-texto");
     guardarPreferencia("ty-texto", nivel);
+    var indicador = document.getElementById("acc-tamano");
+    if (indicador) indicador.textContent = (100 + nivel * 12.5) + " %";
   }
-  function aplicarContraste(activo) {
-    if (activo) html.setAttribute("data-contraste", "alto"); else html.removeAttribute("data-contraste");
-    if (botonContraste) botonContraste.setAttribute("aria-pressed", activo ? "true" : "false");
-    guardarPreferencia("ty-contraste", activo ? "1" : "0");
+  function aplicarOpcion(nombre, activa) {
+    var op = OPCIONES_ACC[nombre];
+    if (activa) html.setAttribute(op[1], op[2]); else html.removeAttribute(op[1]);
+    guardarPreferencia(op[0], activa ? "1" : "0");
+    // La barra superior y el panel flotante muestran siempre el mismo estado
+    document.querySelectorAll('[data-acc="' + nombre + '"]').forEach(function (b) { b.setAttribute("aria-pressed", activa ? "true" : "false"); });
+    if (nombre === "fuente" && activa) cargarFuenteLegible();
   }
-  aplicarContraste(leerPreferencia("ty-contraste") === "1");
+
+  aplicarTexto();
+  Object.keys(OPCIONES_ACC).forEach(function (nombre) { aplicarOpcion(nombre, leerPreferencia(OPCIONES_ACC[nombre][0]) === "1"); });
 
   document.querySelectorAll("[data-acc]").forEach(function (boton) {
     boton.addEventListener("click", function () {
       var accion = boton.dataset.acc;
+      if (OPCIONES_ACC[accion]) {
+        var activa = html.getAttribute(OPCIONES_ACC[accion][1]) !== OPCIONES_ACC[accion][2];
+        aplicarOpcion(accion, activa);
+        avisar(OPCIONES_ACC[accion][3] + (activa ? ": activado" : ": desactivado"), 2000, true);
+        return;
+      }
+      if (accion === "restablecer") {
+        nivel = 0;
+        aplicarTexto();
+        Object.keys(OPCIONES_ACC).forEach(function (nombre) { aplicarOpcion(nombre, false); });
+        avisar("Se restablecieron las opciones de accesibilidad", 2000, true);
+        return;
+      }
       if (accion === "mas") nivel = Math.min(nivel + 1, MAXIMO);
       if (accion === "menos") nivel = Math.max(nivel - 1, 0);
       if (accion === "normal") nivel = 0;
-      if (accion === "contraste") {
-        var activo = html.getAttribute("data-contraste") !== "alto";
-        aplicarContraste(activo);
-        avisar(activo ? "Alto contraste activado" : "Alto contraste desactivado", 2000);
-        return;
-      }
       aplicarTexto();
-      avisar("Tamaño del texto: " + (100 + nivel * 12.5) + " %", 2000);
+      avisar("Tamaño del texto: " + (100 + nivel * 12.5) + " %", 2000, true);
     });
   });
+
+  iniciarPanelAccesibilidad();
+}
+
+// Botón flotante: abre y cierra el panel (patrón de «mostrar/ocultar» accesible)
+function iniciarPanelAccesibilidad() {
+  var boton = document.getElementById("acc-abrir");
+  var panel = document.getElementById("acc-panel");
+  if (!boton || !panel) return;
+  var contenedor = boton.closest(".acc-flotante");
+
+  function abrir() {
+    panel.hidden = false;
+    boton.setAttribute("aria-expanded", "true");
+    document.getElementById("acc-titulo").focus();
+  }
+  function cerrar(devolverFoco) {
+    if (panel.hidden) return;
+    panel.hidden = true;
+    boton.setAttribute("aria-expanded", "false");
+    if (devolverFoco) boton.focus();
+  }
+  boton.addEventListener("click", function () { if (panel.hidden) abrir(); else cerrar(false); });
+  document.getElementById("acc-cerrar").addEventListener("click", function () { cerrar(true); });
+  // Escape cierra y devuelve el foco al botón; un clic fuera del panel también lo cierra
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) cerrar(true); });
+  document.addEventListener("click", function (e) { if (!contenedor.contains(e.target)) cerrar(false); });
 }
 
 /* 1. Mensaje de bienvenida */
