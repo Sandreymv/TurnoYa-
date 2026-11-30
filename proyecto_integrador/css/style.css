@@ -5,6 +5,14 @@
    Referencias: GOV.UK Design System, sitios GOV.CO (Res. MinTIC 1519 de 2020)
    y Mi Argentina - Turnos. Guía y justificación en docs/guia-visual.md */
 
+/* ============ 0. FUENTES DE RESPALDO ============ */
+/* Mientras llegan Inter y Poppins se usa Arial (o Liberation Sans, su gemela en Linux) ajustada a sus
+   medidas. Al cambiar a la fuente real el texto ocupa lo mismo y la página no salta (CLS de Lighthouse) */
+@font-face { font-family: "Inter respaldo"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 107.4%; ascent-override: 90.2%; descent-override: 22.48%; line-gap-override: 0%; }
+@font-face { font-family: "Poppins respaldo"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 113.73%; ascent-override: 92.33%; descent-override: 30.78%; line-gap-override: 8.79%; }
+
 /* ============ 1. VARIABLES ============ */
 :root {
   /* Marca */
@@ -32,8 +40,8 @@
   --color-error: #b3261e;
 
   /* Tipografía: base de 18 px para lectura cómoda */
-  --fuente-primaria: "Poppins", "Segoe UI", system-ui, sans-serif;
-  --fuente-secundaria: "Inter", "Segoe UI", system-ui, sans-serif;
+  --fuente-primaria: "Poppins", "Poppins respaldo", "Segoe UI", system-ui, sans-serif;
+  --fuente-secundaria: "Inter", "Inter respaldo", "Segoe UI", system-ui, sans-serif;
   --texto-sm: 1rem;                 /* 16 px: nada se lee por debajo de esto */
   --texto-base: 1.125rem;           /* 18 px */
   --texto-md: 1.3rem;
@@ -138,7 +146,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible,
   box-shadow: 0 0 0 2px var(--color-texto) !important;
 }
 
-/* Barra superior con las opciones de accesibilidad */
+/* Barra superior: proyecto y acceso de funcionarios */
 .barra-superior {
   background: var(--color-noche);
   color: #fff;
@@ -154,48 +162,26 @@ input:focus-visible, textarea:focus-visible, select:focus-visible,
   padding-bottom: 6px;
 }
 .barra-superior p { margin: 0; font-size: var(--texto-sm); color: rgba(255, 255, 255, 0.88); }
-.acc { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.acc-titulo { margin-right: 4px; color: rgba(255, 255, 255, 0.88); }
-.acc-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  min-width: 40px;
-  padding: 0 10px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  border-radius: var(--radio-sm);
-  background: transparent;
-  color: #fff;
-  font-family: var(--fuente-primaria);
-  font-weight: 600;
-  font-size: 1rem;
-  cursor: pointer;
-}
-.acc-btn i { font-size: 1.2rem; }
-.acc-btn:hover { background: rgba(255, 255, 255, 0.14); }
-.acc-btn[aria-pressed="true"] { background: var(--color-acento); color: var(--color-texto); border-color: var(--color-acento); }
 
 /* ============ 4. CABECERA Y MENÚ ============ */
 .cabecera { background: var(--color-blanco); border-bottom: 1px solid var(--color-linea); }
-/* Logo y slogan en el centro; menú (celular) a la izquierda y "Pedir turno" a la derecha */
+/* Logo a la izquierda (lleva al inicio) y acciones a la derecha: «Pedir turno» y, en tabletas y celulares, «Menú» */
 .cabecera-contenido {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
-  min-height: 92px;
+  min-height: 88px;
 }
-.cabecera-contenido .marca { grid-column: 2; }
-.cabecera-izq { grid-column: 1; justify-self: start; }
-.marca { display: inline-flex; align-items: center; justify-self: center; gap: 12px; color: var(--color-texto); }
+.marca { display: inline-flex; align-items: center; gap: 12px; min-width: 0; color: var(--color-texto); text-decoration: none; }
 .marca:hover { color: var(--color-texto); }
-.marca img { width: 44px; height: 44px; }
-.marca-texto { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.marca img { flex-shrink: 0; width: 48px; height: 48px; }
+.marca-texto { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; }
 .marca-slogan { font-size: var(--texto-sm); color: var(--color-texto-suave); line-height: 1.2; }
 .logo-texto { font-weight: 700; font-size: 1.6rem; letter-spacing: -0.02em; line-height: 1; }
 .logo-ya { color: var(--color-primario); }
-.cabecera-cta { grid-column: 3; justify-self: end; }
+.cabecera-acciones { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.cabecera-cta i { font-size: 1.3rem; }
 
 /* Botón "Menú" (solo en tabletas y celulares) */
 .boton-menu {
@@ -206,11 +192,15 @@ input:focus-visible, textarea:focus-visible, select:focus-visible,
   padding: 0 14px;
   border: 2px solid var(--color-texto);
   border-radius: var(--radio-sm);
+  background: var(--color-blanco);
   color: var(--color-texto);
   font-family: var(--fuente-primaria);
   font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
 }
-.boton-menu:hover { background: var(--color-claro); color: var(--color-texto); }
+.boton-menu:focus { background: var(--color-blanco); }
+.boton-menu:hover, .boton-menu[aria-expanded="true"] { background: var(--color-claro); color: var(--color-texto); }
 
 /* Franja de navegación (estilo portales de servicios) */
 nav.menu-principal {
@@ -220,7 +210,8 @@ nav.menu-principal {
   box-shadow: none;
   color: #fff;
 }
-.menu-principal ul { display: flex; flex-wrap: wrap; margin: 0; }
+/* Se corre 16 px a la izquierda para que el texto de «Inicio» quede alineado con el logo */
+.menu-principal ul { display: flex; flex-wrap: wrap; margin: 0 0 0 -16px; }
 .menu-principal ul li { float: none; }
 .menu-principal a {
   display: block;
@@ -815,6 +806,7 @@ button.chip[aria-pressed="true"] { background: var(--color-primario); color: #ff
   cursor: pointer;
   font-size: 1rem;
 }
+.servicio:focus { background: var(--color-blanco); } /* anula el verde de Materialize (button:focus) */
 .servicio:hover { border-color: var(--color-primario); background: var(--color-claro); }
 .servicio-letra {
   grid-row: span 2;
@@ -1055,25 +1047,59 @@ button.chip[aria-pressed="true"] { background: var(--color-primario); color: #ff
 /* ============ 15. FOOTER ============ */
 .pie {
   background-color: var(--color-noche);
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.88);
   margin-top: clamp(2rem, 5vw, 3.5rem);
   padding-top: clamp(2.5rem, 5vw, 3.5rem);
 }
-.pie-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.4fr; gap: 2rem; padding-bottom: 2rem; }
-.pie-titulo { font-size: 1.1rem; color: #fff; margin: 0 0 1rem; }
-.pie ul li { margin-bottom: 10px; }
-.pie a { color: #fff; text-decoration: underline; text-underline-offset: 3px; font-size: 1.05rem; }
-.pie a:hover { color: var(--color-acento); }
-.pie p { color: rgba(255, 255, 255, 0.9); font-size: 1rem; }
-.footer-logo { display: flex; align-items: center; gap: 10px; margin: 0 0 0.75rem; color: #fff; }
-.footer-logo .logo-ya { color: var(--color-acento); }
-.slogan-footer { font-family: var(--fuente-primaria); font-weight: 600; font-size: 1.2rem !important; color: #fff !important; margin: 0 0 0.5rem; }
-.pie-copyright {
-  border-top: 1px solid rgba(255, 255, 255, 0.25);
-  padding: 16px 0;
-  font-size: 1rem;
-  color: rgba(255, 255, 255, 0.9);
+/* Marca · enlaces (dos grupos) · accesibilidad */
+.pie-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) minmax(0, 1.2fr);
+  grid-template-areas: "marca nav acc";
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
 }
+.pie-marca { grid-area: marca; }
+.pie-nav { grid-area: nav; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+.pie-accesibilidad { grid-area: acc; }
+/* Materialize da a todo <nav> fondo rosado, alto fijo, ítems flotantes y relleno en los enlaces: se anula */
+.pie-nav { height: auto; line-height: inherit; background: none; box-shadow: none; color: inherit; width: auto; }
+.pie-nav ul li { float: none; }
+.pie-nav ul a { padding: 0; }
+.pie-nav ul a:hover { background-color: transparent; }
+
+.pie .pie-logo { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: #fff; text-decoration: none; }
+.pie-logo .logo-ya { color: var(--color-acento); }
+.pie .pie-slogan { font-family: var(--fuente-primaria); font-weight: 600; font-size: 1.2rem; line-height: 1.3; color: #fff; margin: 0.75rem 0 0.4rem; }
+.pie p { color: rgba(255, 255, 255, 0.88); font-size: 1rem; line-height: 1.6; margin: 0 0 1rem; }
+
+.pie-titulo { font-size: 1.05rem; color: #fff; margin: 0 0 0.9rem; }
+.pie ul { list-style: none; margin: 0; padding: 0; }
+.pie ul li { margin: 0 0 10px; }
+.pie a { color: #fff; font-size: 1.05rem; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.5); text-underline-offset: 4px; }
+.pie a:hover { color: var(--color-acento); text-decoration-color: currentColor; }
+/* Página actual: ámbar y en negrita (no depende solo del color) */
+.pie a[aria-current="page"] { color: var(--color-acento); font-weight: 700; text-decoration-color: currentColor; }
+
+/* Botón que abre el mismo panel que el botón flotante */
+.pie-boton, .pie-boton:focus {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 48px; padding: 0 18px;
+  background: transparent; color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.75); border-radius: var(--radio);
+  font-family: var(--fuente-primaria); font-weight: 600; font-size: 1rem; cursor: pointer;
+}
+.pie-boton i { font-size: 1.4rem; }
+.pie-boton:hover { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
+
+/* Franja final: derechos y volver arriba. El relleno inferior deja sitio al botón flotante */
+.pie-legal { border-top: 1px solid rgba(255, 255, 255, 0.22); padding: 12px 0 88px; }
+.pie-legal-contenido { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; }
+.pie .pie-legal p { margin: 0; }
+/* La flecha ya indica que es un enlace: sin subrayado (que cruzaría también el ícono) salvo al pasar el mouse */
+.pie .pie-arriba { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 1rem; text-decoration: none; }
+.pie .pie-arriba:hover { text-decoration: underline; }
+.pie-arriba i { font-size: 1.2rem; }
 
 /* ============ 16. ALTO CONTRASTE ============ */
 html[data-contraste="alto"] {
@@ -1108,7 +1134,6 @@ html { scroll-behavior: auto; }
 @media only screen and (max-width: 992px) {
   .menu-principal { display: none; }
   .boton-menu { display: inline-flex; }
-  .cabecera-cta { display: none; }
   .portada-grid, .intro-grid, .pedir-grid { grid-template-columns: 1fr; }
   .funciones, .entidades, .referencias { grid-template-columns: repeat(2, 1fr); }
   .pasos, .reglas { grid-template-columns: 1fr; }
@@ -1116,7 +1141,7 @@ html { scroll-behavior: auto; }
   .tablero .llamado-actual { grid-column: 1 / -1; }
   .progreso-grid { grid-template-columns: auto 1fr; }
   .progreso-grid .progreso-boton { grid-column: 1 / -1; }
-  .pie-grid { grid-template-columns: 1fr 1fr; }
+  .pie-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "marca acc" "nav nav"; gap: 2rem; }
   .fuentes, .regla-color { grid-template-columns: 1fr; }
   .paleta { grid-template-columns: repeat(2, 1fr); }
   .logo-grid { grid-template-columns: 1fr 1fr; }
@@ -1125,11 +1150,13 @@ html { scroll-behavior: auto; }
 }
 @media only screen and (max-width: 600px) {
   .container { padding: 0 16px; }
-  .barra-superior p { display: none; }
-  .acc-titulo { display: none; }
+  .barra-superior { display: none; }
   .cabecera-contenido { min-height: 72px; gap: 8px; }
-  .boton-menu { padding: 0 10px; }
-  .marca img { width: 38px; height: 38px; }
+  .cabecera-acciones { gap: 8px; }
+  .cabecera-cta { display: none; } /* en el celular «Pedir turno» está en la portada y en el menú */
+  .boton-menu { padding: 0 12px; }
+  .marca { gap: 10px; }
+  .marca img { width: 40px; height: 40px; }
   .marca .logo-texto { font-size: 1.4rem; }
   .marca-slogan { display: none; }
   .funciones, .entidades, .referencias, .tablero, .servicios { grid-template-columns: 1fr; }
@@ -1143,7 +1170,9 @@ html { scroll-behavior: auto; }
   .collapsible-header { padding: 12px 16px; }
   .collapsible-body { padding: 4px 16px 18px; }
   .objetivo-general { flex-direction: column; }
-  .pie-grid { grid-template-columns: 1fr; }
+  .pie-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "marca" "nav" "acc"; gap: 1.75rem; padding-bottom: 2rem; }
+  .pie-nav { gap: 1.25rem; }
+  .pie-boton { width: 100%; justify-content: center; }
   .escala li { grid-template-columns: 1fr; gap: 0.3rem; }
   .muestra-grande { min-height: 130px; }
   .regla { flex-direction: column; }
@@ -1151,7 +1180,27 @@ html { scroll-behavior: auto; }
   .logo-grid .logo-pieza:first-child { grid-column: auto; }
   .logo-datos, .cambios { grid-template-columns: 1fr; }
   .acciones .btn, .acciones .btn-flat, .acciones .btn-large { width: 100%; }
+  /* Cajas con menos relleno: en 343 px de ancho, 28 px por lado dejaban el texto muy angosto */
+  :root { --relleno-caja: 20px; }
+  .indice { padding: 14px 18px; }
+  .indice ol { flex-direction: column; }
+  form .btn-large[type="submit"] { width: 100%; }
 }
+/* Los hijos de una rejilla pueden encogerse: así una tabla ancha se desplaza dentro de su caja
+   en vez de ensanchar toda la página (Panel de atención en celular) */
+.panel-grid > *, .pedir-grid > *, .tablero > * { min-width: 0; }
+/* Tablas que no caben: se desplazan de lado dentro de su caja. Debajo aparece un aviso fijo a la izquierda
+   (solo si la tabla desborda; lo marca main.js). Fondo liso: así axe y Lighthouse pueden medir el contraste,
+   cosa que no pueden hacer sobre un degradado */
+.tabla-contenedor.desborda::after {
+  content: "Desliza para ver toda la tabla →" / "";
+  position: sticky; left: 0;
+  display: block; width: max-content; max-width: calc(100vw - 32px);
+  margin-top: 6px; padding: 2px 0;
+  font-size: 1rem; color: var(--color-texto-suave);
+}
+/* El título de la tabla queda fijo a la izquierda mientras la tabla se desplaza */
+.tabla-contenedor .tabla caption { position: sticky; left: 0; max-width: calc(100vw - 32px); }
 /* El foco puesto por JavaScript en contenedores no necesita anillo */
 .vista-entidad:focus, h2[tabindex="-1"]:focus { outline: none !important; box-shadow: none !important; }
 /* Los avisos aparecen abajo para no tapar la cabecera ni el menú */
@@ -1161,6 +1210,24 @@ html[data-contraste="alto"] .collection .collection-item:last-child { border-bot
 @media only screen and (max-width: 600px) {
   #toast-container { left: 16px !important; right: 16px !important; bottom: 88px; min-width: 0; max-width: none; }
 }
+
+/* ============ 18b. PANTALLAS TÁCTILES ============ */
+/* Con el dedo, todo lo que se toca mide al menos 44 px de alto (WCAG 2.5.5).
+   Los enlaces dentro de un párrafo quedan como están. */
+@media (pointer: coarse) {
+  .barra-superior-contenido { padding-top: 0; padding-bottom: 0; }
+  .barra-enlace, .migas a, .pie ul a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
+  .migas { margin-bottom: 1rem; }
+  .marca { min-height: 44px; }
+  .chip, button.chip { min-height: 44px; }
+  .pie ul li { margin-bottom: 0; }
+  .indice a { display: inline-block; padding: 9px 0; }
+  .indice ol { gap: 0 24px; }
+}
+
+/* Mientras carga la fuente de íconos, el navegador escribe el nombre («arrow_forward») y empuja el
+   contenido. Cada ícono ocupa siempre un cuadrado de 1em: la página no salta al terminar de cargar (CLS) */
+.material-icons { display: inline-block; width: 1em; overflow: hidden; flex-shrink: 0; }
 
 /* El atributo hidden siempre oculta, aunque la clase defina display */
 [hidden] { display: none !important; }
@@ -1238,7 +1305,6 @@ html[data-contraste="alto"] .collection .collection-item:last-child { border-bot
   .cifras { grid-template-columns: repeat(2, 1fr); }
 }
 @media only screen and (max-width: 600px) {
-  .barra-enlace { margin-left: 0; }
 }
 
 /* ============ 20. PRUEBAS DE ACCESIBILIDAD ============ */
@@ -1321,65 +1387,178 @@ html[data-contraste="alto"] .collection .collection-item:last-child { border-bot
 }
 
 /* ============ 21. BOTÓN FLOTANTE DE ACCESIBILIDAD ============ */
-.acc-flotante { position: fixed; right: 20px; bottom: 20px; z-index: 10001; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
-.acc-flotante-boton {
-  display: inline-flex; align-items: center; gap: 8px;
-  min-height: 56px; padding: 0 22px 0 16px;
+/* El contenedor no recibe clics: solo el botón y el panel, para no bloquear lo que hay detrás */
+.acc-flotante {
+  --acc-margen: 20px;
+  position: fixed; z-index: 996; /* bajo el menú lateral (997-999), las ventanas modales y los avisos de Materialize */
+  /* Siempre fijo en la esquina mientras se desplaza la página. Primero un valor simple, que entiende
+     cualquier navegador; luego el que respeta la muesca y la barra de inicio del celular. Sin var(): si un
+     navegador no entiende env(), descarta esa línea y se queda con la anterior en vez de dejar el botón al final */
+  right: 20px;
+  bottom: 20px;
+  right: calc(20px + env(safe-area-inset-right, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+  pointer-events: none;
+}
+.acc-flotante > * { pointer-events: auto; }
+
+/* Materialize pinta de verde los botones con foco (button:focus): cada botón del widget fija su fondo también con foco */
+.acc-flotante-boton, .acc-flotante-boton:focus {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 60px; height: 60px; padding: 0;
   background: var(--color-primario); color: #fff;
-  border: 3px solid #fff; border-radius: 999px;
-  box-shadow: 0 6px 18px rgba(21, 21, 63, 0.35);
-  font-family: var(--fuente-primaria); font-weight: 600; font-size: 1.05rem;
+  border: 2px solid #fff; border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(21, 21, 63, 0.2), 0 8px 24px rgba(21, 21, 63, 0.28);
+  font-family: var(--fuente-primaria); font-weight: 600; font-size: 1.05rem; line-height: 1;
   cursor: pointer;
 }
-.acc-flotante-boton i { font-size: 1.8rem; }
+.acc-flotante-boton i { font-size: 2rem; }
+/* El nombre «Accesibilidad» no se ve, pero el lector de pantalla lo sigue leyendo */
+.acc-flotante-texto {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
 .acc-flotante-boton:hover, .acc-flotante-boton[aria-expanded="true"] { background: var(--color-primario-oscuro); }
+/* Insignia ámbar con el número de ajustes activos */
+.acc-insignia {
+  position: absolute; top: -6px; right: -4px;
+  min-width: 24px; height: 24px; padding: 0 6px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--color-acento); color: var(--color-texto);
+  border: 2px solid #fff; border-radius: 999px;
+  font-family: var(--fuente-primaria); font-size: 0.8rem; font-weight: 700;
+}
 
 .acc-panel {
-  width: min(360px, calc(100vw - 32px));
+  display: flex; flex-direction: column;
+  width: min(23.75rem, calc(100vw - 2 * var(--acc-margen))); /* 380 px que crecen con el tamaño del texto */
   max-height: calc(100vh - 110px);
-  overflow-y: auto;
-  background: var(--color-blanco);
-  color: var(--color-texto);
-  border: 2px solid var(--color-texto);
-  border-radius: var(--radio);
-  box-shadow: 0 12px 32px rgba(21, 21, 63, 0.3);
-  padding: 18px 20px 20px;
+  max-height: calc(100dvh - 110px - env(safe-area-inset-bottom, 0px));
+  background: var(--color-blanco); color: var(--color-texto);
+  border: 1px solid var(--color-borde-campo);
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(21, 21, 63, 0.08), 0 16px 40px rgba(21, 21, 63, 0.22);
+  overflow: hidden;
 }
-.acc-panel-cabeza { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-.acc-panel h2 { font-size: var(--texto-lg); margin: 0; }
+.acc-panel-cabeza {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 14px 14px 18px;
+  border-bottom: 1px solid var(--color-linea);
+}
+.acc-panel-icono {
+  flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--color-primario); color: #fff;
+}
+.acc-panel-icono i { font-size: 1.5rem; }
+.acc-panel-encabezado { flex: 1; min-width: 0; }
+.acc-panel h2 { font-size: 1.3rem; margin: 0; line-height: 1.2; }
 .acc-panel h2:focus { outline: none; }
-.acc-cerrar {
-  display: inline-flex; align-items: center; justify-content: center;
+.acc-panel-nota { margin: 2px 0 0; font-size: 1rem; line-height: 1.35; color: var(--color-texto-suave); }
+.acc-cerrar, .acc-cerrar:focus {
+  flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
   width: 44px; height: 44px; border-radius: 50%;
-  background: var(--color-claro); color: var(--color-texto); border: none; cursor: pointer;
+  background: transparent; color: var(--color-texto); border: none; cursor: pointer;
 }
-.acc-cerrar:hover { background: #dcdcf3; }
-.acc-grupo-titulo { font-family: var(--fuente-primaria); font-weight: 600; font-size: 1rem; color: var(--color-texto-suave); margin: 14px 0 8px; }
-.acc-grupo-titulo b { color: var(--color-primario); }
-.acc-tamanos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.acc-tam {
-  min-height: 48px; border: 2px solid var(--color-primario); border-radius: var(--radio-sm);
+.acc-cerrar:hover { background: var(--color-claro); }
+
+.acc-panel-cuerpo { overflow-y: auto; overscroll-behavior: contain; padding: 4px 18px; }
+.acc-seccion { padding: 14px 0 16px; }
+.acc-seccion + .acc-seccion { border-top: 1px solid var(--color-linea); }
+.acc-seccion-cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.acc-panel .acc-grupo-titulo {
+  font-family: var(--fuente-primaria); font-weight: 600; font-size: 1rem; letter-spacing: 0;
+  color: var(--color-texto-suave); margin: 0 0 10px;
+}
+.acc-valor { font-family: var(--fuente-primaria); font-size: 1rem; color: var(--color-primario); }
+
+/* Control segmentado A− · A · A+ */
+.acc-tamanos {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border: 2px solid var(--color-primario); border-radius: var(--radio);
+  overflow: hidden;
+}
+.acc-tam, .acc-tam:focus {
+  min-height: 48px; border: none; border-radius: 0;
   background: var(--color-blanco); color: var(--color-primario);
   font-family: var(--fuente-primaria); font-weight: 700; font-size: 1.2rem; cursor: pointer;
 }
+.acc-tam + .acc-tam { border-left: 2px solid var(--color-primario); }
 .acc-tam:hover { background: var(--color-claro); }
-.acc-opcion {
+.acc-tam:focus-visible { position: relative; z-index: 1; }
+.acc-tam[aria-disabled="true"] { color: var(--color-borde-campo); background: var(--color-blanco); cursor: default; }
+.acc-nivel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 10px; }
+.acc-nivel span { height: 4px; border-radius: 2px; background: var(--color-linea); }
+.acc-nivel span.activo { background: var(--color-primario); }
+
+/* Interruptores */
+.acc-opcion, .acc-opcion:focus {
   display: flex; align-items: center; gap: 12px; width: 100%;
-  min-height: 54px; padding: 8px 12px; margin-bottom: 8px;
+  min-height: 60px; padding: 10px 12px; margin: 0 0 8px;
   background: var(--color-blanco); color: var(--color-texto);
-  border: 2px solid var(--color-linea); border-radius: var(--radio-sm);
-  font-family: var(--fuente-secundaria); font-size: 1.05rem; font-weight: 600; text-align: left; cursor: pointer;
+  border: 1px solid var(--color-linea); border-radius: var(--radio);
+  font-family: var(--fuente-secundaria); text-align: left; cursor: pointer;
 }
-.acc-opcion i { color: var(--color-primario); font-size: 1.5rem; }
-.acc-opcion span:first-of-type { flex: 1; }
+.acc-opcion:last-child { margin-bottom: 0; }
 .acc-opcion:hover { border-color: var(--color-primario); }
-.acc-opcion[aria-pressed="true"] { border-color: var(--color-primario); background: var(--color-claro); }
+.acc-opcion[aria-pressed="true"] { border-color: var(--color-primario); box-shadow: inset 0 0 0 1px var(--color-primario); }
+.acc-opcion-icono {
+  flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 8px;
+  background: var(--color-claro); color: var(--color-primario);
+}
+.acc-opcion-icono i { font-size: 1.35rem; }
+.acc-opcion[aria-pressed="true"] .acc-opcion-icono { background: var(--color-primario); color: #fff; }
+.acc-opcion-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.acc-opcion-nombre { font-size: 1.05rem; font-weight: 600; line-height: 1.25; }
+.acc-opcion-desc { font-size: 1rem; line-height: 1.3; color: var(--color-texto-suave); }
 /* Interruptor visual: gris apagado, índigo con círculo a la derecha encendido */
-.acc-interruptor { position: relative; flex-shrink: 0; width: 46px; height: 26px; border-radius: 999px; background: #8a8fa3; }
-.acc-interruptor::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+.acc-interruptor { position: relative; flex-shrink: 0; width: 44px; height: 26px; border-radius: 999px; background: #8a8fa3; }
+.acc-interruptor::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
 .acc-opcion[aria-pressed="true"] .acc-interruptor { background: var(--color-primario); }
-.acc-opcion[aria-pressed="true"] .acc-interruptor::after { left: 23px; }
-.acc-restablecer { width: 100%; margin-top: 6px; }
+.acc-opcion[aria-pressed="true"] .acc-interruptor::after { left: 21px; }
+
+.acc-panel-pie {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 14px 12px 18px;
+  border-top: 1px solid var(--color-linea);
+  background: var(--color-papel);
+}
+.acc-estado { margin: 0; font-size: 1rem; color: var(--color-texto-suave); }
+.acc-restablecer, .acc-restablecer:focus {
+  display: inline-flex; white-space: nowrap; align-items: center; gap: 6px;
+  min-height: 44px; padding: 0 14px;
+  background: transparent; color: var(--color-primario);
+  border: 2px solid var(--color-primario); border-radius: var(--radio);
+  font-family: var(--fuente-primaria); font-weight: 600; font-size: 1rem; cursor: pointer;
+}
+.acc-restablecer i { font-size: 1.25rem; }
+.acc-restablecer:hover { background: var(--color-claro); }
+.acc-restablecer[aria-disabled="true"] { color: var(--color-borde-campo); border-color: var(--color-linea); background: transparent; cursor: default; }
+
+/* Respuesta breve al tocar y aparición suave del panel, solo si el sistema permite movimiento */
+@media (prefers-reduced-motion: no-preference) {
+  .acc-flotante-boton, .acc-tam, .acc-opcion, .acc-restablecer, .acc-cerrar, .acc-interruptor, .acc-interruptor::after {
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, left 0.12s ease, transform 0.12s ease;
+  }
+  .acc-flotante-boton:active { transform: scale(0.96); }
+  .acc-panel:not([hidden]) { animation: acc-aparecer 0.14s ease-out; }
+  @keyframes acc-aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+
+/* Alto contraste: el panel también gana bordes marcados */
+html[data-contraste="alto"] .acc-panel { border: 2px solid #000; }
+html[data-contraste="alto"] .acc-opcion { border-width: 2px; }
+html[data-contraste="alto"] .acc-panel-pie { background: #fff; }
+/* Pantallas bajas (celular horizontal o texto muy grande): se desplaza todo el panel, no solo las opciones */
+@media (max-height: 640px) {
+  .acc-panel { overflow-y: auto; overscroll-behavior: contain; }
+  .acc-panel-cuerpo { overflow: visible; }
+}
+/* Con «más espacio» los párrafos ganan margen inferior: dentro del panel no hace falta */
+html[data-espaciado="amplio"] .acc-panel p { margin-bottom: 0; }
 
 /* Opciones nuevas */
 html[data-enlaces="subrayados"] a:not(.btn):not(.btn-flat):not(.acc-flotante-boton) { text-decoration: underline !important; text-underline-offset: 3px; text-decoration-thickness: 2px; }
@@ -1389,9 +1568,16 @@ html[data-espaciado="amplio"] p, html[data-espaciado="amplio"] li, html[data-esp
 html[data-espaciado="amplio"] p { margin-bottom: 1.4em; }
 html[data-fuente="legible"] { --fuente-primaria: "Atkinson Hyperlegible", Verdana, sans-serif; --fuente-secundaria: "Atkinson Hyperlegible", Verdana, sans-serif; }
 
-/* Espacio al final para que el botón no tape el pie */
-.pie-copyright { padding-bottom: 88px; }
+/* Celular: botón un poco más pequeño y panel a lo ancho */
 @media only screen and (max-width: 600px) {
-  .acc-flotante { right: 12px; bottom: 12px; }
-  .acc-flotante-boton { min-height: 52px; padding: 0 16px 0 12px; font-size: 1rem; }
+  .acc-flotante {
+    --acc-margen: 12px;
+    right: 12px; bottom: 12px; left: 12px;
+    right: calc(12px + env(safe-area-inset-right, 0px));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: calc(12px + env(safe-area-inset-left, 0px));
+  }
+  .acc-flotante-boton { width: 56px; height: 56px; }
+  .acc-panel { width: 100%; max-height: calc(100vh - 92px); max-height: calc(100dvh - 92px - env(safe-area-inset-bottom, 0px)); }
+  .acc-panel-pie { flex-wrap: wrap; }
 }

@@ -18,28 +18,23 @@
   <!-- Tipografía primaria: Poppins (títulos, logo, botones) · Secundaria: Inter (texto) -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap">
   <!-- Estilos propios (?v= obliga al navegador a descargar la versión nueva) -->
-  <link rel="stylesheet" href="css/style.css?v=20261202">
+  <link rel="stylesheet" href="css/style.css?v=20261208">
 </head>
 <body data-pagina="contacto">
 <a class="saltar" href="#contenido">Saltar al contenido principal</a>
-<div class="barra-superior" role="region" aria-label="Accesibilidad y acceso de funcionarios">
+<div class="barra-superior" role="region" aria-label="Acceso de funcionarios">
   <div class="container barra-superior-contenido">
     <p>Proyecto Integrador I · Universidad del Valle, Sede Tuluá</p>
     <a class="barra-enlace" href="admin.html"><i class="material-icons" aria-hidden="true">badge</i>Acceso funcionarios</a>
-    <div class="acc" role="group" aria-label="Opciones de accesibilidad">
-      <span class="acc-titulo" aria-hidden="true">Texto:</span>
-      <button type="button" class="acc-btn" data-acc="menos" aria-label="A− reducir el tamaño del texto">A−</button>
-      <button type="button" class="acc-btn" data-acc="normal" aria-label="A tamaño de texto normal">A</button>
-      <button type="button" class="acc-btn" data-acc="mas" aria-label="A+ aumentar el tamaño del texto">A+</button>
-      <button type="button" class="acc-btn" data-acc="contraste" aria-pressed="false"><i class="material-icons" aria-hidden="true">contrast</i>Alto contraste</button>
-    </div>
   </div>
 </div>
 <header class="cabecera">
   <div class="container cabecera-contenido">
-    <a href="#" data-target="menu-movil" class="sidenav-trigger boton-menu cabecera-izq" aria-label="Abrir menú de navegación"><i class="material-icons" aria-hidden="true">menu</i><span aria-hidden="true">Menú</span></a>
     <a href="index.html" class="marca"><img src="img/logo-icono.webp" alt="" width="44" height="44"><span class="marca-texto"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span><span class="marca-slogan">Haz la fila sin estar en ella</span></span><span class="solo-lector"> (ir al inicio)</span></a>
-    <a class="btn cabecera-cta" href="turnos.html">Pedir turno</a>
+    <div class="cabecera-acciones">
+      <a class="btn cabecera-cta" href="turnos.html"><i class="material-icons" aria-hidden="true">confirmation_number</i>Pedir turno</a>
+      <button type="button" data-target="menu-movil" class="sidenav-trigger boton-menu" aria-controls="menu-movil" aria-expanded="false"><i class="material-icons" aria-hidden="true">menu</i>Menú</button>
+    </div>
   </div>
   <nav class="menu-principal" aria-label="Menú principal">
     <div class="container"><ul><li><a href="index.html">Inicio</a></li><li><a href="turnos.html">Turnos</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="objetivos.html">Objetivos</a></li><li><a href="avances.html">Avances</a></li><li><a href="contacto.html" aria-current="page">Contacto</a></li><li><a href="estilo.html">Estilo</a></li><li><a href="accesibilidad.html">Accesibilidad</a></li></ul></div>
@@ -114,67 +109,88 @@
 <div id="aviso-lector" class="solo-lector" aria-live="assertive" aria-atomic="true"></div>
 </main>
 <footer class="pie">
-  <div class="container">
-    <div class="pie-grid">
-      <div>
-        <div class="footer-logo"><img src="img/logo-icono-claro.webp" alt="" width="36" height="36"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span></div>
-        <p class="slogan-footer">Haz la fila sin estar en ella.</p>
-        <p>Sistema virtual de turnos y filas. Proyecto Integrador I, Ingeniería de Sistemas.</p>
-      </div>
-      <div role="navigation" aria-label="Explora">
-        <h2 class="pie-titulo">Explora</h2>
+  <div class="container pie-grid">
+    <div class="pie-marca">
+      <a class="pie-logo" href="index.html"><img src="img/logo-icono-claro.webp" alt="" width="36" height="36"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span><span class="solo-lector"> (ir al inicio)</span></a>
+      <p class="pie-slogan">Haz la fila sin estar en ella.</p>
+      <p class="pie-descripcion">Sistema virtual de turnos y filas. Proyecto Integrador I, Ingeniería de Sistemas, Universidad del Valle.</p>
+    </div>
+    <nav class="pie-nav" aria-label="Enlaces del pie de página">
+      <div class="pie-grupo">
+        <h2 class="pie-titulo">Servicio</h2>
         <ul>
           <li><a href="index.html">Inicio</a></li>
           <li><a href="turnos.html">Pedir un turno</a></li>
-          <li><a href="nosotros.html">Nosotros</a></li>
-          <li><a href="objetivos.html">Objetivos</a></li>
+          <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+          <li><a href="admin.html">Acceso funcionarios</a></li>
         </ul>
       </div>
-      <div role="navigation" aria-label="Proyecto">
+      <div class="pie-grupo">
         <h2 class="pie-titulo">Proyecto</h2>
         <ul>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="objetivos.html">Objetivos</a></li>
           <li><a href="avances.html">Avances</a></li>
-          <li><a href="contacto.html">Contacto</a></li>
           <li><a href="estilo.html">Guía visual</a></li>
           <li><a href="accesibilidad.html">Pruebas de accesibilidad</a></li>
-          <li><a href="admin.html">Panel de atención</a></li>
         </ul>
       </div>
-      <div>
-        <h2 class="pie-titulo">Accesibilidad</h2>
-        <p>Usa el botón «Accesibilidad» de la esquina inferior para agrandar el texto, activar el alto contraste, subrayar enlaces, dar más espacio a las líneas o cambiar a una letra para baja visión. El sitio no usa animaciones y se puede recorrer con el teclado.</p>
-      </div>
+    </nav>
+    <div class="pie-accesibilidad">
+      <h2 class="pie-titulo">Accesibilidad</h2>
+      <p>Agranda el texto, activa el alto contraste, subraya los enlaces o cambia a una letra para baja visión. Tus ajustes se guardan en este navegador.</p>
+      <button type="button" class="pie-boton" data-abrir-acc aria-controls="acc-panel" aria-expanded="false"><i class="material-icons" aria-hidden="true">accessibility_new</i>Opciones de accesibilidad</button>
     </div>
   </div>
-  <div class="pie-copyright">
-    <div class="container">© 2026 Grupo TurnoYa · Universidad del Valle, Sede Tuluá.</div>
+  <div class="pie-legal">
+    <div class="container pie-legal-contenido">
+      <p>© 2026 Grupo TurnoYa · Universidad del Valle, Sede Tuluá.</p>
+      <a class="pie-arriba" href="#contenido">Volver arriba<i class="material-icons" aria-hidden="true">arrow_upward</i></a>
+    </div>
   </div>
 </footer>
 <!-- Botón flotante con las opciones de accesibilidad -->
 <aside class="acc-flotante" aria-label="Opciones de accesibilidad">
-  <div class="acc-panel" id="acc-panel" hidden>
+  <div class="acc-panel" id="acc-panel" role="group" aria-labelledby="acc-titulo" hidden>
     <div class="acc-panel-cabeza">
-      <h2 id="acc-titulo" tabindex="-1">Accesibilidad</h2>
+      <span class="acc-panel-icono" aria-hidden="true"><i class="material-icons">accessibility_new</i></span>
+      <div class="acc-panel-encabezado">
+        <h2 id="acc-titulo" tabindex="-1">Accesibilidad</h2>
+        <p class="acc-panel-nota">Tus ajustes se guardan en este navegador.</p>
+      </div>
       <button type="button" class="acc-cerrar" id="acc-cerrar" aria-label="Cerrar las opciones de accesibilidad"><i class="material-icons" aria-hidden="true">close</i></button>
     </div>
-    <p class="acc-grupo-titulo" id="acc-tam-titulo">Tamaño del texto: <b id="acc-tamano">100 %</b></p>
-    <div class="acc-tamanos" role="group" aria-labelledby="acc-tam-titulo">
-      <button type="button" class="acc-tam" data-acc="menos" aria-label="A− reducir el tamaño del texto">A−</button>
-      <button type="button" class="acc-tam" data-acc="normal" aria-label="A tamaño de texto normal">A</button>
-      <button type="button" class="acc-tam" data-acc="mas" aria-label="A+ aumentar el tamaño del texto">A+</button>
+    <div class="acc-panel-cuerpo">
+      <section class="acc-seccion" aria-labelledby="acc-tam-titulo">
+        <div class="acc-seccion-cabeza">
+          <h3 class="acc-grupo-titulo" id="acc-tam-titulo">Tamaño del texto</h3>
+          <b class="acc-valor" id="acc-tamano">100 %</b>
+        </div>
+        <div class="acc-tamanos" role="group" aria-labelledby="acc-tam-titulo">
+          <button type="button" class="acc-tam" data-acc="menos" aria-label="A− reducir el tamaño del texto">A−</button>
+          <button type="button" class="acc-tam" data-acc="normal" aria-label="A tamaño de texto normal">A</button>
+          <button type="button" class="acc-tam" data-acc="mas" aria-label="A+ aumentar el tamaño del texto">A+</button>
+        </div>
+        <div class="acc-nivel" id="acc-nivel" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      </section>
+      <section class="acc-seccion" aria-labelledby="acc-ver-titulo">
+        <h3 class="acc-grupo-titulo" id="acc-ver-titulo">Ver y leer mejor</h3>
+        <button type="button" class="acc-opcion" data-acc="contraste" aria-pressed="false" aria-labelledby="acc-n-contraste" aria-describedby="acc-d-contraste"><span class="acc-opcion-icono" aria-hidden="true"><i class="material-icons">contrast</i></span><span class="acc-opcion-texto"><span class="acc-opcion-nombre" id="acc-n-contraste">Alto contraste</span><span class="acc-opcion-desc" id="acc-d-contraste">Texto negro y bordes más gruesos</span></span><span class="acc-interruptor" aria-hidden="true"></span></button>
+        <button type="button" class="acc-opcion" data-acc="enlaces" aria-pressed="false" aria-labelledby="acc-n-enlaces" aria-describedby="acc-d-enlaces"><span class="acc-opcion-icono" aria-hidden="true"><i class="material-icons">link</i></span><span class="acc-opcion-texto"><span class="acc-opcion-nombre" id="acc-n-enlaces">Subrayar enlaces</span><span class="acc-opcion-desc" id="acc-d-enlaces">Todos los enlaces se ven subrayados</span></span><span class="acc-interruptor" aria-hidden="true"></span></button>
+        <button type="button" class="acc-opcion" data-acc="espaciado" aria-pressed="false" aria-labelledby="acc-n-espaciado" aria-describedby="acc-d-espaciado"><span class="acc-opcion-icono" aria-hidden="true"><i class="material-icons">format_line_spacing</i></span><span class="acc-opcion-texto"><span class="acc-opcion-nombre" id="acc-n-espaciado">Más espacio entre líneas</span><span class="acc-opcion-desc" id="acc-d-espaciado">También entre letras, palabras y párrafos</span></span><span class="acc-interruptor" aria-hidden="true"></span></button>
+        <button type="button" class="acc-opcion" data-acc="fuente" aria-pressed="false" aria-labelledby="acc-n-fuente" aria-describedby="acc-d-fuente"><span class="acc-opcion-icono" aria-hidden="true"><i class="material-icons">text_fields</i></span><span class="acc-opcion-texto"><span class="acc-opcion-nombre" id="acc-n-fuente">Letra para baja visión</span><span class="acc-opcion-desc" id="acc-d-fuente">Atkinson Hyperlegible, letras fáciles de distinguir</span></span><span class="acc-interruptor" aria-hidden="true"></span></button>
+      </section>
     </div>
-    <p class="acc-grupo-titulo">Ver mejor</p>
-    <button type="button" class="acc-opcion" data-acc="contraste" aria-pressed="false"><i class="material-icons" aria-hidden="true">contrast</i><span>Alto contraste</span><span class="acc-interruptor" aria-hidden="true"></span></button>
-    <button type="button" class="acc-opcion" data-acc="enlaces" aria-pressed="false"><i class="material-icons" aria-hidden="true">link</i><span>Subrayar enlaces</span><span class="acc-interruptor" aria-hidden="true"></span></button>
-    <button type="button" class="acc-opcion" data-acc="espaciado" aria-pressed="false"><i class="material-icons" aria-hidden="true">format_line_spacing</i><span>Más espacio entre líneas</span><span class="acc-interruptor" aria-hidden="true"></span></button>
-    <button type="button" class="acc-opcion" data-acc="fuente" aria-pressed="false"><i class="material-icons" aria-hidden="true">text_fields</i><span>Letra para baja visión</span><span class="acc-interruptor" aria-hidden="true"></span></button>
-    <button type="button" class="btn-flat acc-restablecer" data-acc="restablecer"><i class="material-icons" aria-hidden="true">restart_alt</i>Restablecer todo</button>
+    <div class="acc-panel-pie">
+      <p class="acc-estado" id="acc-estado">Sin ajustes activos</p>
+      <button type="button" class="acc-restablecer" data-acc="restablecer" aria-describedby="acc-estado"><i class="material-icons" aria-hidden="true">restart_alt</i>Restablecer todo</button>
+    </div>
   </div>
-  <button type="button" class="acc-flotante-boton" id="acc-abrir" aria-expanded="false" aria-controls="acc-panel"><i class="material-icons" aria-hidden="true">accessibility_new</i><span>Accesibilidad</span></button>
+  <button type="button" class="acc-flotante-boton" id="acc-abrir" aria-expanded="false" aria-controls="acc-panel"><i class="material-icons" aria-hidden="true">accessibility_new</i><span class="acc-flotante-texto">Accesibilidad</span><span class="solo-lector" id="acc-activos-lector"></span><span class="acc-insignia" id="acc-insignia" aria-hidden="true" hidden></span></button>
 </aside>
 <!-- Materialize JS (CDN) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
 <!-- JavaScript propio -->
-<script src="js/main.js?v=20261202"></script>
+<script src="js/main.js?v=20261208"></script>
 </body>
 </html>

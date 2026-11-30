@@ -9,7 +9,25 @@
    El sitio no usa animaciones: todo cambia de forma inmediata. */
 document.addEventListener("DOMContentLoaded", function () {
   // Inicializar componentes de Materialize (sin animaciones largas)
-  M.Sidenav.init(document.querySelectorAll(".sidenav"), { inDuration: 150, outDuration: 100 });
+  // El botón «Menú» está a la derecha: el menú lateral entra por ese lado y el botón anuncia si está abierto
+  var botonMenu = document.querySelector(".boton-menu");
+  M.Sidenav.init(document.querySelectorAll(".sidenav"), {
+    edge: "right",
+    inDuration: 150,
+    outDuration: 100,
+    onOpenStart: function () { if (botonMenu) botonMenu.setAttribute("aria-expanded", "true"); },
+    // Al abrir, el foco entra al menú; al cerrar, vuelve al botón «Menú»
+    onOpenEnd: function (menu) { var primero = menu.querySelector("a[href]"); if (primero) primero.focus(); },
+    onCloseEnd: function () { if (botonMenu) { botonMenu.setAttribute("aria-expanded", "false"); botonMenu.focus(); } }
+  });
+  // Materialize no cierra el menú lateral con Escape: se agrega
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    document.querySelectorAll(".sidenav").forEach(function (menu) {
+      var instancia = M.Sidenav.getInstance(menu);
+      if (instancia && instancia.isOpen) instancia.close();
+    });
+  });
   M.Collapsible.init(document.querySelectorAll(".collapsible"), {
     accordion: false,
     inDuration: 0,
@@ -20,6 +38,7 @@ document.addEventListener("DOMContentLoaded", function () {
   M.Modal.init(document.querySelectorAll(".modal"), { inDuration: 0, outDuration: 0 });
 
   iniciarAccesibilidad();
+  iniciarTablasDesplazables();
 
   var pagina = document.body.dataset.pagina;
   if (pagina === "inicio") iniciarBienvenida();
@@ -88,14 +107,39 @@ function iniciarAccesibilidad() {
     guardarPreferencia("ty-texto", nivel);
     var indicador = document.getElementById("acc-tamano");
     if (indicador) indicador.textContent = (100 + nivel * 12.5) + " %";
+    // Medidor de 4 pasos del panel flotante
+    document.querySelectorAll("#acc-nivel span").forEach(function (s, i) { s.classList.toggle("activo", i <= nivel); });
+    // A− y A+ se marcan como no disponibles en los extremos (siguen enfocables)
+    marcarDisponible("menos", nivel > 0);
+    marcarDisponible("mas", nivel < MAXIMO);
+    actualizarResumen();
   }
   function aplicarOpcion(nombre, activa) {
     var op = OPCIONES_ACC[nombre];
     if (activa) html.setAttribute(op[1], op[2]); else html.removeAttribute(op[1]);
     guardarPreferencia(op[0], activa ? "1" : "0");
-    // La barra superior y el panel flotante muestran siempre el mismo estado
+    // Todos los botones de esa opción muestran el mismo estado
     document.querySelectorAll('[data-acc="' + nombre + '"]').forEach(function (b) { b.setAttribute("aria-pressed", activa ? "true" : "false"); });
     if (nombre === "fuente" && activa) cargarFuenteLegible();
+    actualizarResumen();
+  }
+  function marcarDisponible(accion, disponible) {
+    document.querySelectorAll('[data-acc="' + accion + '"]').forEach(function (b) {
+      if (disponible) b.removeAttribute("aria-disabled"); else b.setAttribute("aria-disabled", "true");
+    });
+  }
+  // Cuántos ajustes hay activos: se muestra en el panel y en la insignia del botón flotante
+  function actualizarResumen() {
+    var activos = nivel > 0 ? 1 : 0;
+    Object.keys(OPCIONES_ACC).forEach(function (n) { if (html.getAttribute(OPCIONES_ACC[n][1]) === OPCIONES_ACC[n][2]) activos++; });
+    var frase = activos === 0 ? "Sin ajustes activos" : activos === 1 ? "1 ajuste activo" : activos + " ajustes activos";
+    var estado = document.getElementById("acc-estado");
+    if (estado) estado.textContent = frase;
+    var insignia = document.getElementById("acc-insignia");
+    if (insignia) { insignia.textContent = activos; insignia.hidden = activos === 0; }
+    var lector = document.getElementById("acc-activos-lector");
+    if (lector) lector.textContent = activos ? "(" + frase + ")" : "";
+    marcarDisponible("restablecer", activos > 0);
   }
 
   aplicarTexto();
@@ -110,6 +154,7 @@ function iniciarAccesibilidad() {
         avisar(OPCIONES_ACC[accion][3] + (activa ? ": activado" : ": desactivado"), 2000, true);
         return;
       }
+      if (boton.getAttribute("aria-disabled") === "true") return;
       if (accion === "restablecer") {
         nivel = 0;
         aplicarTexto();
@@ -134,23 +179,69 @@ function iniciarPanelAccesibilidad() {
   var panel = document.getElementById("acc-panel");
   if (!boton || !panel) return;
   var contenedor = boton.closest(".acc-flotante");
+  // Otros botones que también abren el panel (p. ej. el del pie de página)
+  var otros = Array.prototype.slice.call(document.querySelectorAll("[data-abrir-acc]"));
+  var disparadores = [boton].concat(otros);
+  var origen = boton; // a dónde vuelve el foco al cerrar
 
-  function abrir() {
+  function marcar(abierto) {
+    disparadores.forEach(function (d) { d.setAttribute("aria-expanded", abierto ? "true" : "false"); });
+  }
+  function abrir(desde) {
+    origen = desde || boton;
     panel.hidden = false;
-    boton.setAttribute("aria-expanded", "true");
+    marcar(true);
     document.getElementById("acc-titulo").focus();
   }
   function cerrar(devolverFoco) {
     if (panel.hidden) return;
     panel.hidden = true;
-    boton.setAttribute("aria-expanded", "false");
-    if (devolverFoco) boton.focus();
+    marcar(false);
+    if (devolverFoco) origen.focus();
   }
-  boton.addEventListener("click", function () { if (panel.hidden) abrir(); else cerrar(false); });
+  boton.addEventListener("click", function () { if (panel.hidden) abrir(boton); else cerrar(false); });
+  otros.forEach(function (d) { d.addEventListener("click", function () { abrir(d); }); });
   document.getElementById("acc-cerrar").addEventListener("click", function () { cerrar(true); });
-  // Escape cierra y devuelve el foco al botón; un clic fuera del panel también lo cierra
+  // Escape cierra y devuelve el foco a quien abrió el panel; un clic fuera del panel también lo cierra
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) cerrar(true); });
-  document.addEventListener("click", function (e) { if (!contenedor.contains(e.target)) cerrar(false); });
+  document.addEventListener("click", function (e) {
+    if (!contenedor.contains(e.target) && !e.target.closest("[data-abrir-acc]")) cerrar(false);
+  });
+  // Si el foco sale del widget con Tab o Mayús+Tab, el panel se cierra para no quedar abierto encima del contenido
+  contenedor.addEventListener("focusout", function (e) {
+    if (e.relatedTarget && !contenedor.contains(e.relatedTarget)) cerrar(false);
+  });
+}
+
+// Tablas que no caben en el celular: su caja se desplaza de lado. Para poder desplazarla con
+// el teclado se vuelve enfocable y se nombra (WCAG 2.1.1); si cabe, no agrega una parada de Tab.
+function iniciarTablasDesplazables() {
+  var cajas = document.querySelectorAll(".tabla-contenedor");
+  if (!cajas.length) return;
+  function revisar(caja) {
+    if (caja.scrollWidth > caja.clientWidth + 1) {
+      var titulo = caja.querySelector("caption") || (caja.closest("section, .panel-caja, div") || caja).querySelector("h2, h3");
+      caja.tabIndex = 0;
+      caja.classList.add("desborda");
+      caja.setAttribute("role", "region");
+      caja.setAttribute("aria-label", (titulo ? titulo.textContent.trim() : "Tabla") + " (se desplaza de lado)");
+    } else if (caja.hasAttribute("tabindex")) {
+      caja.removeAttribute("tabindex");
+      caja.classList.remove("desborda");
+      caja.removeAttribute("role");
+      caja.removeAttribute("aria-label");
+    }
+  }
+  if ("ResizeObserver" in window) {
+    // Observa la caja y su tabla: la del Panel de atención cambia de tamaño al llegar turnos
+    var observador = new ResizeObserver(function (entradas) {
+      entradas.forEach(function (e) { revisar(e.target.closest(".tabla-contenedor")); });
+    });
+    cajas.forEach(function (caja) { observador.observe(caja); if (caja.firstElementChild) observador.observe(caja.firstElementChild); });
+  } else {
+    cajas.forEach(revisar);
+    window.addEventListener("resize", function () { cajas.forEach(revisar); });
+  }
 }
 
 /* 1. Mensaje de bienvenida */
