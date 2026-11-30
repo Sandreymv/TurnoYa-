@@ -253,7 +253,7 @@ El sitio también lo visitan adultos mayores y personas con baja visión, así q
 | Tarjetas blancas con borde, sin sombras ni rotaciones | Aspecto serio y ordenado |
 | Formulario con etiquetas siempre visibles y errores escritos como texto | Los lectores de pantalla los leen |
 | Avisos («Es tu turno») anunciados con `aria-live` | Accesible para personas ciegas |
-| Logo y slogan centrados en la cabecera | Punto de referencia fijo y simétrico en todas las páginas |
+| Logo y slogan a la izquierda; «Pedir turno» y «Menú» a la derecha | El patrón más conocido: arriba a la izquierda siempre está el logo y lleva al inicio, y las acciones quedan juntas al lado contrario |
 | Rol de administrador (`admin.html`): llama, repite el llamado, finaliza y marca ausencias | Los turnos ya no avanzan solos; el contenido cambia solo cuando el personal actúa |
 
-La captura `proyecto_integrador/img/capturas/sobrio-index.webp` muestra el inicio con este rediseño y se compara con la versión editorial en la página **Estilo**.
+Las capturas `proyecto_integrador/img/capturas/antigua-index.webp` (primera versión) y `ahora-index.webp` (versión actual) se comparan con un deslizador en la página **Estilo**.
