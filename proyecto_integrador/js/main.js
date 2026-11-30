@@ -295,16 +295,6 @@ function iniciarAvances() {
   document.getElementById("progreso-general").setAttribute("aria-valuenow", porcentaje);
   document.getElementById("texto-progreso").textContent = porcentaje + "% completado";
   document.getElementById("numero-progreso").textContent = porcentaje + "%";
-
-  // d) Cambiar el color de fondo de la página al hacer clic
-  // Solo tonos claros de la paleta de TurnoYa: blanco, papel, índigo claro y ámbar claro
-  var colores = ["#ffffff", "#faf6ee", "#ececf9", "#fff4dc"];
-  var indice = 0;
-  document.getElementById("btn-color").addEventListener("click", function () {
-    indice = (indice + 1) % colores.length;
-    document.body.style.backgroundColor = colores[indice];
-    avisar("Color de fondo cambiado", 1500);
-  });
 }
 
 /* 3. Contacto: validación del formulario */

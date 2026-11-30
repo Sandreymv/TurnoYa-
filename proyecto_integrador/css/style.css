@@ -515,7 +515,7 @@ nav.menu-principal {
 
 /* ============ 11. AVANCES ============ */
 .card-progreso .card-content { padding: clamp(24px, 4vw, 36px); }
-.progreso-grid { display: grid; grid-template-columns: auto 1fr auto; gap: clamp(1.25rem, 4vw, 2.5rem); align-items: center; }
+.progreso-grid { display: grid; grid-template-columns: auto 1fr; gap: clamp(1.25rem, 4vw, 2.5rem); align-items: center; }
 .numero-progreso {
   font-family: var(--fuente-primaria);
   font-weight: 700;
@@ -1139,8 +1139,6 @@ html { scroll-behavior: auto; }
   .pasos, .reglas { grid-template-columns: 1fr; }
   .tablero { grid-template-columns: 1fr 1fr; }
   .tablero .llamado-actual { grid-column: 1 / -1; }
-  .progreso-grid { grid-template-columns: auto 1fr; }
-  .progreso-grid .progreso-boton { grid-column: 1 / -1; }
   .pie-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "marca acc" "nav nav"; gap: 2rem; }
   .fuentes, .regla-color { grid-template-columns: 1fr; }
   .paleta { grid-template-columns: repeat(2, 1fr); }
