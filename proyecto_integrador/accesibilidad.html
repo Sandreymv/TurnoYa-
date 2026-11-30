@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TurnoYa: pruebas de accesibilidad del sitio con WAVE, Lighthouse y axe, errores encontrados y cómo se corrigieron.">
+  <meta name="theme-color" content="#15153F">
+  <link rel="icon" type="image/webp" href="img/logo-icono.webp">
+  <title>Accesibilidad | TurnoYa</title>
+  <!-- Aplica antes de pintar las preferencias de accesibilidad guardadas (tamaño de texto y contraste) -->
+  <script>(function(){var h=document.documentElement;try{var t=localStorage.getItem("ty-texto");if(t)h.setAttribute("data-texto",t);if(localStorage.getItem("ty-contraste")==="1")h.setAttribute("data-contraste","alto");}catch(e){}})();</script>
+  <!-- Materialize CSS (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <!-- Iconos y tipografía -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Tipografía primaria: Poppins (títulos, logo, botones) · Secundaria: Inter (texto) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap">
+  <!-- Estilos propios (?v= obliga al navegador a descargar la versión nueva) -->
+  <link rel="stylesheet" href="css/style.css?v=20261201">
+</head>
+<body data-pagina="accesibilidad">
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+<div class="barra-superior" role="region" aria-label="Accesibilidad y acceso de funcionarios">
+  <div class="container barra-superior-contenido">
+    <p>Proyecto Integrador I · Universidad del Valle, Sede Tuluá</p>
+    <a class="barra-enlace" href="admin.html"><i class="material-icons" aria-hidden="true">badge</i>Acceso funcionarios</a>
+    <div class="acc" role="group" aria-label="Opciones de accesibilidad">
+      <span class="acc-titulo" aria-hidden="true">Texto:</span>
+      <button type="button" class="acc-btn" data-acc="menos" aria-label="A− reducir el tamaño del texto">A−</button>
+      <button type="button" class="acc-btn" data-acc="normal" aria-label="A tamaño de texto normal">A</button>
+      <button type="button" class="acc-btn" data-acc="mas" aria-label="A+ aumentar el tamaño del texto">A+</button>
+      <button type="button" class="acc-btn" data-acc="contraste" aria-pressed="false"><i class="material-icons" aria-hidden="true">contrast</i>Alto contraste</button>
+    </div>
+  </div>
+</div>
+<header class="cabecera">
+  <div class="container cabecera-contenido">
+    <a href="#" data-target="menu-movil" class="sidenav-trigger boton-menu cabecera-izq" aria-label="Abrir menú de navegación"><i class="material-icons" aria-hidden="true">menu</i><span aria-hidden="true">Menú</span></a>
+    <a href="index.html" class="marca"><img src="img/logo-icono.webp" alt="" width="44" height="44"><span class="marca-texto"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span><span class="marca-slogan">Haz la fila sin estar en ella</span></span><span class="solo-lector"> (ir al inicio)</span></a>
+    <a class="btn cabecera-cta" href="turnos.html">Pedir turno</a>
+  </div>
+  <nav class="menu-principal" aria-label="Menú principal">
+    <div class="container"><ul><li><a href="index.html">Inicio</a></li><li><a href="turnos.html">Turnos</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="objetivos.html">Objetivos</a></li><li><a href="avances.html">Avances</a></li><li><a href="contacto.html">Contacto</a></li><li><a href="estilo.html">Estilo</a></li><li><a href="accesibilidad.html" aria-current="page">Accesibilidad</a></li></ul></div>
+  </nav>
+</header>
+<div role="navigation" aria-label="Menú para celular"><ul class="sidenav" id="menu-movil"><li><div class="sidenav-logo"><img src="img/logo-icono.webp" alt="" width="40" height="40"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span></div></li><li><a href="index.html">Inicio</a></li><li><a href="turnos.html">Turnos</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="objetivos.html">Objetivos</a></li><li><a href="avances.html">Avances</a></li><li><a href="contacto.html">Contacto</a></li><li><a href="estilo.html">Estilo</a></li><li><a href="accesibilidad.html" aria-current="page">Accesibilidad</a></li><li class="sidenav-separado"><a href="admin.html">Acceso funcionarios</a></li></ul></div>
+<main id="contenido" tabindex="-1">
+<section class="encabezado-pagina">
+  <div class="container">
+    <div class="migas" role="navigation" aria-label="Estás aquí"><ol><li><a href="index.html">Inicio</a></li><li aria-current="page">Accesibilidad</li></ol></div>
+    <h1>Pruebas de accesibilidad</h1>
+    <p class="encabezado-intro">Cómo probamos que TurnoYa lo pueda usar cualquier persona: herramientas, resultados con capturas y lo que corregimos.</p>
+  </div>
+</section>
+<!-- Índice -->
+<section class="seccion seccion-compacta" aria-labelledby="titulo-indice">
+<div class="container">
+  <h2 class="solo-lector" id="titulo-indice">En esta página</h2>
+  <div class="indice" role="navigation" aria-label="En esta página">
+    <ol>
+      <li><a href="#introduccion">Introducción</a></li>
+      <li><a href="#objetivos">Objetivos</a></li>
+      <li><a href="#herramientas">Herramientas (resultados esperados)</a></li>
+      <li><a href="#actividad">Actividad: prueba de TurnoYa</a></li>
+      <li><a href="#hallazgos">Errores encontrados y corregidos</a></li>
+      <li><a href="#manuales">Pruebas manuales</a></li>
+      <li><a href="#conclusiones">Conclusiones</a></li>
+    </ol>
+  </div>
+</div>
+</section>
+
+<!-- 1. Introducción -->
+<section class="seccion seccion-borde" id="introduccion" aria-labelledby="titulo-intro">
+<div class="container">
+  <p class="antetitulo">1 · Introducción</p>
+  <h2 class="titulo-seccion" id="titulo-intro">¿Por qué probar la accesibilidad?</h2>
+  <div class="intro-grid">
+    <div class="limite-texto">
+      <p class="texto-grande">Una <b>prueba de accesibilidad</b> revisa si un sitio lo pueden usar personas con discapacidad visual, auditiva, motriz o cognitiva, y también adultos mayores o alguien con el celular al sol.</p>
+      <p>En TurnoYa es especialmente importante: quienes piden un turno en un hospital, una EPS o una alcaldía son muchas veces adultos mayores o personas con baja visión. Si no pueden pedir el turno en la web, vuelven a la fila física.</p>
+      <p>Además es una obligación: en Colombia la <b>Ley 1618 de 2013</b> exige garantizar el acceso de las personas con discapacidad a la información, y la <b>Resolución MinTIC 1519 de 2020</b> pide que los sitios web cumplan las pautas <b>WCAG 2.1 nivel AA</b>.</p>
+    </div>
+    <div>
+      <div class="dato-destacado">
+        <span class="dato-destacado-numero">1 de cada 6</span>
+        <span>personas en el mundo vive con una discapacidad importante (OMS, 2023).</span>
+      </div>
+      <h3 class="subtitulo-chico">Los cuatro principios de las WCAG</h3>
+      <dl class="principios">
+        <div><dt>Perceptible</dt><dd>Se puede ver u oír: texto alternativo, buen contraste.</dd></div>
+        <div><dt>Operable</dt><dd>Se puede usar con teclado, sin límites de tiempo ni movimiento molesto.</dd></div>
+        <div><dt>Comprensible</dt><dd>Lenguaje claro, errores explicados.</dd></div>
+        <div><dt>Robusto</dt><dd>Funciona con lectores de pantalla y otros programas de apoyo.</dd></div>
+      </dl>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 2. Objetivos -->
+<section class="seccion seccion-papel" id="objetivos" aria-labelledby="titulo-objetivos">
+<div class="container">
+  <p class="antetitulo">2 · Objetivos</p>
+  <h2 class="titulo-seccion" id="titulo-objetivos">Aprender métodos y herramientas para probar la accesibilidad</h2>
+  <ol class="pasos">
+    <li class="paso"><span class="paso-numero" aria-hidden="true">1</span><h3>Pruebas automáticas</h3><p>Usar <b>WAVE</b>, <b>Lighthouse</b> y <b>axe</b> para encontrar en segundos los errores que se pueden detectar con código.</p></li>
+    <li class="paso"><span class="paso-numero" aria-hidden="true">2</span><h3>Pruebas manuales</h3><p>Recorrer el sitio solo con el teclado, con lector de pantalla, con zoom y en alto contraste: lo que las máquinas no ven.</p></li>
+    <li class="paso"><span class="paso-numero" aria-hidden="true">3</span><h3>Corregir y repetir</h3><p>Entender cada error, relacionarlo con su criterio WCAG, corregirlo en el código y volver a probar.</p></li>
+  </ol>
+</div>
+</section>
+
+<!-- 3. Herramientas -->
+<section class="seccion" id="herramientas" aria-labelledby="titulo-herramientas">
+<div class="container">
+  <p class="antetitulo">3 · Resultados esperados</p>
+  <h2 class="titulo-seccion" id="titulo-herramientas">Herramientas para probar la accesibilidad</h2>
+  <p class="limite-texto">Ninguna herramienta lo encuentra todo. Por eso combinamos tres automáticas con pruebas hechas a mano.</p>
+  <div class="tabla-contenedor">
+    <table class="tabla tabla-herramientas">
+      <caption class="solo-lector">Comparación de herramientas de accesibilidad</caption>
+      <thead><tr><th scope="col">Herramienta</th><th scope="col">Qué es</th><th scope="col">Cómo se usa</th><th scope="col">Qué muestra</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">WAVE</th><td>Extensión gratuita de WebAIM (Utah State University).</td><td>Se instala en Chrome o Firefox y se pulsa su ícono sobre la página.</td><td>Íconos encima de la propia página: errores (rojo), alertas (amarillo), contraste, estructura y ARIA.</td></tr>
+        <tr><th scope="row">Lighthouse</th><td>Auditoría de Google incluida en Chrome (DevTools).</td><td>F12 → pestaña «Lighthouse» → marcar «Accesibilidad» → «Analizar».</td><td>Un puntaje de 0 a 100 y la lista de auditorías que fallan, con el elemento exacto.</td></tr>
+        <tr><th scope="row">axe-core</th><td>Motor de reglas de Deque; es el que usa Lighthouse por dentro.</td><td>Extensión «axe DevTools» o desde código en pruebas automáticas.</td><td>Infracciones con su impacto (crítico, grave, moderado) y el criterio WCAG.</td></tr>
+        <tr><th scope="row">Teclado</th><td>Prueba manual, sin instalar nada.</td><td>Recorrer todo con Tab, Shift+Tab, Enter y Espacio, sin mouse.</td><td>Si todo se alcanza, si el foco se ve y si el orden tiene sentido.</td></tr>
+        <tr><th scope="row">Lector de pantalla</th><td>NVDA (Windows, gratis) u Orca (Linux).</td><td>Escuchar la página con los ojos cerrados.</td><td>Si los botones tienen nombre, si los avisos se anuncian y si los títulos ordenan la lectura.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- 4. Actividad -->
+<section class="seccion seccion-papel" id="actividad" aria-labelledby="titulo-actividad">
+<div class="container">
+  <p class="antetitulo">4 · Actividad</p>
+  <h2 class="titulo-seccion" id="titulo-actividad">Prueba de accesibilidad de TurnoYa</h2>
+  <div class="metodo">
+    <div><span class="metodo-dato">Qué probamos</span><p>La <b>versión antigua</b> del sitio (5 páginas, primera entrega con Materialize) y la <b>versión actual</b> (9 páginas, diseño accesible).</p></div>
+    <div><span class="metodo-dato">Con qué</span><p><b>Lighthouse 13.6</b> y <b>axe-core 4.14</b> en Chrome (modo escritorio), <b>WAVE</b> en el navegador y el árbol de accesibilidad de Chrome. Pruebas del 29 de noviembre de 2026.</p></div>
+    <div><span class="metodo-dato">Criterio</span><p>WCAG 2.2 nivel AA, el que pide la Resolución 1519 de 2020, más las buenas prácticas de axe.</p></div>
+  </div>
+
+  <h3 class="subtitulo-estilo" id="comparacion">Las dos versiones</h3>
+  <div class="capturas-dos">
+    <figure class="captura">
+      <img src="img/accesibilidad/comparar-antigua.webp" alt="Inicio de la versión antigua: barra índigo con el menú, título TurnoYa sobre un fondo con círculos y una tarjeta de turno actual" width="1366" height="860" loading="lazy">
+      <figcaption><b>Versión antigua:</b> menú pequeño, texto blanco sobre fondo con círculos decorativos, texto base de 15 px.</figcaption>
+    </figure>
+    <figure class="captura">
+      <img src="img/accesibilidad/comparar-ahora.webp" alt="Inicio de la versión actual: barra de accesibilidad, logo centrado, menú índigo y ejemplo de turno sobre fondo liso" width="1366" height="860" loading="lazy">
+      <figcaption><b>Versión actual:</b> barra de accesibilidad, enlace para saltar al contenido, texto de 18 px y fondos lisos.</figcaption>
+    </figure>
+  </div>
+
+  <!-- 4.1 Lighthouse -->
+  <h3 class="subtitulo-estilo" id="lighthouse">4.1 Lighthouse</h3>
+  <p class="limite-texto">Lighthouse da un puntaje por categoría. Nos interesa <b>Accesibilidad</b>, pero también mostramos las otras categorías porque se miden en la misma prueba.</p>
+  <div class="capturas-dos">
+    <figure class="captura">
+      <img src="img/accesibilidad/lh-antigua-puntajes.webp" alt="Informe de Lighthouse del inicio en la versión antigua: Accesibilidad 94" width="1100" height="420" loading="lazy">
+      <figcaption><b>Versión antigua:</b> Accesibilidad 94. Fallan dos auditorías: tamaño de los enlaces y orden de los títulos.</figcaption>
+    </figure>
+    <figure class="captura">
+      <img src="img/accesibilidad/lh-ahora-puntajes.webp" alt="Informe de Lighthouse del inicio en la versión actual: Accesibilidad 100" width="1100" height="420" loading="lazy">
+      <figcaption><b>Versión actual:</b> Accesibilidad 100 en todas las páginas.</figcaption>
+    </figure>
+  </div>
+  <div class="tabla-contenedor">
+    <table class="tabla tabla-puntajes">
+      <caption>Puntaje de Accesibilidad en Lighthouse por página (escritorio)</caption>
+      <thead><tr><th scope="col">Página</th><th scope="col">Versión antigua</th><th scope="col">1.ª prueba del diseño nuevo</th><th scope="col">Ahora (corregido)</th></tr></thead>
+      <tbody><tr><th scope="row">Inicio</th><td><span class="puntaje puntaje-medio">94</span></td><td><span class="puntaje puntaje-alto">100</span></td><td><span class="puntaje puntaje-alto">100</span></td></tr><tr><th scope="row">Nosotros</th><td><span class="puntaje puntaje-medio">94</span></td><td><span class="puntaje puntaje-alto">100</span></td><td><span class="puntaje puntaje-alto">100</span></td></tr><tr><th scope="row">Objetivos</th><td><span class="puntaje puntaje-medio">94</span></td><td><span class="puntaje puntaje-alto">100</span></td><td><span class="puntaje puntaje-alto">100</span></td></tr><tr><th scope="row">Avances</th><td><span class="puntaje puntaje-medio">94</span></td><td><span class="puntaje puntaje-alto">100</span></td><td><span class="puntaje puntaje-alto">100</span></td></tr><tr><th scope="row">Contacto</th><td><span class="puntaje puntaje-medio">94</span></td><td><span class="puntaje puntaje-alto">100</span></td><td><span class="puntaje puntaje-alto">100</span></td></tr><tr><th scope="row">Turnos</th><td>No existía</td><td><span class="puntaje puntaje-alto">100</span></td><td><span class="puntaje puntaje-alto">100</span></td></tr><tr><th scope="row">Estilo</th><td>No existía</td><td><span class="puntaje puntaje-alto">100</span></td><td><span class="puntaje puntaje-alto">100</span></td></tr><tr><th scope="row">Panel de atención</th><td>No existía</td><td><span class="puntaje puntaje-alto">100</span></td><td><span class="puntaje puntaje-alto">100</span></td></tr><tr><th scope="row">Accesibilidad</th><td>No existía</td><td>—</td><td><span class="puntaje puntaje-alto">100</span></td></tr></tbody>
+    </table>
+  </div>
+  <p class="nota-pagina"><i class="material-icons" aria-hidden="true">info</i> <span>En la 1.ª prueba del diseño nuevo el puntaje ya era 100, pero Lighthouse avisó de «nombres que no coinciden con la etiqueta». Esa auditoría todavía no suma al puntaje, así que la corregimos igual: un 100 no significa «sin errores».</span></p>
+
+  <!-- 4.2 WAVE -->
+  <h3 class="subtitulo-estilo" id="wave">4.2 WAVE</h3>
+  <p class="limite-texto">WAVE pinta íconos encima de la página. Así se lee su resumen:</p>
+  <ul class="leyenda-wave">
+    <li><span class="icono-wave wave-error" aria-hidden="true">!</span><span><b>Errores:</b> fallas seguras (imagen sin texto alternativo, botón vacío). Siempre se corrigen.</span></li>
+    <li><span class="icono-wave wave-contraste" aria-hidden="true">◐</span><span><b>Errores de contraste:</b> texto que no alcanza 4.5:1 con su fondo.</span></li>
+    <li><span class="icono-wave wave-alerta" aria-hidden="true">?</span><span><b>Alertas:</b> posibles problemas que una persona debe revisar.</span></li>
+    <li><span class="icono-wave wave-funcion" aria-hidden="true">✓</span><span><b>Funciones, estructura y ARIA:</b> cosas bien hechas (textos alternativos, títulos, regiones) que ayudan a entender la página.</span></li>
+  </ul>
+  <div class="capturas-dos">
+    <figure class="captura sin-captura">
+      <!-- Al tener la captura, reemplazar el párrafo por: <img src="img/accesibilidad/wave-antigua.webp" alt="…" loading="lazy"> -->
+      <p class="captura-falta"><span>Captura pendiente: guardar como <code>img/accesibilidad/wave-antigua.webp</code></span></p>
+      <figcaption><b>Versión antigua:</b> WAVE sobre el inicio.</figcaption>
+    </figure>
+    <figure class="captura sin-captura">
+      <!-- Al tener la captura, reemplazar el párrafo por: <img src="img/accesibilidad/wave-ahora.webp" alt="…" loading="lazy"> -->
+      <p class="captura-falta"><span>Captura pendiente: guardar como <code>img/accesibilidad/wave-ahora.webp</code></span></p>
+      <figcaption><b>Versión actual:</b> WAVE sobre el inicio.</figcaption>
+    </figure>
+  </div>
+
+  <!-- 4.3 axe -->
+  <h3 class="subtitulo-estilo" id="axe">4.3 axe-core</h3>
+  <p class="limite-texto">axe revisa más reglas que Lighthouse (incluye buenas prácticas) y separa lo que <b>falla seguro</b> de lo que <b>hay que revisar a mano</b>.</p>
+  <div class="tabla-contenedor">
+    <table class="tabla tabla-puntajes">
+      <caption>Resultados de axe-core en todas las páginas (WCAG 2.2 AA + buenas prácticas)</caption>
+      <thead><tr><th scope="col">Versión</th><th scope="col">Infracciones (reglas distintas)</th><th scope="col">Elementos con infracción</th><th scope="col">Para revisar a mano</th></tr></thead>
+      <tbody><tr><th scope="row">Versión antigua · 5 páginas</th><td>4 <span class="texto-suave">(<code>heading-order</code>, <code>page-has-heading-one</code>, <code>region</code>, <code>target-size</code>)</span></td><td>30</td><td>7</td></tr><tr><th scope="row">1.ª prueba del diseño nuevo · 8 páginas</th><td>2 <span class="texto-suave">(<code>label-content-name-mismatch</code>, <code>region</code>)</span></td><td>40</td><td>8</td></tr><tr><th scope="row">Ahora (corregido) · 9 páginas</th><td>0 <span class="texto-suave">(ninguna)</span></td><td>0</td><td>11</td></tr></tbody>
+    </table>
+  </div>
+  <p class="nota-pagina"><i class="material-icons" aria-hidden="true">info</i> <span>La 1.ª prueba del diseño nuevo muestra más elementos (40) que la versión antigua (30) porque un mismo error se repite en cada página: los botones A−/A+ y el logo, en las 8 páginas. Son menos tipos de error (2 reglas frente a 4) y se corrigen en un solo lugar. Los «para revisar a mano» que quedan hoy no son errores: son el botón «A» (una sola letra) y los íconos decorativos de la leyenda de WAVE.</span></p>
+
+  <!-- 4.4 Lector de pantalla -->
+  <h3 class="subtitulo-estilo" id="lector">4.4 Lo que oye un lector de pantalla</h3>
+  <p class="limite-texto">Revisamos el <b>árbol de accesibilidad</b> de Chrome (DevTools → Elementos → Accesibilidad), que es lo que lee un lector de pantalla. Aquí aparecieron los errores que las herramientas automáticas no marcan:</p>
+  <div class="tabla-contenedor">
+    <table class="tabla tabla-herramientas">
+      <caption class="solo-lector">Comparación de lo que anuncia el lector de pantalla en la versión antigua y en la actual</caption>
+      <thead><tr><th scope="col">Elemento</th><th scope="col">Versión antigua: el lector oye</th><th scope="col">Versión actual: el lector oye</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Título en Nosotros</th><td>«título nivel 3, <b>flag</b> Misión»</td><td>«título nivel 3, Misión»</td></tr>
+        <tr><th scope="row">Botón del formulario</th><td>«botón, Enviar mensaje <b>send</b>»</td><td>«botón, Enviar mensaje»</td></tr>
+        <tr><th scope="row">Campo con error</th><td>«Nombre, campo de texto» (no avisa del error)</td><td>«Nombre, campo de texto, <b>no válido</b>, Escribe tu nombre (mínimo 3 caracteres)»</td></tr>
+        <tr><th scope="row">Objetivo desplegable</th><td>«<b>looks_two</b> Diseñar la arquitectura…» (texto, no botón)</td><td>«botón, Diseñar la arquitectura…, <b>contraído</b>»</td></tr>
+        <tr><th scope="row">Avance</th><td>«<b>lightbulb</b> Definición de la idea…»</td><td>«Definición de la idea…»</td></tr>
+        <tr><th scope="row">Foto del equipo</th><td>«imagen, Avatar de Integrante 1»</td><td>«imagen, Foto de Sebastian Cardona»</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- 5. Hallazgos -->
+<section class="seccion" id="hallazgos" aria-labelledby="titulo-hallazgos">
+<div class="container">
+  <p class="antetitulo">5 · Errores encontrados</p>
+  <h2 class="titulo-seccion" id="titulo-hallazgos">Qué encontramos y cómo lo corregimos</h2>
+  <p class="limite-texto">Cada error con su captura, el criterio WCAG que incumple, la herramienta que lo encontró y el código antes y después. Los que tienen el borde izquierdo ámbar (y no rojo) los encontramos probando a mano.</p>
+  <div class="hallazgos">
+    <article class="hallazgo">
+      <div class="hallazgo-texto">
+        <h3>Enlaces demasiado pequeños para tocar</h3>
+        <p class="hallazgo-etiquetas"><span class="etiqueta etiqueta-impacto">Grave</span><span class="etiqueta">WCAG 2.5.8 Tamaño del objetivo</span><span class="etiqueta">Lighthouse y axe</span></p>
+        <dl>
+          <dt>Qué encontramos</dt><dd><b>Versión antigua</b>, en las 5 páginas: los enlaces del pie medían <b>19 px de alto</b> y estaban pegados entre sí. El mínimo es 24 × 24 px.</dd>
+          <dt>Por qué importa</dt><dd>Un adulto mayor o alguien con temblor en las manos toca el enlace equivocado. Fue la falla que más bajó el puntaje de Lighthouse (94).</dd>
+          <dt>Corrección</dt>
+          <dd><code class="codigo codigo-mal">&lt;li&gt;&lt;a href="nosotros.html"&gt;Nosotros&lt;/a&gt;&lt;/li&gt;  /* 19 px de alto, sin separación */</code><code class="codigo codigo-bien">.pie a { font-size: 1.05rem; line-height: 1.6 }  .pie li { margin-bottom: 10px }  /* 27 px de alto */</code></dd>
+        </dl>
+      </div>
+      <figure>
+        <img src="img/accesibilidad/hallazgo-antigua-enlaces.webp" alt="Pie de la versión antigua con los enlaces y el título Enlaces marcados en rojo" loading="lazy">
+        <figcaption>Pie de la versión antigua: enlaces de 19 px y el título <code>&lt;h5&gt;</code>.</figcaption>
+      </figure>
+    </article>
+    <article class="hallazgo">
+      <div class="hallazgo-texto">
+        <h3>Páginas sin título principal y títulos que saltan de nivel</h3>
+        <p class="hallazgo-etiquetas"><span class="etiqueta etiqueta-impacto">Moderado</span><span class="etiqueta">WCAG 1.3.1 · 2.4.6</span><span class="etiqueta">Lighthouse y axe</span></p>
+        <dl>
+          <dt>Qué encontramos</dt><dd><b>Versión antigua</b>: 4 de las 5 páginas no tenían <code>&lt;h1&gt;</code> (empezaban en un <code>&lt;h2&gt;</code>), y el pie usaba <code>&lt;h5&gt;</code> «Enlaces» sin <code>h3</code> ni <code>h4</code> antes.</dd>
+          <dt>Por qué importa</dt><dd>Quien usa lector de pantalla salta de título en título para orientarse. Sin <code>h1</code> no sabe de qué trata la página, y si salta de h2 a h5 cree que se perdió una sección.</dd>
+          <dt>Corrección</dt>
+          <dd><code class="codigo codigo-mal">&lt;h2 class="titulo-seccion"&gt;Misión y visión&lt;/h2&gt; … &lt;h5 class="white-text"&gt;Enlaces&lt;/h5&gt;</code><code class="codigo codigo-bien">&lt;h1&gt;Las personas detrás de TurnoYa&lt;/h1&gt; … &lt;h2 class="pie-titulo"&gt;Explora&lt;/h2&gt;</code></dd>
+        </dl>
+      </div>
+      <figure>
+        <img src="img/accesibilidad/lh-antigua-heading-order.webp" alt="Auditoría de Lighthouse que falla: los encabezados no aparecen en orden secuencial; elemento con error: h5 Enlaces" loading="lazy">
+        <figcaption>Informe de Lighthouse de la versión antigua: señala el <code>&lt;h5&gt;</code> «Enlaces».</figcaption>
+      </figure>
+    </article>
+    <article class="hallazgo hallazgo-manual">
+      <div class="hallazgo-texto">
+        <h3>Íconos que el lector de pantalla lee en voz alta</h3>
+        <p class="hallazgo-etiquetas"><span class="etiqueta etiqueta-impacto">Grave</span><span class="etiqueta">WCAG 1.1.1 · 1.3.1</span><span class="etiqueta">Prueba manual (árbol de accesibilidad)</span></p>
+        <dl>
+          <dt>Qué encontramos</dt><dd><b>Versión antigua</b>: 46 íconos de Material Icons sin <code>aria-hidden</code>. Como el ícono es una palabra en inglés, el lector la dice: el título se oye «<b>flag</b> Misión», el botón «Enviar mensaje <b>send</b>» y los avances «<b>lightbulb</b> Definición de la idea…».</dd>
+          <dt>Por qué importa</dt><dd>Ninguna herramienta automática lo marcó como error: lo encontramos revisando el árbol de accesibilidad de Chrome, que es lo que «escucha» un lector de pantalla.</dd>
+          <dt>Corrección</dt>
+          <dd><code class="codigo codigo-mal">&lt;h3&gt;&lt;i class="material-icons left"&gt;flag&lt;/i&gt;Misión&lt;/h3&gt;</code><code class="codigo codigo-bien">&lt;h3&gt;&lt;i class="material-icons" aria-hidden="true"&gt;flag&lt;/i&gt;Misión&lt;/h3&gt;</code></dd>
+        </dl>
+      </div>
+      <figure>
+        <img src="img/accesibilidad/hallazgo-antigua-iconos.webp" alt="Nosotros en la versión antigua: el título Misión y los títulos de sección marcados en rojo" loading="lazy">
+        <figcaption>Nosotros antiguo: el lector oye «flag Misión», y la página empieza en un <code>&lt;h2&gt;</code>.</figcaption>
+      </figure>
+    </article>
+    <article class="hallazgo hallazgo-manual">
+      <div class="hallazgo-texto">
+        <h3>Errores del formulario que solo se ven</h3>
+        <p class="hallazgo-etiquetas"><span class="etiqueta etiqueta-impacto">Grave</span><span class="etiqueta">WCAG 3.3.1 · 4.1.2</span><span class="etiqueta">Prueba manual</span></p>
+        <dl>
+          <dt>Qué encontramos</dt><dd><b>Versión antigua</b>, Contacto: al enviar vacío, los campos se ponían rojos y el mensaje aparecía debajo, pero el campo no quedaba marcado como inválido (<code>aria-invalid</code>) ni conectado a su mensaje (<code>aria-describedby</code>).</dd>
+          <dt>Por qué importa</dt><dd>Una persona ciega oye «Nombre, campo de texto» y no sabe que tiene un error ni cuál es. Hoy el lector dice «Nombre, campo de texto, <b>no válido</b>, Escribe tu nombre (mínimo 3 caracteres)».</dd>
+          <dt>Corrección</dt>
+          <dd><code class="codigo codigo-mal">&lt;input id="nombre" type="text"&gt; &lt;label for="nombre"&gt;Nombre&lt;/label&gt; &lt;span class="helper-text" data-error="…"&gt;</code><code class="codigo codigo-bien">&lt;input id="nombre" aria-describedby="error-nombre" aria-invalid="true"&gt; &lt;span id="error-nombre" aria-live="polite"&gt;Escribe tu nombre…&lt;/span&gt;</code></dd>
+        </dl>
+      </div>
+      <figure>
+        <img src="img/accesibilidad/hallazgo-antigua-formulario.webp" alt="Formulario de contacto de la versión antigua con errores en rojo; marcados el campo Nombre y el botón Enviar" loading="lazy">
+        <figcaption>Contacto antiguo tras enviar vacío: el error solo se ve, y el botón se oye «Enviar mensaje send».</figcaption>
+      </figure>
+    </article>
+    <article class="hallazgo hallazgo-manual">
+      <div class="hallazgo-texto">
+        <h3>Objetivos desplegables que no son botones</h3>
+        <p class="hallazgo-etiquetas"><span class="etiqueta etiqueta-impacto">Grave</span><span class="etiqueta">WCAG 4.1.2 · 2.1.1</span><span class="etiqueta">Prueba manual</span></p>
+        <dl>
+          <dt>Qué encontramos</dt><dd><b>Versión antigua</b>, Objetivos: cada objetivo se abría con un clic, pero para el lector era solo texto: «looks_two Diseñar la arquitectura…», sin decir que se puede desplegar ni si está abierto.</dd>
+          <dt>Por qué importa</dt><dd>Con Tab sí se llega a cada objetivo, pero quien no ve la pantalla no sabe que es un botón ni que hay más información escondida.</dd>
+          <dt>Corrección</dt>
+          <dd><code class="codigo codigo-mal">&lt;div class="collapsible-header"&gt;&lt;i class="material-icons"&gt;looks_two&lt;/i&gt;Diseñar…&lt;/div&gt;</code><code class="codigo codigo-bien">&lt;div class="collapsible-header" role="button" tabindex="0" aria-expanded="false"&gt;…&lt;/div&gt;</code></dd>
+        </dl>
+      </div>
+      <figure>
+        <img src="img/accesibilidad/hallazgo-antigua-objetivos.webp" alt="Lista de objetivos de la versión antigua con los cinco encabezados marcados en rojo" loading="lazy">
+        <figcaption>Objetivos antiguo: ninguno es un botón para el lector.</figcaption>
+      </figure>
+    </article>
+    <article class="hallazgo hallazgo-manual">
+      <div class="hallazgo-texto">
+        <h3>Fotos con un texto alternativo que no dice nada</h3>
+        <p class="hallazgo-etiquetas"><span class="etiqueta etiqueta-impacto">Moderado</span><span class="etiqueta">WCAG 1.1.1</span><span class="etiqueta">Prueba manual</span></p>
+        <dl>
+          <dt>Qué encontramos</dt><dd><b>Versión antigua</b>, Nosotros: las fotos del equipo decían «Avatar de Integrante 1», «Avatar de Integrante 2»…</dd>
+          <dt>Por qué importa</dt><dd>El texto alternativo es lo que oye quien no ve la imagen: debe decir quién es. Las herramientas solo revisan que exista, no que sea útil.</dd>
+          <dt>Corrección</dt>
+          <dd><code class="codigo codigo-mal">&lt;img src="img/avatar-1.webp" alt="Avatar de Integrante 1"&gt;</code><code class="codigo codigo-bien">&lt;img src="img/avatar-1.webp" alt="Foto de Sebastian Cardona"&gt;</code></dd>
+        </dl>
+      </div>
+      <figure>
+        <img src="img/accesibilidad/hallazgo-antigua-fotos.webp" alt="Fotos del equipo en la versión antigua marcadas en rojo" loading="lazy">
+        <figcaption>Nosotros antiguo: el texto alternativo no identifica a la persona.</figcaption>
+      </figure>
+    </article>
+    <article class="hallazgo">
+      <div class="hallazgo-texto">
+        <h3>Etiqueta visible distinta del nombre accesible</h3>
+        <p class="hallazgo-etiquetas"><span class="etiqueta etiqueta-impacto">Grave</span><span class="etiqueta">WCAG 2.5.3 Label in Name</span><span class="etiqueta">Lighthouse y axe</span></p>
+        <dl>
+          <dt>Qué encontramos</dt><dd><b>1.ª prueba del diseño nuevo</b>: los botones A− y A+ decían «A−» en pantalla pero se llamaban «Reducir el tamaño del texto», y el logo se llamaba «TurnoYa, ir al inicio» aunque muestra también el slogan.</dd>
+          <dt>Por qué importa</dt><dd>Quien maneja el computador por voz dice lo que ve («pulsar A más»); si el nombre interno es otro, el comando no funciona. Este error lo introdujimos nosotros en el rediseño y lo encontramos al volver a probar.</dd>
+          <dt>Corrección</dt>
+          <dd><code class="codigo codigo-mal">&lt;button aria-label="Aumentar el tamaño del texto"&gt;A+&lt;/button&gt;</code><code class="codigo codigo-bien">&lt;button aria-label="A+ aumentar el tamaño del texto"&gt;A+&lt;/button&gt;</code></dd>
+        </dl>
+      </div>
+      <figure>
+        <img src="img/accesibilidad/hallazgo-ronda1-cabecera.webp" alt="Cabecera del diseño nuevo con el botón A menos y el logo marcados en rojo" loading="lazy">
+        <figcaption>Primera prueba del diseño nuevo: lo que señalaron las herramientas.</figcaption>
+      </figure>
+    </article>
+    <article class="hallazgo">
+      <div class="hallazgo-texto">
+        <h3>Contenido fuera de las regiones de la página</h3>
+        <p class="hallazgo-etiquetas"><span class="etiqueta etiqueta-impacto">Moderado</span><span class="etiqueta">Buena práctica (WCAG 1.3.1)</span><span class="etiqueta">axe</span></p>
+        <dl>
+          <dt>Qué encontramos</dt><dd><b>Versión antigua</b>: el aviso de bienvenida quedaba fuera de las regiones. <b>1.ª prueba del diseño nuevo</b>: también la barra de accesibilidad y el menú del celular.</dd>
+          <dt>Por qué importa</dt><dd>Los lectores de pantalla ofrecen saltar entre regiones (<code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>); lo que queda fuera es difícil de encontrar.</dd>
+          <dt>Corrección</dt>
+          <dd><code class="codigo codigo-mal">&lt;div class="barra-superior"&gt; … &lt;ul class="sidenav" id="menu-movil"&gt;</code><code class="codigo codigo-bien">&lt;div class="barra-superior" role="region" aria-label="Accesibilidad…"&gt; … &lt;div role="navigation" aria-label="Menú para celular"&gt;</code></dd>
+        </dl>
+      </div>
+    </article>
+  </div>
+</div>
+</section>
+
+<!-- 6. Manuales -->
+<section class="seccion seccion-papel" id="manuales" aria-labelledby="titulo-manuales">
+<div class="container">
+  <p class="antetitulo">6 · Pruebas manuales</p>
+  <h2 class="titulo-seccion" id="titulo-manuales">Lo que las herramientas no ven</h2>
+  <p class="limite-texto">Las herramientas automáticas detectan solo una parte de los problemas: la mitad de los errores de la versión antigua (íconos leídos en voz alta, formulario, objetivos, fotos) solo aparecieron probando a mano. En la versión actual comprobamos además:</p>
+  <div class="capturas-tres">
+    <figure class="captura">
+      <img src="img/accesibilidad/manual-teclado.webp" alt="Al pulsar Tab aparece el enlace Saltar al contenido principal con un anillo ámbar" width="900" height="380" loading="lazy">
+      <figcaption><b>Teclado:</b> el primer Tab muestra «Saltar al contenido principal» y el foco se ve en ámbar con borde oscuro.</figcaption>
+    </figure>
+    <figure class="captura">
+      <img src="img/accesibilidad/manual-contraste.webp" alt="Inicio con el modo de alto contraste activado: fondo blanco y texto negro" width="900" height="380" loading="lazy">
+      <figcaption><b>Alto contraste:</b> blanco y negro puro desde la barra superior.</figcaption>
+    </figure>
+    <figure class="captura">
+      <img src="img/accesibilidad/manual-texto.webp" alt="Inicio con el texto agrandado al 137 por ciento sin que nada se corte" width="900" height="380" loading="lazy">
+      <figcaption><b>Texto grande:</b> al 137 % nada se corta ni se superpone (WCAG 1.4.4).</figcaption>
+    </figure>
+  </div>
+  <div class="tabla-contenedor">
+    <table class="tabla">
+      <caption class="solo-lector">Lista de pruebas manuales y resultado</caption>
+      <thead><tr><th scope="col">Prueba</th><th scope="col">Cómo se hizo</th><th scope="col">Criterio WCAG</th><th scope="col">Resultado</th></tr></thead>
+      <tbody>
+        <tr><td>Solo teclado</td><td>Pedir un turno y entrar al Panel de atención sin mouse (Tab, Enter, Espacio).</td><td>2.1.1 · 2.4.7</td><td><span class="chip estado-listo">Cumple</span></td></tr>
+        <tr><td>Movimiento</td><td>Revisar que nada se mueva solo durante más de 5 segundos.</td><td>2.2.2</td><td><span class="chip estado-listo">Cumple</span></td></tr>
+        <tr><td>Zoom al 200 %</td><td>Ampliar al 200 % y comprobar que no aparece desplazamiento horizontal.</td><td>1.4.4 · 1.4.10</td><td><span class="chip estado-listo">Cumple</span></td></tr>
+        <tr><td>Celular</td><td>Ancho de 390 px, sin desplazamiento horizontal.</td><td>1.4.10</td><td><span class="chip estado-listo">Cumple</span></td></tr>
+        <tr><td>Avisos con lector de pantalla</td><td>Con NVDA u Orca, pedir un turno y llamarlo desde el panel: debe anunciarse «Es tu turno».</td><td>4.1.3</td><td><span class="chip estado-pendiente">Por verificar en clase</span></td></tr>
+        <tr><td>Errores del formulario con lector</td><td>Enviar Contacto vacío y escuchar que se lee cada error.</td><td>3.3.1 · 3.3.2</td><td><span class="chip estado-pendiente">Por verificar en clase</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- 7. Conclusiones -->
+<section class="seccion" id="conclusiones" aria-labelledby="titulo-conclusiones">
+<div class="container">
+  <p class="antetitulo">7 · Conclusiones</p>
+  <h2 class="titulo-seccion" id="titulo-conclusiones">Lo que aprendimos</h2>
+  <ul class="conclusiones">
+    <li><b>Un puntaje alto no basta.</b> La versión antigua tenía 94 en Lighthouse, que parece bueno, y aun así un lector de pantalla decía «flag Misión» y no avisaba de los errores del formulario.</li>
+    <li><b>Cada herramienta ve cosas distintas.</b> Lighthouse da un puntaje rápido, WAVE muestra los errores sobre la página y axe separa lo seguro de lo dudoso.</li>
+    <li><b>Probar es un ciclo.</b> Pasamos de 94 a 100 y de 4 reglas incumplidas a ninguna; incluso el rediseño nuevo tuvo errores en la primera prueba, los corregimos y volvimos a probar hasta llegar a cero.</li>
+    <li><b>La prueba final la hacen las personas.</b> El siguiente paso es pedirle a un adulto mayor y a alguien con lector de pantalla que pidan un turno.</li>
+  </ul>
+</div>
+</section>
+<!-- Avisos para lectores de pantalla -->
+<div id="aviso-lector" class="solo-lector" aria-live="assertive" aria-atomic="true"></div>
+</main>
+<footer class="pie">
+  <div class="container">
+    <div class="pie-grid">
+      <div>
+        <div class="footer-logo"><img src="img/logo-icono-claro.webp" alt="" width="36" height="36"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span></div>
+        <p class="slogan-footer">Haz la fila sin estar en ella.</p>
+        <p>Sistema virtual de turnos y filas. Proyecto Integrador I, Ingeniería de Sistemas.</p>
+      </div>
+      <div role="navigation" aria-label="Explora">
+        <h2 class="pie-titulo">Explora</h2>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="turnos.html">Pedir un turno</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="objetivos.html">Objetivos</a></li>
+        </ul>
+      </div>
+      <div role="navigation" aria-label="Proyecto">
+        <h2 class="pie-titulo">Proyecto</h2>
+        <ul>
+          <li><a href="avances.html">Avances</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="estilo.html">Guía visual</a></li>
+          <li><a href="accesibilidad.html">Pruebas de accesibilidad</a></li>
+          <li><a href="admin.html">Panel de atención</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="pie-titulo">Accesibilidad</h2>
+        <p>Puedes agrandar el texto y activar el alto contraste desde la barra superior. El sitio no usa animaciones y se puede recorrer con el teclado.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pie-copyright">
+    <div class="container">© 2026 Grupo TurnoYa · Universidad del Valle, Sede Tuluá.</div>
+  </div>
+</footer>
+<!-- Materialize JS (CDN) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+<!-- JavaScript propio -->
+<script src="js/main.js?v=20261201"></script>
+</body>
+</html>

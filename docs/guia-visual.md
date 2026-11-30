@@ -234,3 +234,26 @@ Después de la actividad 2 el sitio pasó a un estilo más editorial, **sin camb
 | `docs/capturas/*.webp` | Capturas de antes y después, muestras de tipografía, paleta y logo, todas en WebP |
 
 Todos los colores y tamaños están en las variables CSS al inicio de `style.css`. Si cambia una decisión de diseño, se cambia en un solo lugar y se aplica a todo el sitio.
+
+---
+
+## 7. Rediseño accesible (versión sobria)
+
+El sitio también lo visitan adultos mayores y personas con baja visión, así que se pasó del estilo editorial (stickers, cinta en movimiento, burbuja iridiscente) a un estilo **institucional y quieto**, como el de los portales de servicios públicos. Se conservan la paleta, las dos fuentes y el logo.
+
+**Referencias:** [GOV.UK Design System](https://design-system.service.gov.uk/), portales **GOV.CO** ([Resolución MinTIC 1519 de 2020](https://normograma.icfes.gov.co/docs/pdf/resolucion_mintic_1519_2020.pdf), accesibilidad web) y [Mi Argentina – Turnos](https://www.argentina.gob.ar/node/52680).
+
+| Decisión | Por qué |
+|---|---|
+| Sin animaciones (cinta, stickers, burbuja, sello, apariciones al hacer scroll, conteo del progreso) | El movimiento distrae y puede marear (WCAG 2.2.2 y 2.3.3) |
+| Texto base de 18 px; nada por debajo de 16 px | Lectura cómoda para adultos mayores |
+| Barra superior: tamaño del texto (A−, A, A+) y alto contraste, guardados entre páginas | Como en los portales GOV.CO |
+| Enlace «Saltar al contenido principal», migas de pan y página actual marcada en el menú | Orientación y uso con teclado |
+| Foco visible ámbar con borde oscuro | Se ve sobre fondos claros y oscuros (estilo GOV.UK) |
+| Tarjetas blancas con borde, sin sombras ni rotaciones | Aspecto serio y ordenado |
+| Formulario con etiquetas siempre visibles y errores escritos como texto | Los lectores de pantalla los leen |
+| Avisos («Es tu turno») anunciados con `aria-live` | Accesible para personas ciegas |
+| Logo y slogan centrados en la cabecera | Punto de referencia fijo y simétrico en todas las páginas |
+| Rol de administrador (`admin.html`): llama, repite el llamado, finaliza y marca ausencias | Los turnos ya no avanzan solos; el contenido cambia solo cuando el personal actúa |
+
+La captura `proyecto_integrador/img/capturas/sobrio-index.webp` muestra el inicio con este rediseño y se compara con la versión editorial en la página **Estilo**.

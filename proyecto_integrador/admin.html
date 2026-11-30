@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TurnoYa: panel de atención para el administrador de cada entidad. Llama turnos, repite llamados y registra ausencias.">
+  <meta name="theme-color" content="#15153F">
+  <link rel="icon" type="image/webp" href="img/logo-icono.webp">
+  <title>Panel de atención | TurnoYa</title>
+  <!-- Aplica antes de pintar las preferencias de accesibilidad guardadas (tamaño de texto y contraste) -->
+  <script>(function(){var h=document.documentElement;try{var t=localStorage.getItem("ty-texto");if(t)h.setAttribute("data-texto",t);if(localStorage.getItem("ty-contraste")==="1")h.setAttribute("data-contraste","alto");}catch(e){}})();</script>
+  <!-- Materialize CSS (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <!-- Iconos y tipografía -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Tipografía primaria: Poppins (títulos, logo, botones) · Secundaria: Inter (texto) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap">
+  <!-- Estilos propios (?v= obliga al navegador a descargar la versión nueva) -->
+  <link rel="stylesheet" href="css/style.css?v=20261201">
+</head>
+<body data-pagina="admin">
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+<div class="barra-superior" role="region" aria-label="Accesibilidad y acceso de funcionarios">
+  <div class="container barra-superior-contenido">
+    <p>Proyecto Integrador I · Universidad del Valle, Sede Tuluá</p>
+    <a class="barra-enlace" href="admin.html" aria-current="page"><i class="material-icons" aria-hidden="true">badge</i>Acceso funcionarios</a>
+    <div class="acc" role="group" aria-label="Opciones de accesibilidad">
+      <span class="acc-titulo" aria-hidden="true">Texto:</span>
+      <button type="button" class="acc-btn" data-acc="menos" aria-label="A− reducir el tamaño del texto">A−</button>
+      <button type="button" class="acc-btn" data-acc="normal" aria-label="A tamaño de texto normal">A</button>
+      <button type="button" class="acc-btn" data-acc="mas" aria-label="A+ aumentar el tamaño del texto">A+</button>
+      <button type="button" class="acc-btn" data-acc="contraste" aria-pressed="false"><i class="material-icons" aria-hidden="true">contrast</i>Alto contraste</button>
+    </div>
+  </div>
+</div>
+<header class="cabecera">
+  <div class="container cabecera-contenido">
+    <a href="#" data-target="menu-movil" class="sidenav-trigger boton-menu cabecera-izq" aria-label="Abrir menú de navegación"><i class="material-icons" aria-hidden="true">menu</i><span aria-hidden="true">Menú</span></a>
+    <a href="index.html" class="marca"><img src="img/logo-icono.webp" alt="" width="44" height="44"><span class="marca-texto"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span><span class="marca-slogan">Haz la fila sin estar en ella</span></span><span class="solo-lector"> (ir al inicio)</span></a>
+    <a class="btn cabecera-cta" href="turnos.html">Pedir turno</a>
+  </div>
+  <nav class="menu-principal" aria-label="Menú principal">
+    <div class="container"><ul><li><a href="index.html">Inicio</a></li><li><a href="turnos.html">Turnos</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="objetivos.html">Objetivos</a></li><li><a href="avances.html">Avances</a></li><li><a href="contacto.html">Contacto</a></li><li><a href="estilo.html">Estilo</a></li><li><a href="accesibilidad.html">Accesibilidad</a></li></ul></div>
+  </nav>
+</header>
+<div role="navigation" aria-label="Menú para celular"><ul class="sidenav" id="menu-movil"><li><div class="sidenav-logo"><img src="img/logo-icono.webp" alt="" width="40" height="40"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span></div></li><li><a href="index.html">Inicio</a></li><li><a href="turnos.html">Turnos</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="objetivos.html">Objetivos</a></li><li><a href="avances.html">Avances</a></li><li><a href="contacto.html">Contacto</a></li><li><a href="estilo.html">Estilo</a></li><li><a href="accesibilidad.html">Accesibilidad</a></li><li class="sidenav-separado"><a href="admin.html" aria-current="page">Acceso funcionarios</a></li></ul></div>
+<main id="contenido" tabindex="-1">
+<section class="encabezado-pagina">
+  <div class="container">
+    <div class="migas" role="navigation" aria-label="Estás aquí"><ol><li><a href="index.html">Inicio</a></li><li aria-current="page">Panel de atención</li></ol></div>
+    <h1>Panel de atención</h1>
+    <p class="encabezado-intro">Para el administrador de cada entidad: llama al siguiente turno, repite el llamado y registra la atención o la ausencia.</p>
+  </div>
+</section>
+
+<!-- Vista 1: ingreso del administrador -->
+<section class="seccion" id="vista-acceso" aria-labelledby="titulo-acceso">
+<div class="container">
+  <div class="row fila-uniforme">
+    <div class="col s12 m7">
+      <form id="form-acceso" class="formulario-contacto" novalidate aria-labelledby="titulo-acceso">
+        <h2 class="titulo-seccion" id="titulo-acceso">Ingreso del administrador</h2>
+        <p class="texto-suave">Solo el personal de la entidad puede llamar turnos.</p>
+        <div class="campo">
+          <label for="acc-entidad">Entidad</label>
+          <select id="acc-entidad" class="browser-default">
+            <option value="univalle">Universidad del Valle</option>
+            <option value="banco-andino">Banco Andino</option>
+            <option value="hospital-central">Hospital Central</option>
+            <option value="eps-vida-sana">EPS Vida Sana</option>
+            <option value="alcaldia">Alcaldía Municipal</option>
+            <option value="laboratorio-vital">Laboratorio Vital</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="acc-usuario">Usuario</label>
+          <input id="acc-usuario" class="browser-default" type="text" autocomplete="username" aria-describedby="error-acceso">
+        </div>
+        <div class="campo">
+          <label for="acc-clave">Contraseña</label>
+          <input id="acc-clave" class="browser-default" type="password" autocomplete="current-password" aria-describedby="error-acceso">
+        </div>
+        <p class="mensaje-error" id="error-acceso" aria-live="assertive"></p>
+        <button class="btn btn-large" type="submit">Ingresar<i class="material-icons" aria-hidden="true">login</i></button>
+        <p class="nota-formulario"><i class="material-icons" aria-hidden="true">info_outline</i> <span>Acceso de demostración: usuario <b>admin</b> y contraseña <b>turnoya</b>. Como el sitio no tiene servidor, este ingreso no protege datos reales.</span></p>
+      </form>
+    </div>
+    <div class="col s12 m5">
+      <div class="card card-datos">
+        <div class="card-content">
+          <h2 class="card-title">¿Qué hace el administrador?</h2>
+          <ul>
+            <li><i class="material-icons" aria-hidden="true">campaign</i> Llama al siguiente turno de cada módulo</li>
+            <li><i class="material-icons" aria-hidden="true">replay</i> Repite el llamado (hasta 3 veces)</li>
+            <li><i class="material-icons" aria-hidden="true">task_alt</i> Finaliza la atención</li>
+            <li><i class="material-icons" aria-hidden="true">person_off</i> Marca a quien no se presentó</li>
+            <li><i class="material-icons" aria-hidden="true">bar_chart</i> Consulta la fila y las cifras del día</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- Vista 2: panel de la entidad -->
+<section class="seccion seccion-compacta" id="vista-panel" hidden aria-labelledby="panel-entidad">
+<div class="container">
+  <div class="barra-entidad">
+    <div class="entidad-titulo">
+      <span class="entidad-icono" id="panel-icono"></span>
+      <div>
+        <h2 id="panel-entidad">Entidad</h2>
+        <p id="panel-detalle"></p>
+      </div>
+    </div>
+    <div class="acciones">
+      <a class="btn-flat" id="ver-pantalla" href="turnos.html" target="_blank" rel="noopener"><i class="material-icons" aria-hidden="true">tv</i>Ver pantalla pública (pestaña nueva)</a>
+      <button type="button" class="btn-flat" id="btn-salir"><i class="material-icons" aria-hidden="true">logout</i>Cerrar sesión</button>
+    </div>
+  </div>
+
+  <h3 class="solo-lector">Cifras del día</h3>
+  <div class="cifras">
+    <div class="cifra"><span class="cifra-numero" id="cifra-espera">0</span><span class="cifra-texto">En espera</span></div>
+    <div class="cifra"><span class="cifra-numero" id="cifra-atendidos">0</span><span class="cifra-texto">Atendidos</span></div>
+    <div class="cifra"><span class="cifra-numero" id="cifra-ausentes">0</span><span class="cifra-texto">Ausentes</span></div>
+    <div class="cifra"><span class="cifra-numero" id="cifra-cancelados">0</span><span class="cifra-texto">Cancelados</span></div>
+  </div>
+
+  <h3 class="subtitulo-panel">Módulos de atención</h3>
+  <p class="texto-suave">Cada módulo atiende un servicio. Llama al siguiente; cuando la persona llegue, finaliza la atención. Si no aparece, repite el llamado o márcala como ausente.</p>
+  <div class="modulos-admin" id="modulos-admin"></div>
+
+  <div class="panel-grid">
+    <div class="panel-caja">
+      <h3>Fila de espera</h3>
+      <div class="tabla-contenedor" id="tabla-fila-contenedor">
+        <table class="tabla">
+          <caption class="solo-lector">Turnos en espera, en orden de llegada</caption>
+          <thead><tr><th scope="col">#</th><th scope="col">Turno</th><th scope="col">Servicio</th><th scope="col">Módulo</th><th scope="col">Esperando</th></tr></thead>
+          <tbody id="tabla-fila"></tbody>
+        </table>
+      </div>
+      <p class="texto-suave" id="fila-vacia" hidden>No hay nadie esperando.</p>
+    </div>
+    <div class="panel-caja">
+      <h3>Últimas atenciones</h3>
+      <ol class="historial" id="historial"></ol>
+      <p class="texto-suave" id="historial-vacio">Todavía no hay atenciones registradas.</p>
+    </div>
+  </div>
+
+  <div class="panel-demo">
+    <h3>Demostración</h3>
+    <p>Abre <a href="turnos.html" target="_blank" rel="noopener">Turnos</a> en otra pestaña, pide un turno como ciudadano y llámalo desde aquí: el aviso le llega al instante.</p>
+    <div class="acciones">
+      <button type="button" class="btn-flat" id="btn-auto" aria-pressed="false"><i class="material-icons" aria-hidden="true">autorenew</i><span>Llamado automático: desactivado</span></button>
+      <button type="button" class="btn-flat btn-peligro" id="btn-reiniciar"><i class="material-icons" aria-hidden="true">restart_alt</i>Reiniciar la demostración</button>
+    </div>
+  </div>
+</div>
+</section>
+<!-- Avisos para lectores de pantalla -->
+<div id="aviso-lector" class="solo-lector" aria-live="assertive" aria-atomic="true"></div>
+</main>
+<footer class="pie">
+  <div class="container">
+    <div class="pie-grid">
+      <div>
+        <div class="footer-logo"><img src="img/logo-icono-claro.webp" alt="" width="36" height="36"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span></div>
+        <p class="slogan-footer">Haz la fila sin estar en ella.</p>
+        <p>Sistema virtual de turnos y filas. Proyecto Integrador I, Ingeniería de Sistemas.</p>
+      </div>
+      <div role="navigation" aria-label="Explora">
+        <h2 class="pie-titulo">Explora</h2>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="turnos.html">Pedir un turno</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="objetivos.html">Objetivos</a></li>
+        </ul>
+      </div>
+      <div role="navigation" aria-label="Proyecto">
+        <h2 class="pie-titulo">Proyecto</h2>
+        <ul>
+          <li><a href="avances.html">Avances</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="estilo.html">Guía visual</a></li>
+          <li><a href="accesibilidad.html">Pruebas de accesibilidad</a></li>
+          <li><a href="admin.html">Panel de atención</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="pie-titulo">Accesibilidad</h2>
+        <p>Puedes agrandar el texto y activar el alto contraste desde la barra superior. El sitio no usa animaciones y se puede recorrer con el teclado.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pie-copyright">
+    <div class="container">© 2026 Grupo TurnoYa · Universidad del Valle, Sede Tuluá.</div>
+  </div>
+</footer>
+<!-- Materialize JS (CDN) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+<!-- JavaScript propio -->
+<script src="js/main.js?v=20261201"></script>
+</body>
+</html>

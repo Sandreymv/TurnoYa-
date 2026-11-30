@@ -1,40 +1,105 @@
 /* TurnoYa - JavaScript principal
    Inicializa Materialize e implementa las interacciones:
+   0) Accesibilidad: tamaño del texto, alto contraste y avisos para lectores de pantalla
    1) Toast de bienvenida (inicio)
    2) Mostrar/ocultar detalles, filtro y cambio de color (avances)
    3) Validación del formulario de contacto (contacto)
-   4) Animaciones: aparición al hacer scroll y conteo del progreso
-   5) Turnos en vivo: pantalla pública y "Pide tu turno" (turnos)
-   6) Estilo: comparador antes / ahora */
+   4) Turnos: filas compartidas, vista del ciudadano (turnos) y Panel de atención del administrador (admin)
+   5) Estilo: comparador antes / ahora
+   El sitio no usa animaciones: todo cambia de forma inmediata. */
 document.addEventListener("DOMContentLoaded", function () {
-  // Inicializar componentes de Materialize
-  M.Sidenav.init(document.querySelectorAll(".sidenav"));
-  M.Collapsible.init(document.querySelectorAll(".collapsible"), { accordion: false });
-  M.Modal.init(document.querySelectorAll(".modal"));
-  M.Materialbox.init(document.querySelectorAll(".materialboxed"));
+  // Inicializar componentes de Materialize (sin animaciones largas)
+  M.Sidenav.init(document.querySelectorAll(".sidenav"), { inDuration: 150, outDuration: 100 });
+  M.Collapsible.init(document.querySelectorAll(".collapsible"), {
+    accordion: false,
+    inDuration: 0,
+    outDuration: 0,
+    onOpenStart: function (li) { marcarExpandido(li, true); },
+    onCloseStart: function (li) { marcarExpandido(li, false); }
+  });
+  M.Modal.init(document.querySelectorAll(".modal"), { inDuration: 0, outDuration: 0 });
 
-  iniciarRevelado();
+  iniciarAccesibilidad();
 
   var pagina = document.body.dataset.pagina;
   if (pagina === "inicio") iniciarBienvenida();
   if (pagina === "turnos") iniciarTurnos();
   if (pagina === "avances") iniciarAvances();
   if (pagina === "contacto") iniciarContacto();
+  if (pagina === "admin") iniciarAdmin();
   if (pagina === "estilo") iniciarEstilo();
 });
+
+function marcarExpandido(li, abierto) {
+  var cabecera = li.querySelector(".collapsible-header");
+  if (cabecera) cabecera.setAttribute("aria-expanded", abierto ? "true" : "false");
+}
+
+/* 0. Accesibilidad */
+// Muestra un aviso en pantalla y lo hace leer al lector de pantalla
+function avisar(texto, duracion) {
+  M.toast({ html: texto, displayLength: duracion || 4000 });
+  // El aviso visual ya se anuncia por #aviso-lector: se oculta a los lectores para no leerlo dos veces
+  var contenedor = document.getElementById("toast-container");
+  if (contenedor) contenedor.setAttribute("aria-hidden", "true");
+  var region = document.getElementById("aviso-lector");
+  if (region) {
+    region.textContent = "";
+    setTimeout(function () { region.textContent = texto; }, 50);
+  }
+}
+
+// Lee y guarda preferencias sin romper la página si el navegador bloquea el almacenamiento
+function leerPreferencia(clave) {
+  try { return localStorage.getItem(clave); } catch (e) { return null; }
+}
+function guardarPreferencia(clave, valor) {
+  try { localStorage.setItem(clave, valor); } catch (e) { /* sin almacenamiento: solo dura esta página */ }
+}
+
+function iniciarAccesibilidad() {
+  var html = document.documentElement;
+  var MAXIMO = 3;
+  var nivel = parseInt(leerPreferencia("ty-texto"), 10) || 0;
+  var botonContraste = document.querySelector('[data-acc="contraste"]');
+
+  function aplicarTexto() {
+    if (nivel > 0) html.setAttribute("data-texto", nivel); else html.removeAttribute("data-texto");
+    guardarPreferencia("ty-texto", nivel);
+  }
+  function aplicarContraste(activo) {
+    if (activo) html.setAttribute("data-contraste", "alto"); else html.removeAttribute("data-contraste");
+    if (botonContraste) botonContraste.setAttribute("aria-pressed", activo ? "true" : "false");
+    guardarPreferencia("ty-contraste", activo ? "1" : "0");
+  }
+  aplicarContraste(leerPreferencia("ty-contraste") === "1");
+
+  document.querySelectorAll("[data-acc]").forEach(function (boton) {
+    boton.addEventListener("click", function () {
+      var accion = boton.dataset.acc;
+      if (accion === "mas") nivel = Math.min(nivel + 1, MAXIMO);
+      if (accion === "menos") nivel = Math.max(nivel - 1, 0);
+      if (accion === "normal") nivel = 0;
+      if (accion === "contraste") {
+        var activo = html.getAttribute("data-contraste") !== "alto";
+        aplicarContraste(activo);
+        avisar(activo ? "Alto contraste activado" : "Alto contraste desactivado", 2000);
+        return;
+      }
+      aplicarTexto();
+      avisar("Tamaño del texto: " + (100 + nivel * 12.5) + " %", 2000);
+    });
+  });
+}
 
 /* 1. Mensaje de bienvenida */
 function iniciarBienvenida() {
   // Se muestra solo una vez por sesión para no molestar al navegar
-  if (!sessionStorage.getItem("bienvenidaMostrada")) {
-    M.toast({ html: "¡Bienvenido a TurnoYa! 👋", displayLength: 3500, classes: "rounded" });
-    sessionStorage.setItem("bienvenidaMostrada", "1");
-  }
-  var btn = document.getElementById("btn-saludo");
-  if (btn) {
-    btn.addEventListener("click", function () {
-      M.toast({ html: "Gracias por visitar nuestro proyecto", classes: "rounded" });
-    });
+  var mostrada = false;
+  try { mostrada = !!sessionStorage.getItem("bienvenidaMostrada"); } catch (e) { /* sin almacenamiento */ }
+  if (!mostrada) {
+    avisar("Bienvenido a TurnoYa", 3500);
+    try { sessionStorage.setItem("bienvenidaMostrada", "1"); } catch (e) { /* sin almacenamiento */ }
   }
 }
 
@@ -43,9 +108,12 @@ function iniciarAvances() {
   // a) Mostrar / ocultar detalle de cada avance
   document.querySelectorAll(".btn-detalle").forEach(function (boton) {
     boton.addEventListener("click", function () {
-      var detalle = boton.closest(".collection-item").querySelector(".detalle-avance");
-      var visible = detalle.classList.toggle("visible");
-      boton.querySelector("i").textContent = visible ? "expand_less" : "expand_more";
+      var detalle = document.getElementById(boton.getAttribute("aria-controls"));
+      var abrir = detalle.hidden;
+      detalle.hidden = !abrir;
+      boton.setAttribute("aria-expanded", abrir ? "true" : "false");
+      boton.querySelector("span").textContent = abrir ? "Ocultar detalle" : "Ver detalle";
+      boton.querySelector("i").textContent = abrir ? "expand_less" : "expand_more";
     });
   });
 
@@ -54,12 +122,15 @@ function iniciarAvances() {
   var items = document.querySelectorAll(".collection-item[data-estado]");
   chips.forEach(function (chip) {
     chip.addEventListener("click", function () {
-      chips.forEach(function (c) { c.classList.remove("activo"); });
-      chip.classList.add("activo");
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
       var filtro = chip.dataset.filtro;
+      var visibles = 0;
       items.forEach(function (item) {
-        item.style.display = (filtro === "todos" || item.dataset.estado === filtro) ? "" : "none";
+        var mostrar = filtro === "todos" || item.dataset.estado === filtro;
+        item.style.display = mostrar ? "" : "none";
+        if (mostrar) visibles++;
       });
+      avisar("Mostrando " + visibles + " avances", 2000);
     });
   });
 
@@ -69,17 +140,18 @@ function iniciarAvances() {
   var enProceso = document.querySelectorAll('.collection-item[data-estado="proceso"]').length;
   var porcentaje = Math.round(((listos + enProceso * 0.5) / total) * 100);
   document.getElementById("barra-progreso").style.width = porcentaje + "%";
+  document.getElementById("progreso-general").setAttribute("aria-valuenow", porcentaje);
   document.getElementById("texto-progreso").textContent = porcentaje + "% completado";
-  contarHasta(document.getElementById("numero-progreso"), porcentaje);
+  document.getElementById("numero-progreso").textContent = porcentaje + "%";
 
   // d) Cambiar el color de fondo de la página al hacer clic
-  // Solo tonos de la paleta de TurnoYa: papel, índigo claro, ámbar claro y blanco
-  var colores = ["#faf6ee", "#ececf9", "#fff4dc", "#ffffff"];
+  // Solo tonos claros de la paleta de TurnoYa: blanco, papel, índigo claro y ámbar claro
+  var colores = ["#ffffff", "#faf6ee", "#ececf9", "#fff4dc"];
   var indice = 0;
   document.getElementById("btn-color").addEventListener("click", function () {
     indice = (indice + 1) % colores.length;
     document.body.style.backgroundColor = colores[indice];
-    M.toast({ html: "Color de fondo cambiado", displayLength: 1500 });
+    avisar("Color de fondo cambiado", 1500);
   });
 }
 
@@ -88,39 +160,42 @@ function iniciarContacto() {
   var formulario = document.getElementById("form-contacto");
   var modal = M.Modal.getInstance(document.getElementById("modal-exito"));
 
+  // El error se escribe como texto real para que el lector de pantalla lo lea
   function mostrarError(campo, mensaje) {
     campo.classList.remove("valid");
     campo.classList.add("invalid");
-    var ayuda = campo.parentElement.querySelector(".helper-text");
-    ayuda.setAttribute("data-error", mensaje);
+    campo.setAttribute("aria-invalid", "true");
+    document.getElementById("error-" + campo.id).textContent = mensaje;
   }
   function marcarValido(campo) {
     campo.classList.remove("invalid");
     campo.classList.add("valid");
+    campo.removeAttribute("aria-invalid");
+    document.getElementById("error-" + campo.id).textContent = "";
   }
 
   function validarNombre() {
     var campo = document.getElementById("nombre");
     var v = campo.value.trim();
-    if (v.length < 3) { mostrarError(campo, "Escribe tu nombre (mínimo 3 caracteres)"); return false; }
+    if (v.length < 3) { mostrarError(campo, "Escribe tu nombre (mínimo 3 caracteres)."); return false; }
     marcarValido(campo); return true;
   }
   function validarCorreo() {
     var campo = document.getElementById("correo");
     var v = campo.value.trim();
     var patron = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    if (v === "") { mostrarError(campo, "El correo es obligatorio"); return false; }
-    if (!patron.test(v)) { mostrarError(campo, "Escribe un correo válido, p. ej. nombre@correo.com"); return false; }
+    if (v === "") { mostrarError(campo, "Escribe tu correo electrónico."); return false; }
+    if (!patron.test(v)) { mostrarError(campo, "Escribe un correo válido, por ejemplo nombre@correo.com."); return false; }
     marcarValido(campo); return true;
   }
   function validarMensaje() {
     var campo = document.getElementById("mensaje");
     var v = campo.value.trim();
-    if (v.length < 10) { mostrarError(campo, "El mensaje debe tener al menos 10 caracteres"); return false; }
+    if (v.length < 10) { mostrarError(campo, "El mensaje debe tener al menos 10 caracteres."); return false; }
     marcarValido(campo); return true;
   }
 
-  // Validación en vivo al salir de cada campo
+  // Validación al salir de cada campo
   document.getElementById("nombre").addEventListener("blur", validarNombre);
   document.getElementById("correo").addEventListener("blur", validarCorreo);
   document.getElementById("mensaje").addEventListener("blur", validarMensaje);
@@ -133,52 +208,18 @@ function iniciarContacto() {
       document.getElementById("resumen-nombre").textContent = document.getElementById("nombre").value.trim();
       modal.open();
       formulario.reset();
-      M.updateTextFields();
       formulario.querySelectorAll(".valid").forEach(function (c) { c.classList.remove("valid"); });
     } else {
-      M.toast({ html: "Revisa los campos marcados en rojo", classes: "red darken-2" });
+      // Se lleva el foco al primer campo con error
+      formulario.querySelector(".invalid").focus();
+      avisar("Revisa los campos marcados en rojo");
     }
   });
 }
 
-/* 4. Animaciones */
-var sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// a) Los bloques con .revelar aparecen al entrar en pantalla
-function iniciarRevelado() {
-  var elementos = document.querySelectorAll(".revelar");
-  if (!("IntersectionObserver" in window) || sinMovimiento) {
-    elementos.forEach(function (el) { el.classList.add("visible"); });
-    return;
-  }
-  var observador = new IntersectionObserver(function (entradas) {
-    entradas.forEach(function (entrada) {
-      if (entrada.isIntersecting) {
-        entrada.target.classList.add("visible");
-        observador.unobserve(entrada.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-  elementos.forEach(function (el) { observador.observe(el); });
-}
-
-// b) Cuenta animada del número grande de progreso
-function contarHasta(elemento, meta) {
-  if (!elemento) return;
-  if (sinMovimiento) { elemento.textContent = meta + "%"; return; }
-  var inicio = null;
-  function paso(t) {
-    if (!inicio) inicio = t;
-    var avance = Math.min((t - inicio) / 1200, 1);
-    var suave = 1 - Math.pow(1 - avance, 3);
-    elemento.textContent = Math.round(meta * suave) + "%";
-    if (avance < 1) requestAnimationFrame(paso);
-  }
-  requestAnimationFrame(paso);
-}
-
-/* 5. Turnos en vivo por entidad (simulación en el navegador)
-   Cada entidad tiene su propia fila, servicios, módulos y pantalla.
+/* 4. Turnos por entidad (simulación en el navegador)
+   Cada entidad tiene su propia fila, servicios y módulos. Cada servicio se atiende
+   en su módulo: el Módulo 1 llama los turnos del primer servicio, y así.
    Un turno se identifica por la entidad (sigla y color) + el código (letra del servicio y número). */
 var ENTIDADES = [
   { id: "univalle", sigla: "UV", nombre: "Universidad del Valle", tipo: "Educación", sede: "Sede Tuluá · Registro académico",
@@ -201,223 +242,446 @@ var ENTIDADES = [
     servicios: [{ letra: "T", nombre: "Toma de muestras" }, { letra: "R", nombre: "Entrega de resultados" }, { letra: "F", nombre: "Facturación" }] }
 ];
 
+function entidadPorId(id) { return ENTIDADES.filter(function (e) { return e.id === id; })[0] || null; }
+function servicioDe(ent, letra) { return ent.servicios.filter(function (s) { return s.letra === letra; })[0]; }
+function moduloDe(ent, letra) { return ent.servicios.indexOf(servicioDe(ent, letra)) + 1; }
+function personas(n) { return n === 1 ? "1 persona" : n + " personas"; }
+function siglaHtml(ent) { return '<span class="sigla ent-' + ent.color + '">' + ent.sigla + "</span>"; }
+
+/* Estado compartido de las filas
+   Se guarda en localStorage para que la página de Turnos (ciudadano) y el Panel de
+   atención (administrador), abiertos en dos pestañas, vean la misma fila. Si el
+   navegador bloquea el almacenamiento, funciona solo dentro de la página. */
+var TURNOS = (function () {
+  var CLAVE = "ty-filas-v1";
+  var CLAVE_MIS = "ty-mis-turnos-v1";
+  var INTERVALO = 5000;          // cada 5 s llegan personas nuevas (y, en modo automático, se llama)
+  var UN_DIA = 24 * 60 * 60 * 1000;
+  var MAX_LLAMADOS = 3;
+  var memoria = {};
+
+  function leer(clave) {
+    var texto = null;
+    try { texto = localStorage.getItem(clave); } catch (e) { texto = memoria[clave] || null; }
+    try { return texto ? JSON.parse(texto) : null; } catch (e) { return null; }
+  }
+  function escribir(clave, valor) {
+    var texto = JSON.stringify(valor);
+    memoria[clave] = texto;
+    try { localStorage.setItem(clave, texto); } catch (e) { /* solo en memoria */ }
+  }
+
+  function alAzar(ent) { return ent.servicios[Math.floor(Math.random() * ent.servicios.length)]; }
+  function nuevoTurno(est, entId, letra) {
+    var fila = est.entidades[entId];
+    fila.contador[letra]++;
+    return { codigo: letra + String(fila.contador[letra]).padStart(3, "0"), letra: letra, llegada: Date.now(), llamadas: 0 };
+  }
+
+  // Estado inicial: cada módulo atendiendo a alguien y unas cuantas personas en fila
+  function crear() {
+    var est = { creado: Date.now(), ultimoAvance: Date.now(), automatico: false, entidades: {} };
+    ENTIDADES.forEach(function (ent, k) {
+      var fila = est.entidades[ent.id] = { contador: {}, cola: [], modulos: [], ultimoLlamado: null, historial: [], cerrados: {}, atendidos: 0, ausentes: 0, cancelados: 0 };
+      ent.servicios.forEach(function (s, n) { fila.contador[s.letra] = 5 + ((k * 7 + n * 3) % 20); });
+      ent.servicios.forEach(function (s, n) {
+        var t = nuevoTurno(est, ent.id, s.letra);
+        t.llamadas = 1;
+        fila.modulos.push({ numero: n + 1, letra: s.letra, turno: t });
+      });
+      var primero = fila.modulos[0];
+      fila.ultimoLlamado = { codigo: primero.turno.codigo, letra: primero.letra, modulo: 1, llamadas: 1 };
+      for (var i = 0; i < 3 + (k % 3); i++) fila.cola.push(nuevoTurno(est, ent.id, alAzar(ent).letra));
+    });
+    return est;
+  }
+
+  function estado() {
+    var est = leer(CLAVE);
+    // Se reinicia si no existe o si es de otro día
+    if (!est || !est.entidades || Date.now() - est.creado > UN_DIA) {
+      est = crear();
+      escribir(CLAVE, est);
+      escribir(CLAVE_MIS, []);
+    }
+    return est;
+  }
+  // Lee el estado más reciente, aplica un cambio y lo guarda
+  function modificar(cambio) {
+    var est = estado();
+    var resultado = cambio(est);
+    escribir(CLAVE, est);
+    return resultado;
+  }
+
+  // ¿Dónde está un turno? En la fila, en un módulo o ya cerrado
+  function situacion(est, entId, codigo) {
+    var fila = est.entidades[entId], i;
+    for (i = 0; i < fila.cola.length; i++) {
+      if (fila.cola[i].codigo === codigo) return { estado: "espera", turno: fila.cola[i] };
+    }
+    for (i = 0; i < fila.modulos.length; i++) {
+      var m = fila.modulos[i];
+      if (m.turno && m.turno.codigo === codigo) return { estado: "llamado", turno: m.turno, modulo: m.numero };
+    }
+    return { estado: fila.cerrados[codigo] || "desconocido" };
+  }
+  // Personas delante en el mismo servicio (cada servicio tiene su módulo)
+  function delante(est, entId, codigo, letra) {
+    var cola = est.entidades[entId].cola, n = 0;
+    for (var i = 0; i < cola.length; i++) {
+      if (cola[i].codigo === codigo) return n;
+      if (cola[i].letra === letra) n++;
+    }
+    return n;
+  }
+  function enEspera(est, entId, letra) {
+    return est.entidades[entId].cola.filter(function (t) { return t.letra === letra; }).length;
+  }
+
+  // --- Acciones del ciudadano ---
+  function pedir(est, entId, letra) {
+    var t = nuevoTurno(est, entId, letra);
+    est.entidades[entId].cola.push(t);
+    return t;
+  }
+  function cancelar(est, entId, codigo) {
+    var fila = est.entidades[entId];
+    fila.cola = fila.cola.filter(function (t) { return t.codigo !== codigo; });
+    fila.cerrados[codigo] = "cancelado";
+    fila.cancelados++;
+  }
+
+  // --- Acciones del administrador ---
+  function llamarSiguiente(est, entId, numero) {
+    var fila = est.entidades[entId], m = fila.modulos[numero - 1];
+    if (m.turno) return null;
+    for (var i = 0; i < fila.cola.length; i++) {
+      if (fila.cola[i].letra === m.letra) {
+        var t = fila.cola.splice(i, 1)[0];
+        t.llamadas = 1;
+        t.horaLlamado = Date.now();
+        m.turno = t;
+        fila.ultimoLlamado = { codigo: t.codigo, letra: t.letra, modulo: numero, llamadas: 1 };
+        return t;
+      }
+    }
+    return null;
+  }
+  function repetir(est, entId, numero) {
+    var fila = est.entidades[entId], t = fila.modulos[numero - 1].turno;
+    if (!t || t.llamadas >= MAX_LLAMADOS) return null;
+    t.llamadas++;
+    fila.ultimoLlamado = { codigo: t.codigo, letra: t.letra, modulo: numero, llamadas: t.llamadas };
+    return t;
+  }
+  function cerrar(est, entId, numero, resultado) {
+    var fila = est.entidades[entId], m = fila.modulos[numero - 1], t = m.turno;
+    if (!t) return null;
+    m.turno = null;
+    fila.cerrados[t.codigo] = resultado;
+    var claves = Object.keys(fila.cerrados);
+    if (claves.length > 80) delete fila.cerrados[claves[0]];
+    fila.historial.unshift({ codigo: t.codigo, letra: t.letra, modulo: numero, resultado: resultado, hora: Date.now(),
+      espera: t.horaLlamado ? Math.round((t.horaLlamado - t.llegada) / 60000) : null });
+    fila.historial = fila.historial.slice(0, 20);
+    if (resultado === "atendido") fila.atendidos++; else fila.ausentes++;
+    return t;
+  }
+
+  // Llegan personas nuevas y, en modo automático, se llama sin administrador
+  function avanzar() {
+    var est = estado();
+    if (Date.now() - est.ultimoAvance < INTERVALO) return false;
+    est.ultimoAvance = Date.now();
+    ENTIDADES.forEach(function (ent) {
+      var fila = est.entidades[ent.id];
+      if (fila.cola.length < 3 || (fila.cola.length < 7 && Math.random() < 0.4)) fila.cola.push(nuevoTurno(est, ent.id, alAzar(ent).letra));
+      if (est.automatico && Math.random() < 0.85) {
+        var m = fila.modulos[Math.floor(Math.random() * fila.modulos.length)];
+        if (m.turno) cerrar(est, ent.id, m.numero, "atendido");
+        llamarSiguiente(est, ent.id, m.numero);
+      }
+    });
+    escribir(CLAVE, est);
+    return true;
+  }
+
+  // Vuelve a dibujar cuando otra pestaña cambia la fila o cuando llega gente
+  function suscribir(dibujar) {
+    window.addEventListener("storage", function (e) {
+      if (e.key === CLAVE || e.key === CLAVE_MIS || e.key === null) dibujar();
+    });
+    setInterval(function () { if (avanzar()) dibujar(); }, 1000);
+  }
+
+  function reiniciar() {
+    escribir(CLAVE, crear());
+    escribir(CLAVE_MIS, []);
+  }
+
+  return {
+    MAX_LLAMADOS: MAX_LLAMADOS,
+    MINUTOS_POR_TURNO: 3,
+    estado: estado,
+    modificar: modificar,
+    misTurnos: function () { return leer(CLAVE_MIS) || []; },
+    guardarMisTurnos: function (lista) { escribir(CLAVE_MIS, lista); },
+    situacion: situacion,
+    delante: delante,
+    enEspera: enEspera,
+    pedir: pedir,
+    cancelar: cancelar,
+    llamarSiguiente: llamarSiguiente,
+    repetir: repetir,
+    cerrar: cerrar,
+    suscribir: suscribir,
+    reiniciar: reiniciar
+  };
+})();
+
+/* 4a. Turnos: vista del ciudadano */
 function iniciarTurnos() {
-  var INTERVALO = 5000;        // las filas avanzan cada 5 s
-  var MINUTOS_POR_TURNO = 3;   // espera estimada que se muestra
   var $ = function (id) { return document.getElementById(id); };
-  var porId = {};
-  var misTurnos = [];          // turnos del usuario, en cualquier entidad
   var actual = null;           // entidad abierta (o null en el listado)
   var filtroTipo = "todas";
+  var visto = {};              // último estado conocido de cada turno propio, para avisar cambios
 
-  // --- Estado de cada entidad: su propia numeración, módulos y cola ---
-  ENTIDADES.forEach(function (ent, k) {
-    porId[ent.id] = ent;
-    ent.contador = {};
-    ent.servicios.forEach(function (s, n) {
-      s.modulo = n + 1;        // cada servicio se atiende en su módulo
-      ent.contador[s.letra] = 5 + ((k * 7 + n * 3) % 20);
-    });
-    ent.modulos = ent.servicios.map(function (s) { return { numero: s.modulo, turno: nuevoTurno(ent, s.letra) }; });
-    ent.llamado = ent.modulos[0].turno;
-    ent.cola = [];
-    for (var i = 0; i < 3 + (k % 3); i++) ent.cola.push(nuevoTurno(ent, servicioAlAzar(ent).letra));
-  });
-
-  function nuevoTurno(ent, letra) {
-    ent.contador[letra]++;
-    return { entidad: ent.id, letra: letra, codigo: letra + String(ent.contador[letra]).padStart(3, "0") };
+  // Mis turnos con su situación actual
+  function misTurnos(est) {
+    return TURNOS.misTurnos().map(function (t) {
+      return { t: t, ent: entidadPorId(t.entidad), s: TURNOS.situacion(est, t.entidad, t.codigo) };
+    }).filter(function (m) { return m.ent && m.s.estado !== "desconocido" && m.s.estado !== "cancelado"; });
   }
-  function servicioAlAzar(ent) { return ent.servicios[Math.floor(Math.random() * ent.servicios.length)]; }
-  function servicio(ent, letra) { return ent.servicios.filter(function (s) { return s.letra === letra; })[0]; }
-  function miTurnoEn(ent) { return misTurnos.filter(function (t) { return t.entidad === ent.id; })[0] || null; }
-  function sigla(ent) { return '<span class="sigla ent-' + ent.color + '">' + ent.sigla + "</span>"; }
+  function miTurnoEn(est, entId) { return misTurnos(est).filter(function (m) { return m.t.entidad === entId; })[0] || null; }
+  function activo(m) { return m && (m.s.estado === "espera" || m.s.estado === "llamado"); }
+  function quitarDeMisTurnos(entId, codigo) {
+    TURNOS.guardarMisTurnos(TURNOS.misTurnos().filter(function (t) { return !(t.entidad === entId && t.codigo === codigo); }));
+  }
+  // Solo cambia el HTML si el contenido es distinto (así no se pierde el foco del teclado)
+  function poner(el, html) { if (el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html; } }
+
+  // --- Avisos cuando el administrador llama, repite o cierra mi turno ---
+  function revisarAvisos(est, avisarCambios) {
+    misTurnos(est).forEach(function (m) {
+      var clave = m.t.entidad + ":" + m.t.codigo;
+      var ahora = m.s.estado + "|" + (m.s.turno ? m.s.turno.llamadas : 0);
+      if (avisarCambios && visto[clave] && visto[clave] !== ahora) {
+        var donde = m.ent.sigla + " " + m.t.codigo + " en " + m.ent.nombre;
+        if (m.s.estado === "llamado" && m.s.turno.llamadas > 1) {
+          avisar("Te llaman otra vez (llamado " + m.s.turno.llamadas + " de " + TURNOS.MAX_LLAMADOS + "): " + donde + ". Dirígete al Módulo " + m.s.modulo + ".", 8000);
+        } else if (m.s.estado === "llamado") {
+          avisar("Es tu turno: " + donde + ". Dirígete al Módulo " + m.s.modulo + ".", 8000);
+        } else if (m.s.estado === "atendido") {
+          avisar("Tu atención con el turno " + donde + " finalizó. Gracias.", 6000);
+        } else if (m.s.estado === "ausente") {
+          avisar("Tu turno " + donde + " se marcó como ausente porque no te presentaste.", 8000);
+        }
+      }
+      visto[clave] = ahora;
+    });
+  }
 
   // --- Vista 1: listado de entidades ---
-  function dibujarListado() {
+  // Las tarjetas se crean al filtrar; cada pocos segundos solo se actualizan sus cifras
+  function construirListado() {
     var texto = $("buscar-entidad").value.trim().toLowerCase();
     var visibles = ENTIDADES.filter(function (e) {
       var coincide = (e.nombre + " " + e.tipo + " " + e.sede).toLowerCase().indexOf(texto) !== -1;
       return coincide && (filtroTipo === "todas" || e.tipo === filtroTipo);
     });
     $("lista-entidades").innerHTML = visibles.map(function (e) {
-      var mio = miTurnoEn(e);
-      return '<a class="entidad ent-' + e.color + '" href="#' + e.id + '">' +
-        (mio ? '<span class="tengo-turno sigla ent-' + e.color + '">Tu turno ' + mio.codigo + "</span>" : "") +
+      return '<a class="entidad ent-' + e.color + '" href="#' + e.id + '" data-ent="' + e.id + '">' +
+        '<span class="tengo-turno sigla ent-' + e.color + '" hidden></span>' +
         '<div class="entidad-cabeza"><span class="entidad-icono"><i class="material-icons" aria-hidden="true">' + e.icono +
         '</i></span><div><span class="entidad-tipo">' + e.tipo + " · " + e.sigla + "</span><h3>" + e.nombre + "</h3></div></div>" +
         '<span class="entidad-sede">' + e.sede + " · " + e.servicios.length + " servicios</span>" +
-        '<div class="entidad-pie"><span class="entidad-en-vivo"><span class="punto-vivo" aria-hidden="true"></span><b>' +
-        e.cola.length + "</b> en fila · llamando <b>" + e.llamado.codigo + "</b></span>" +
-        '<span class="entidad-entrar">Entrar<i class="material-icons" aria-hidden="true">arrow_forward</i></span></div></a>';
+        '<div class="entidad-pie"><span class="entidad-en-vivo"></span>' +
+        '<span class="entidad-entrar">Pedir turno<i class="material-icons" aria-hidden="true">arrow_forward</i></span></div></a>';
     }).join("");
     $("sin-resultados").hidden = visibles.length > 0;
   }
+  function actualizarListado(est) {
+    document.querySelectorAll("#lista-entidades .entidad").forEach(function (tarjeta) {
+      var id = tarjeta.dataset.ent, fila = est.entidades[id];
+      var llamado = fila.ultimoLlamado ? " · llamando <b>" + fila.ultimoLlamado.codigo + "</b>" : "";
+      poner(tarjeta.querySelector(".entidad-en-vivo"), "<b>" + personas(fila.cola.length) + "</b> en fila" + llamado);
+      var mio = miTurnoEn(est, id), etiqueta = tarjeta.querySelector(".tengo-turno");
+      etiqueta.hidden = !activo(mio);
+      if (activo(mio)) etiqueta.textContent = (mio.s.estado === "llamado" ? "Te llaman: " : "Tu turno ") + mio.t.codigo;
+    });
+  }
 
   // --- Tira "Mis turnos" (todas las entidades) ---
-  function dibujarMisTurnos() {
-    $("mis-turnos").hidden = misTurnos.length === 0;
-    $("mis-turnos-lista").innerHTML = misTurnos.map(function (t) {
-      var ent = porId[t.entidad];
-      var estado = t.llamado ? "¡Te llaman! Mód. " + servicio(ent, t.letra).modulo : ent.cola.indexOf(t) + " delante";
-      return '<a class="mi-turno-chip' + (t.llamado ? " llamado" : "") + '" href="#' + ent.id + '" title="' + ent.nombre + '">' +
-        sigla(ent) + "<b>" + t.codigo + "</b><span>" + estado + "</span></a>";
-    }).join("");
+  function dibujarMisTurnos(est) {
+    var lista = misTurnos(est);
+    $("mis-turnos").hidden = lista.length === 0;
+    poner($("mis-turnos-lista"), lista.map(function (m) {
+      var textos = { espera: personas(TURNOS.delante(est, m.t.entidad, m.t.codigo, m.t.letra)) + " delante",
+        llamado: "Te llaman: Módulo " + m.s.modulo, atendido: "Atendido", ausente: "Ausente" };
+      return '<a class="mi-turno-chip' + (m.s.estado === "llamado" ? " llamado" : "") + '" href="#' + m.ent.id + '" title="' + m.ent.nombre + '">' +
+        siglaHtml(m.ent) + "<b>" + m.t.codigo + "</b><span>" + textos[m.s.estado] + "</span></a>";
+    }).join(""));
   }
 
   // --- Vista 2: pantalla y pedido de turno de una entidad ---
-  function dibujarEntidad(animar) {
-    var ent = actual;
+  function dibujarEntidad(est) {
+    var ent = actual, fila = est.entidades[ent.id];
     $("ent-nombre").textContent = ent.nombre;
     $("ent-detalle").textContent = ent.tipo + " · " + ent.sede + " · Sigla " + ent.sigla;
     $("ent-icono").className = "entidad-icono ent-" + ent.color;
     $("ent-icono").innerHTML = '<i class="material-icons" aria-hidden="true">' + ent.icono + "</i>";
 
-    var caja = $("llamado-actual");
-    var s = servicio(ent, ent.llamado.letra);
-    caja.className = "llamado-actual ent-" + ent.color;
-    $("llamado-codigo").textContent = ent.llamado.codigo;
-    $("llamado-modulo").textContent = "Módulo " + s.modulo;
-    $("llamado-servicio").textContent = s.nombre;
-    if (animar) { void caja.offsetWidth; caja.classList.add("cambio"); }
+    // Último llamado (lo que se ve grande en la pantalla de la sala)
+    $("llamado-actual").className = "llamado-actual ent-" + ent.color;
+    var u = fila.ultimoLlamado;
+    $("llamado-codigo").textContent = u ? u.codigo : "---";
+    $("llamado-modulo").textContent = u ? "Módulo " + u.modulo : "Sin llamados";
+    $("llamado-servicio").textContent = u ? servicioDe(ent, u.letra).nombre + (u.llamadas > 1 ? " · Llamado " + u.llamadas + " de " + TURNOS.MAX_LLAMADOS : "") : "";
 
-    var mio = miTurnoEn(ent);
-    var lista = ent.cola.slice(0, 5);
-    if (mio && !mio.llamado && lista.indexOf(mio) === -1) lista.push(mio);
-    $("cola-lista").innerHTML = lista.length ? lista.map(function (t, i) {
-      var esMio = t === mio;
-      var etiqueta = esMio ? "Tú · puesto " + (ent.cola.indexOf(t) + 1) : (i === 0 ? "Siguiente" : "Mód. " + servicio(ent, t.letra).modulo);
-      return "<li" + (esMio ? ' class="es-mio"' : "") + '><span class="cola-codigo">' + t.codigo + '</span><span class="cola-servicio">' +
-        servicio(ent, t.letra).nombre + '</span><span class="cola-etiqueta">' + etiqueta + "</span></li>";
-    }).join("") : '<li class="cola-vacia">No hay nadie en la fila 🎉</li>';
+    var mio = miTurnoEn(est, ent.id);
+    var lista = fila.cola.slice(0, 5);
+    var esMio = function (t) { return mio && mio.s.estado === "espera" && t.codigo === mio.t.codigo; };
+    if (mio && mio.s.estado === "espera" && !lista.some(esMio)) lista.push(mio.s.turno);
+    poner($("cola-lista"), lista.length ? lista.map(function (t) {
+      var etiqueta = esMio(t) ? "Tú · " + personas(TURNOS.delante(est, ent.id, t.codigo, t.letra)) + " delante" : "Módulo " + moduloDe(ent, t.letra);
+      return "<li" + (esMio(t) ? ' class="es-mio"' : "") + '><span class="cola-codigo">' + t.codigo + '</span><span class="cola-servicio">' +
+        servicioDe(ent, t.letra).nombre + '</span><span class="cola-etiqueta">' + etiqueta + "</span></li>";
+    }).join("") : '<li class="cola-vacia">No hay nadie en la fila.</li>');
 
-    $("modulos").innerHTML = ent.modulos.map(function (m) {
-      return '<div class="modulo' + (m.turno === ent.llamado ? " activo" : "") + '"><span class="modulo-nombre">Módulo ' + m.numero +
-        '</span><span class="modulo-codigo">' + m.turno.codigo + '</span><span class="modulo-servicio">' +
-        servicio(ent, m.turno.letra).nombre + "</span></div>";
-    }).join("");
+    poner($("modulos"), fila.modulos.map(function (m) {
+      var activoAhora = m.turno && u && m.turno.codigo === u.codigo;
+      return '<div class="modulo' + (activoAhora ? " activo" : "") + '"><span class="modulo-nombre">Módulo ' + m.numero +
+        '</span><span class="modulo-codigo">' + (m.turno ? m.turno.codigo : "Libre") + '</span><span class="modulo-servicio">' +
+        servicioDe(ent, m.letra).nombre + "</span></div>";
+    }).join(""));
 
-    dibujarMiTurno();
+    $("nota-modo").textContent = est.automatico
+      ? "Modo demostración: los turnos se llaman solos cada 5 segundos."
+      : "Los turnos los llama el personal de la entidad desde el Panel de atención.";
+
+    dibujarMiTurno(est, mio);
   }
 
   function dibujarServicios() {
-    $("servicios").innerHTML = actual.servicios.map(function (s) {
+    $("servicios").innerHTML = actual.servicios.map(function (s, n) {
       return '<button type="button" class="servicio ent-' + actual.color + '" data-letra="' + s.letra + '">' +
         '<span class="servicio-letra" aria-hidden="true">' + s.letra + '</span><span class="servicio-nombre">' + s.nombre +
-        '</span><span class="servicio-modulo">Módulo ' + s.modulo + "</span></button>";
+        '</span><span class="servicio-modulo">Módulo ' + (n + 1) + "</span></button>";
     }).join("");
   }
 
-  function dibujarMiTurno() {
-    var ent = actual, mio = miTurnoEn(ent), tarjeta = $("mi-turno");
+  function dibujarMiTurno(est, mio) {
+    var tarjeta = $("mi-turno"), boton = $("btn-cancelar");
     $("mi-turno-vacio").hidden = !!mio;
     tarjeta.hidden = !mio;
     if (!mio) return;
-    var s = servicio(ent, mio.letra);
-    var delante = ent.cola.indexOf(mio);
-    $("mi-entidad").innerHTML = sigla(ent) + ent.nombre;
-    $("mi-codigo").textContent = mio.codigo;
-    $("mi-servicio").textContent = s.nombre + " · Módulo " + s.modulo;
-    tarjeta.classList.toggle("llamado", !!mio.llamado);
-    if (mio.llamado) {
+    var s = servicioDe(actual, mio.t.letra), modulo = moduloDe(actual, mio.t.letra);
+    $("mi-entidad").innerHTML = siglaHtml(actual) + actual.nombre;
+    $("mi-codigo").textContent = mio.t.codigo;
+    $("mi-servicio").textContent = s.nombre + " · Módulo " + modulo;
+    tarjeta.classList.toggle("llamado", mio.s.estado === "llamado");
+    tarjeta.classList.toggle("cerrado", mio.s.estado === "atendido" || mio.s.estado === "ausente");
+    boton.hidden = false;
+
+    if (mio.s.estado === "espera") {
+      var n = TURNOS.delante(est, actual.id, mio.t.codigo, mio.t.letra);
+      $("mi-delante").textContent = n;
+      $("mi-espera").textContent = n * TURNOS.MINUTOS_POR_TURNO;
+      var avance = mio.t.inicial ? (mio.t.inicial - n) / mio.t.inicial : 1;
+      $("mi-progreso").style.width = Math.max(0, Math.round(avance * 100)) + "%";
+      $("mi-estado").textContent = n === 0 ? "Eres el siguiente. Prepárate." : "En espera.";
+      boton.textContent = "Cancelar turno";
+    } else if (mio.s.estado === "llamado") {
       $("mi-delante").textContent = "0";
       $("mi-espera").textContent = "0";
       $("mi-progreso").style.width = "100%";
-      $("mi-estado").textContent = "🔔 ¡Es tu turno! Dirígete al Módulo " + s.modulo;
-      $("btn-cancelar").textContent = "Listo, pedir otro turno";
+      $("mi-estado").textContent = "Es tu turno. Dirígete al Módulo " + mio.s.modulo + "." +
+        (mio.s.turno.llamadas > 1 ? " (Llamado " + mio.s.turno.llamadas + " de " + TURNOS.MAX_LLAMADOS + ")" : "");
+      boton.hidden = true;
     } else {
-      $("mi-delante").textContent = delante;
-      $("mi-espera").textContent = delante * MINUTOS_POR_TURNO;
-      var avance = mio.inicial ? (mio.inicial - delante) / mio.inicial : 1;
-      $("mi-progreso").style.width = Math.round(avance * 100) + "%";
-      $("mi-estado").textContent = delante === 0 ? "⏳ Eres el siguiente, prepárate" : "⏳ En espera";
-      $("btn-cancelar").textContent = "Cancelar turno";
+      $("mi-delante").textContent = "0";
+      $("mi-espera").textContent = "0";
+      $("mi-progreso").style.width = "100%";
+      $("mi-estado").textContent = mio.s.estado === "atendido"
+        ? "Atención finalizada. Gracias por usar TurnoYa."
+        : "No te presentaste a tiempo y el turno se marcó como ausente.";
+      boton.textContent = "Pedir otro turno";
     }
+  }
+
+  // --- Dibuja todo con el estado más reciente ---
+  function dibujar() {
+    var est = TURNOS.estado();
+    revisarAvisos(est, true);
+    if (actual) dibujarEntidad(est); else actualizarListado(est);
+    dibujarMisTurnos(est);
   }
 
   // --- Cambiar de vista según la dirección (#banco-andino, etc.) ---
   function mostrarVista() {
-    var id = location.hash.slice(1);
-    actual = porId[id] || null;
+    actual = entidadPorId(location.hash.slice(1));
     $("vista-listado").hidden = !!actual;
     $("como-funciona").hidden = !!actual;
     $("vista-entidad").hidden = !actual;
     if (actual) {
-      document.title = actual.nombre + " · Turnos en vivo | TurnoYa";
+      document.title = actual.nombre + " · Pedir turno | TurnoYa";
       dibujarServicios();
-      dibujarEntidad(false);
-      $("vista-entidad").scrollIntoView({ block: "start" });
+      dibujar();
+      // El foco pasa a la nueva vista para que el teclado y el lector de pantalla sigan el cambio
+      $("vista-entidad").focus();
     } else {
       document.title = "Turnos en vivo | TurnoYa";
-      dibujarListado();
+      construirListado();
+      dibujar();
     }
-    dibujarMisTurnos();
-  }
-
-  // --- Cada intervalo avanzan todas las filas, aunque no se estén viendo ---
-  function avanzarFilas() {
-    ENTIDADES.forEach(function (ent) {
-      if (ent.cola.length && Math.random() < 0.85) {
-        ent.llamado = ent.cola.shift();
-        var s = servicio(ent, ent.llamado.letra);
-        ent.modulos[s.modulo - 1].turno = ent.llamado;
-        if (misTurnos.indexOf(ent.llamado) !== -1) {
-          ent.llamado.llamado = true;
-          M.toast({ html: "🔔 " + ent.sigla + " · " + ent.llamado.codigo + ": ¡es tu turno en " + ent.nombre + "! Módulo " + s.modulo,
-            displayLength: 6000, classes: "rounded" });
-        }
-      }
-      if (ent.cola.length < 3 || (ent.cola.length < 7 && Math.random() < 0.4)) ent.cola.push(nuevoTurno(ent, servicioAlAzar(ent).letra));
-    });
-    if (actual) dibujarEntidad(true); else dibujarListado();
-    dibujarMisTurnos();
   }
 
   // --- Eventos ---
   $("servicios").addEventListener("click", function (e) {
     var boton = e.target.closest(".servicio");
     if (!boton) return;
-    var mio = miTurnoEn(actual);
-    if (mio && !mio.llamado) {
-      M.toast({ html: "Ya tienes el turno " + actual.sigla + " · " + mio.codigo + " activo en esta entidad", classes: "rounded" });
+    var mio = miTurnoEn(TURNOS.estado(), actual.id);
+    if (activo(mio)) {
+      avisar("Ya tienes el turno " + actual.sigla + " " + mio.t.codigo + " activo en esta entidad.");
       return;
     }
-    if (mio) misTurnos.splice(misTurnos.indexOf(mio), 1);
-    var turno = nuevoTurno(actual, boton.dataset.letra);
-    turno.inicial = actual.cola.length;
-    actual.cola.push(turno);
-    misTurnos.push(turno);
-    M.toast({ html: "Tu turno en " + actual.nombre + " es " + turno.codigo, classes: "rounded" });
-    dibujarEntidad(false);
-    dibujarMisTurnos();
-    if (window.innerWidth <= 992) $("mi-turno").scrollIntoView({ behavior: "smooth", block: "center" });
+    if (mio) quitarDeMisTurnos(actual.id, mio.t.codigo);
+    var turno = TURNOS.modificar(function (est) { return TURNOS.pedir(est, actual.id, boton.dataset.letra); });
+    var n = TURNOS.delante(TURNOS.estado(), actual.id, turno.codigo, turno.letra);
+    TURNOS.guardarMisTurnos(TURNOS.misTurnos().concat([{ entidad: actual.id, codigo: turno.codigo, letra: turno.letra, inicial: n }]));
+    avisar("Tu turno en " + actual.nombre + " es el " + turno.codigo + ". Tienes " + personas(n) + " delante.", 6000);
+    dibujar();
+    if (window.innerWidth <= 992) $("mi-turno").scrollIntoView({ block: "center" });
   });
 
   $("btn-cancelar").addEventListener("click", function () {
-    var mio = miTurnoEn(actual);
+    var mio = miTurnoEn(TURNOS.estado(), actual.id);
     if (!mio) return;
-    if (!mio.llamado) {
-      actual.cola.splice(actual.cola.indexOf(mio), 1);
-      M.toast({ html: "Turno " + mio.codigo + " cancelado", classes: "rounded" });
+    if (mio.s.estado === "espera") {
+      TURNOS.modificar(function (est) { TURNOS.cancelar(est, actual.id, mio.t.codigo); });
+      avisar("Turno " + mio.t.codigo + " cancelado.");
     }
-    misTurnos.splice(misTurnos.indexOf(mio), 1);
-    dibujarEntidad(false);
-    dibujarMisTurnos();
+    quitarDeMisTurnos(actual.id, mio.t.codigo);
+    dibujar();
+    $("servicios").querySelector(".servicio").focus();
   });
 
-  $("buscar-entidad").addEventListener("input", dibujarListado);
+  $("buscar-entidad").addEventListener("input", function () { construirListado(); dibujar(); });
   $("filtro-entidades").addEventListener("click", function (e) {
     var chip = e.target.closest(".chip");
     if (!chip) return;
     filtroTipo = chip.dataset.tipo;
-    this.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("activo", c === chip); });
-    dibujarListado();
+    this.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+    construirListado();
+    dibujar();
   });
   document.querySelector(".btn-volver").addEventListener("click", function (e) {
     e.preventDefault();
     history.pushState("", document.title, location.pathname);
     mostrarVista();
-    $("vista-listado").scrollIntoView({ block: "start" });
+    $("titulo-listado").setAttribute("tabindex", "-1");
+    $("titulo-listado").focus();
   });
   window.addEventListener("hashchange", mostrarVista);
 
@@ -426,11 +690,201 @@ function iniciarTurnos() {
   }
   actualizarReloj();
   setInterval(actualizarReloj, 1000);
+  revisarAvisos(TURNOS.estado(), false);
   mostrarVista();
-  setInterval(avanzarFilas, INTERVALO);
+  TURNOS.suscribir(dibujar);
 }
 
-/* 6. Estilo: comparador antes / ahora
+/* 4b. Panel de atención: rol de administrador
+   El administrador de cada entidad llama al siguiente turno de cada módulo,
+   repite el llamado, finaliza la atención o marca la ausencia.
+   Acceso de demostración: la clave está aquí porque el sitio no tiene servidor. */
+var ADMIN_DEMO = { usuario: "admin", clave: "turnoya" };
+
+function iniciarAdmin() {
+  var $ = function (id) { return document.getElementById(id); };
+  var ent = null;
+
+  function sesion() { try { return sessionStorage.getItem("ty-admin"); } catch (e) { return null; } }
+  function guardarSesion(id) {
+    try { if (id) sessionStorage.setItem("ty-admin", id); else sessionStorage.removeItem("ty-admin"); } catch (e) { /* sin almacenamiento */ }
+  }
+  function hora(ms) { return new Date(ms).toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" }); }
+  function minutos(ms) { var m = Math.floor((Date.now() - ms) / 60000); return m < 1 ? "menos de 1 min" : m + " min"; }
+
+  // --- Ingreso ---
+  $("form-acceso").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var usuario = $("acc-usuario").value.trim().toLowerCase();
+    var clave = $("acc-clave").value;
+    var error = $("error-acceso");
+    if (!usuario || !clave) {
+      error.textContent = "Escribe el usuario y la contraseña.";
+      (!usuario ? $("acc-usuario") : $("acc-clave")).focus();
+      return;
+    }
+    if (usuario !== ADMIN_DEMO.usuario || clave !== ADMIN_DEMO.clave) {
+      error.textContent = "El usuario o la contraseña no son correctos.";
+      $("acc-clave").value = "";
+      $("acc-clave").focus();
+      return;
+    }
+    error.textContent = "";
+    guardarSesion($("acc-entidad").value);
+    mostrarPanel();
+    avisar("Ingresaste al Panel de atención de " + ent.nombre + ".");
+  });
+
+  $("btn-salir").addEventListener("click", function () {
+    guardarSesion(null);
+    $("form-acceso").reset();
+    mostrarPanel();
+    $("acc-usuario").focus();
+    avisar("Cerraste la sesión.");
+  });
+
+  function mostrarPanel() {
+    ent = entidadPorId(sesion());
+    $("vista-acceso").hidden = !!ent;
+    $("vista-panel").hidden = !ent;
+    if (!ent) { document.title = "Panel de atención | TurnoYa"; return; }
+    document.title = ent.nombre + " · Panel de atención | TurnoYa";
+    $("panel-entidad").textContent = ent.nombre;
+    $("panel-detalle").textContent = ent.tipo + " · " + ent.sede + " · Sesión: administrador";
+    $("panel-icono").className = "entidad-icono ent-" + ent.color;
+    $("panel-icono").innerHTML = '<i class="material-icons" aria-hidden="true">' + ent.icono + "</i>";
+    $("ver-pantalla").href = "turnos.html#" + ent.id;
+    construirModulos();
+    dibujar();
+    $("panel-entidad").setAttribute("tabindex", "-1");
+    $("panel-entidad").focus();
+  }
+
+  // --- Tarjetas de módulo: se crean una vez y luego solo se actualizan ---
+  function construirModulos() {
+    $("modulos-admin").innerHTML = ent.servicios.map(function (s, n) {
+      var num = n + 1;
+      return '<article class="modulo-admin" data-modulo="' + num + '" aria-labelledby="mod-titulo-' + num + '">' +
+        '<div class="modulo-admin-cabeza"><h3 id="mod-titulo-' + num + '">Módulo ' + num + '</h3><span class="sigla ent-' + ent.color + '">' + s.letra + "</span></div>" +
+        '<p class="modulo-admin-servicio">' + s.nombre + "</p>" +
+        '<p class="modulo-admin-estado" data-campo="estado"></p>' +
+        '<p class="modulo-admin-codigo" data-campo="codigo"></p>' +
+        '<p class="modulo-admin-info" data-campo="info"></p>' +
+        '<div class="modulo-admin-acciones">' +
+        '<button type="button" class="btn" data-accion="llamar" aria-describedby="mod-titulo-' + num + '"><i class="material-icons" aria-hidden="true">campaign</i>Llamar siguiente</button>' +
+        '<button type="button" class="btn-flat" data-accion="repetir" aria-describedby="mod-titulo-' + num + '"><i class="material-icons" aria-hidden="true">replay</i>Repetir llamado</button>' +
+        '<button type="button" class="btn-flat" data-accion="finalizar" aria-describedby="mod-titulo-' + num + '"><i class="material-icons" aria-hidden="true">task_alt</i>Finalizar atención</button>' +
+        '<button type="button" class="btn-flat btn-peligro" data-accion="ausente" aria-describedby="mod-titulo-' + num + '"><i class="material-icons" aria-hidden="true">person_off</i>Marcar ausente</button>' +
+        "</div></article>";
+    }).join("");
+  }
+
+  // Se usa aria-disabled (y no disabled) para que el botón no pierda el foco del teclado
+  function habilitar(boton, si) { boton.setAttribute("aria-disabled", si ? "false" : "true"); }
+
+  function dibujar() {
+    if (!ent) return;
+    var est = TURNOS.estado(), fila = est.entidades[ent.id];
+
+    $("cifra-espera").textContent = fila.cola.length;
+    $("cifra-atendidos").textContent = fila.atendidos;
+    $("cifra-ausentes").textContent = fila.ausentes;
+    $("cifra-cancelados").textContent = fila.cancelados;
+
+    document.querySelectorAll(".modulo-admin").forEach(function (tarjeta) {
+      var num = Number(tarjeta.dataset.modulo), m = fila.modulos[num - 1];
+      var esperando = TURNOS.enEspera(est, ent.id, m.letra);
+      var campo = function (n) { return tarjeta.querySelector('[data-campo="' + n + '"]'); };
+      var boton = function (a) { return tarjeta.querySelector('[data-accion="' + a + '"]'); };
+      tarjeta.classList.toggle("ocupado", !!m.turno);
+      if (m.turno) {
+        campo("estado").textContent = "Llamando · llamado " + m.turno.llamadas + " de " + TURNOS.MAX_LLAMADOS;
+        campo("codigo").textContent = m.turno.codigo;
+        campo("info").textContent = personas(esperando) + " esperando en este servicio";
+      } else {
+        campo("estado").textContent = "Libre";
+        campo("codigo").textContent = "—";
+        campo("info").textContent = esperando ? personas(esperando) + " esperando en este servicio" : "Nadie esperando en este servicio";
+      }
+      habilitar(boton("llamar"), !m.turno && esperando > 0);
+      habilitar(boton("repetir"), !!m.turno && m.turno.llamadas < TURNOS.MAX_LLAMADOS);
+      habilitar(boton("finalizar"), !!m.turno);
+      habilitar(boton("ausente"), !!m.turno);
+    });
+
+    // Fila de espera
+    $("fila-vacia").hidden = fila.cola.length > 0;
+    $("tabla-fila-contenedor").hidden = fila.cola.length === 0;
+    $("tabla-fila").innerHTML = fila.cola.map(function (t, i) {
+      return "<tr><td>" + (i + 1) + '</td><td class="celda-codigo">' + t.codigo + "</td><td>" + servicioDe(ent, t.letra).nombre +
+        "</td><td>Módulo " + moduloDe(ent, t.letra) + "</td><td>" + minutos(t.llegada) + "</td></tr>";
+    }).join("");
+
+    // Historial
+    var textos = { atendido: "Atendido", ausente: "Ausente" };
+    $("historial-vacio").hidden = fila.historial.length > 0;
+    $("historial").innerHTML = fila.historial.slice(0, 8).map(function (h) {
+      return '<li><span class="celda-codigo">' + h.codigo + "</span><span>Módulo " + h.modulo + " · " + hora(h.hora) + "</span>" +
+        '<span class="chip estado-' + (h.resultado === "atendido" ? "listo" : "pendiente") + '">' + textos[h.resultado] + "</span></li>";
+    }).join("");
+
+    var auto = $("btn-auto");
+    auto.setAttribute("aria-pressed", est.automatico ? "true" : "false");
+    auto.querySelector("span").textContent = est.automatico ? "Llamado automático: activado" : "Llamado automático: desactivado";
+  }
+
+  // --- Acciones de los módulos ---
+  $("modulos-admin").addEventListener("click", function (e) {
+    var boton = e.target.closest("[data-accion]");
+    if (!boton) return;
+    var num = Number(boton.closest(".modulo-admin").dataset.modulo);
+    var accion = boton.dataset.accion;
+    var servicio = ent.servicios[num - 1].nombre;
+    if (boton.getAttribute("aria-disabled") === "true") {
+      var motivos = {
+        llamar: "El Módulo " + num + " ya está atendiendo o no hay nadie esperando para " + servicio + ".",
+        repetir: "No hay un turno para repetir, o ya se llamó " + TURNOS.MAX_LLAMADOS + " veces. Puedes marcarlo como ausente.",
+        finalizar: "El Módulo " + num + " no está atendiendo a nadie.",
+        ausente: "El Módulo " + num + " no está atendiendo a nadie."
+      };
+      avisar(motivos[accion]);
+      return;
+    }
+    var t = TURNOS.modificar(function (est) {
+      if (accion === "llamar") return TURNOS.llamarSiguiente(est, ent.id, num);
+      if (accion === "repetir") return TURNOS.repetir(est, ent.id, num);
+      if (accion === "finalizar") return TURNOS.cerrar(est, ent.id, num, "atendido");
+      if (accion === "ausente") return TURNOS.cerrar(est, ent.id, num, "ausente");
+    });
+    if (t) {
+      var mensajes = {
+        llamar: "Llamando al turno " + t.codigo + " al Módulo " + num + ".",
+        repetir: "Llamado " + t.llamadas + " de " + TURNOS.MAX_LLAMADOS + " para el turno " + t.codigo + ".",
+        finalizar: "Atención del turno " + t.codigo + " finalizada.",
+        ausente: "Turno " + t.codigo + " marcado como ausente."
+      };
+      avisar(mensajes[accion], 3000);
+    }
+    dibujar();
+  });
+
+  $("btn-auto").addEventListener("click", function () {
+    var activo = TURNOS.modificar(function (est) { est.automatico = !est.automatico; return est.automatico; });
+    avisar(activo ? "Llamado automático activado: los turnos se llaman solos." : "Llamado automático desactivado.", 3000);
+    dibujar();
+  });
+  $("btn-reiniciar").addEventListener("click", function () {
+    if (!window.confirm("¿Reiniciar la demostración? Se borran las filas, los turnos pedidos y el historial.")) return;
+    TURNOS.reiniciar();
+    avisar("Demostración reiniciada.", 3000);
+    dibujar();
+  });
+
+  mostrarPanel();
+  TURNOS.suscribir(dibujar);
+}
+
+/* 5. Estilo: comparador antes / ahora
    El deslizador mueve la línea y recorta la imagen de "antes" */
 function iniciarEstilo() {
   var comparador = document.getElementById("comparador");

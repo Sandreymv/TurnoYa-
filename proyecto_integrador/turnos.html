@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="TurnoYa: haz la fila sin estar en ella. Sistema virtual de turnos y filas.">
-  <meta name="theme-color" content="#FAF6EE">
+  <meta name="theme-color" content="#15153F">
   <link rel="icon" type="image/webp" href="img/logo-icono.webp">
   <title>Turnos en vivo | TurnoYa</title>
-  <!-- Marca que hay JavaScript para activar las animaciones de aparición -->
-  <script>document.documentElement.classList.add("js");</script>
+  <!-- Aplica antes de pintar las preferencias de accesibilidad guardadas (tamaño de texto y contraste) -->
+  <script>(function(){var h=document.documentElement;try{var t=localStorage.getItem("ty-texto");if(t)h.setAttribute("data-texto",t);if(localStorage.getItem("ty-contraste")==="1")h.setAttribute("data-contraste","alto");}catch(e){}})();</script>
   <!-- Materialize CSS (CDN) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
   <!-- Iconos y tipografía -->
@@ -16,79 +16,90 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Tipografía primaria: Poppins (títulos, logo, botones) · Secundaria: Inter (texto) -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap">
   <!-- Estilos propios (?v= obliga al navegador a descargar la versión nueva) -->
-  <link rel="stylesheet" href="css/style.css?v=20261124">
+  <link rel="stylesheet" href="css/style.css?v=20261201">
 </head>
 <body data-pagina="turnos">
-<header>
-  <nav class="navbar-turnoya" role="navigation">
-    <div class="nav-wrapper container">
-      <a href="index.html" class="brand-logo" aria-label="TurnoYa, ir al inicio"><img src="img/logo-icono.webp" alt="" class="logo-icono" width="40" height="40"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span></a>
-      <a href="#" data-target="menu-movil" class="sidenav-trigger" aria-label="Abrir menú"><i class="material-icons">menu</i></a>
-      <ul class="right hide-on-med-and-down"><li><a href="index.html">Inicio</a></li><li class="active"><a href="turnos.html">Turnos</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="objetivos.html">Objetivos</a></li><li><a href="avances.html">Avances</a></li><li><a href="contacto.html">Contacto</a></li><li><a href="estilo.html">Estilo</a></li></ul>
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+<div class="barra-superior" role="region" aria-label="Accesibilidad y acceso de funcionarios">
+  <div class="container barra-superior-contenido">
+    <p>Proyecto Integrador I · Universidad del Valle, Sede Tuluá</p>
+    <a class="barra-enlace" href="admin.html"><i class="material-icons" aria-hidden="true">badge</i>Acceso funcionarios</a>
+    <div class="acc" role="group" aria-label="Opciones de accesibilidad">
+      <span class="acc-titulo" aria-hidden="true">Texto:</span>
+      <button type="button" class="acc-btn" data-acc="menos" aria-label="A− reducir el tamaño del texto">A−</button>
+      <button type="button" class="acc-btn" data-acc="normal" aria-label="A tamaño de texto normal">A</button>
+      <button type="button" class="acc-btn" data-acc="mas" aria-label="A+ aumentar el tamaño del texto">A+</button>
+      <button type="button" class="acc-btn" data-acc="contraste" aria-pressed="false"><i class="material-icons" aria-hidden="true">contrast</i>Alto contraste</button>
     </div>
+  </div>
+</div>
+<header class="cabecera">
+  <div class="container cabecera-contenido">
+    <a href="#" data-target="menu-movil" class="sidenav-trigger boton-menu cabecera-izq" aria-label="Abrir menú de navegación"><i class="material-icons" aria-hidden="true">menu</i><span aria-hidden="true">Menú</span></a>
+    <a href="index.html" class="marca"><img src="img/logo-icono.webp" alt="" width="44" height="44"><span class="marca-texto"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span><span class="marca-slogan">Haz la fila sin estar en ella</span></span><span class="solo-lector"> (ir al inicio)</span></a>
+    <a class="btn cabecera-cta" href="turnos.html">Pedir turno</a>
+  </div>
+  <nav class="menu-principal" aria-label="Menú principal">
+    <div class="container"><ul><li><a href="index.html">Inicio</a></li><li><a href="turnos.html" aria-current="page">Turnos</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="objetivos.html">Objetivos</a></li><li><a href="avances.html">Avances</a></li><li><a href="contacto.html">Contacto</a></li><li><a href="estilo.html">Estilo</a></li><li><a href="accesibilidad.html">Accesibilidad</a></li></ul></div>
   </nav>
 </header>
-<ul class="sidenav" id="menu-movil"><li><div class="sidenav-logo"><img src="img/logo-icono.webp" alt="" width="40" height="40"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span></div></li><li><a href="index.html">Inicio</a></li><li class="active"><a href="turnos.html">Turnos</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="objetivos.html">Objetivos</a></li><li><a href="avances.html">Avances</a></li><li><a href="contacto.html">Contacto</a></li><li><a href="estilo.html">Estilo</a></li></ul>
-<main>
+<div role="navigation" aria-label="Menú para celular"><ul class="sidenav" id="menu-movil"><li><div class="sidenav-logo"><img src="img/logo-icono.webp" alt="" width="40" height="40"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span></div></li><li><a href="index.html">Inicio</a></li><li><a href="turnos.html" aria-current="page">Turnos</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="objetivos.html">Objetivos</a></li><li><a href="avances.html">Avances</a></li><li><a href="contacto.html">Contacto</a></li><li><a href="estilo.html">Estilo</a></li><li><a href="accesibilidad.html">Accesibilidad</a></li><li class="sidenav-separado"><a href="admin.html">Acceso funcionarios</a></li></ul></div>
+<main id="contenido" tabindex="-1">
 <section class="encabezado-pagina">
-  <div class="burbuja" aria-hidden="true"></div>
-  <span class="numero-pagina" aria-hidden="true">02</span>
   <div class="container">
-    <p class="eyebrow">02 — Turnos</p>
-    <h1>Tu turno, <span class="resaltado">en vivo</span>.</h1>
-    <p class="encabezado-intro">Elige la entidad, mira su fila en tiempo real y pide tu turno sin hacer fila.</p>
+    <div class="migas" role="navigation" aria-label="Estás aquí"><ol><li><a href="index.html">Inicio</a></li><li aria-current="page">Turnos</li></ol></div>
+    <h1>Pedir un turno</h1>
+    <p class="encabezado-intro">Elige la entidad, consulta su fila y pide tu turno sin hacer fila.</p>
   </div>
-  <span class="sticker sticker-pildora" aria-hidden="true">En vivo ●</span>
-  <div class="sello" aria-hidden="true">
-        <svg viewBox="0 0 130 130"><defs><path id="sello-turnos" d="M65,65 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs><circle class="sello-fondo" cx="65" cy="65" r="63"/><text><textPath href="#sello-turnos" textLength="299" lengthAdjust="spacing">Turno virtual ✦ Sin filas ✦ </textPath></text></svg>
-        <div class="sello-centro"><img src="img/logo-icono.webp" alt="" width="42" height="42"></div>
-      </div>
 </section>
 <div class="container">
   <div class="mis-turnos" id="mis-turnos" hidden>
-    <span class="mis-turnos-titulo"><i class="material-icons" aria-hidden="true">confirmation_number</i>Mis turnos</span>
+    <h2 class="mis-turnos-titulo"><i class="material-icons" aria-hidden="true">confirmation_number</i>Mis turnos</h2>
     <div class="mis-turnos-lista" id="mis-turnos-lista"></div>
   </div>
 </div>
 
 <!-- Vista 1: listado de entidades -->
-<section class="seccion seccion-compacta" id="vista-listado">
+<section class="seccion seccion-compacta" id="vista-listado" aria-labelledby="titulo-listado">
   <div class="container">
     <div class="cabecera-listado">
       <div>
-        <p class="eyebrow">Paso 1</p>
-        <h2 class="titulo-seccion">Elige la entidad</h2>
+        <p class="antetitulo">Paso 1 de 2</p>
+        <h2 class="titulo-seccion" id="titulo-listado">Elige la entidad</h2>
       </div>
-      <label class="buscador">
-        <i class="material-icons" aria-hidden="true">search</i>
-        <input type="search" id="buscar-entidad" placeholder="Busca un banco, hospital, EPS…" aria-label="Buscar entidad" autocomplete="off">
-      </label>
+      <div class="buscador">
+        <label for="buscar-entidad">Buscar entidad</label>
+        <div class="buscador-campo">
+          <i class="material-icons" aria-hidden="true">search</i>
+          <input type="search" class="browser-default" id="buscar-entidad" placeholder="Banco, hospital, EPS…" autocomplete="off">
+        </div>
+      </div>
     </div>
-    <div class="chips-filtro" id="filtro-entidades" role="group" aria-label="Filtrar por tipo de entidad"><button type="button" class="chip activo" data-tipo="todas">Todas</button><button type="button" class="chip" data-tipo="Bancos">Bancos</button><button type="button" class="chip" data-tipo="Salud">Salud</button><button type="button" class="chip" data-tipo="Educación">Educación</button><button type="button" class="chip" data-tipo="Gobierno">Gobierno</button></div>
+    <div class="chips-filtro" id="filtro-entidades" role="group" aria-label="Filtrar por tipo de entidad"><button type="button" class="chip" data-tipo="todas" aria-pressed="true">Todas</button><button type="button" class="chip" data-tipo="Bancos" aria-pressed="false">Bancos</button><button type="button" class="chip" data-tipo="Salud" aria-pressed="false">Salud</button><button type="button" class="chip" data-tipo="Educación" aria-pressed="false">Educación</button><button type="button" class="chip" data-tipo="Gobierno" aria-pressed="false">Gobierno</button></div>
     <div class="entidades" id="lista-entidades"></div>
     <p class="sin-resultados" id="sin-resultados" hidden>No encontramos entidades con ese nombre.</p>
   </div>
 </section>
 
-<section class="seccion seccion-borde seccion-compacta" id="como-funciona">
+<section class="seccion seccion-papel seccion-compacta" id="como-funciona" aria-labelledby="titulo-reglas">
   <div class="container">
-    <p class="eyebrow">Para las entidades</p>
-    <h2 class="titulo-seccion">¿Cómo se organizan los turnos?</h2>
+    <p class="antetitulo">Para tener en cuenta</p>
+    <h2 class="titulo-seccion" id="titulo-reglas">¿Cómo se organizan los turnos?</h2>
     <div class="reglas">
-      <div class="regla"><span class="regla-icono"><i class="material-icons" aria-hidden="true">storefront</i></span><h3>Una fila por entidad</h3><p>Cada banco, hospital, EPS o institución tiene su propia fila, sus servicios, sus módulos y su pantalla. Los turnos de una entidad nunca se mezclan con los de otra.</p></div>
-      <div class="regla"><span class="regla-icono"><i class="material-icons" aria-hidden="true">sell</i></span><h3>Sigla y color propios</h3><p>Cada entidad tiene una sigla (BA, HC, EV…) y un color. Tu ticket muestra los dos junto al código, así sabes siempre a qué entidad pertenece tu turno.</p></div>
-      <div class="regla"><span class="regla-icono"><i class="material-icons" aria-hidden="true">rule</i></span><h3>Un turno activo por entidad</h3><p>Puedes tener turnos en varias entidades a la vez, pero solo uno activo en cada una. La letra del código indica el servicio dentro de esa entidad.</p></div>
+      <div class="regla-turno"><span class="icono-caja"><i class="material-icons" aria-hidden="true">storefront</i></span><h3>Una fila por entidad</h3><p>Cada banco, hospital, EPS o institución tiene su propia fila, sus servicios, sus módulos y su pantalla. Los turnos de una entidad nunca se mezclan con los de otra.</p></div>
+      <div class="regla-turno"><span class="icono-caja"><i class="material-icons" aria-hidden="true">sell</i></span><h3>Sigla y color propios</h3><p>Cada entidad tiene una sigla (BA, HC, EV…) y un color. Tu turno muestra la sigla junto al código, así sabes siempre a qué entidad pertenece.</p></div>
+      <div class="regla-turno"><span class="icono-caja"><i class="material-icons" aria-hidden="true">rule</i></span><h3>Un turno activo por entidad</h3><p>Puedes tener turnos en varias entidades a la vez, pero solo uno activo en cada una. La letra del código indica el servicio dentro de esa entidad.</p></div>
     </div>
   </div>
 </section>
 
 <!-- Vista 2: una entidad en específico -->
-<section class="vista-entidad" id="vista-entidad" hidden aria-labelledby="ent-nombre">
+<section class="vista-entidad" id="vista-entidad" hidden aria-labelledby="ent-nombre" tabindex="-1">
   <div class="container">
     <div class="barra-entidad">
-      <a href="#" class="btn-flat btn-volver"><i class="material-icons left" aria-hidden="true">arrow_back</i>Entidades</a>
+      <a href="#" class="btn-flat btn-volver"><i class="material-icons" aria-hidden="true">arrow_back</i>Volver a entidades</a>
       <div class="entidad-titulo">
         <span class="entidad-icono" id="ent-icono"><i class="material-icons" aria-hidden="true">store</i></span>
         <div>
@@ -100,7 +111,7 @@
     </div>
   </div>
 
-  <div class="pantalla-turnos" aria-label="Pantalla de turnos en vivo">
+  <div class="pantalla-turnos" role="region" aria-label="Pantalla de turnos de la entidad">
     <div class="container">
       <div class="tablero">
         <div class="llamado-actual" id="llamado-actual">
@@ -118,17 +129,17 @@
           <div class="modulos" id="modulos"></div>
         </div>
       </div>
-      <p class="nota-simulacion"><i class="material-icons tiny" aria-hidden="true">info_outline</i> Simulación: para la demostración, las filas avanzan cada 5 segundos.</p>
+      <p class="nota-simulacion"><i class="material-icons" aria-hidden="true">info_outline</i> <span id="nota-modo">Los turnos los llama el personal de la entidad desde el Panel de atención.</span> <a class="enlace-claro" href="admin.html" target="_blank" rel="noopener">Abrir el Panel de atención (pestaña nueva)</a></p>
     </div>
   </div>
 
   <div class="container">
     <div class="pedir-grid">
       <div>
-        <p class="eyebrow">Paso 2</p>
-        <h2 class="titulo-seccion">Pide tu <span class="resaltado">turno</span></h2>
-        <p class="texto-grande">Elige el servicio. Te damos un código de esta entidad y te mostramos cuántas personas tienes delante.</p>
-        <div class="servicios" id="servicios" role="group" aria-label="Elige un servicio"></div>
+        <p class="antetitulo">Paso 2 de 2</p>
+        <h2 class="titulo-seccion">Elige el servicio</h2>
+        <p class="texto-grande">Te damos un código de esta entidad y te mostramos cuántas personas tienes delante.</p>
+        <div class="servicios" id="servicios" role="group" aria-label="Servicios disponibles"></div>
       </div>
       <div class="mi-turno-zona">
         <div class="mi-turno-vacio" id="mi-turno-vacio">
@@ -144,54 +155,59 @@
           </div>
           <div class="mi-turno-datos">
             <div><span class="dato-numero" id="mi-delante">0</span><span class="dato-texto">personas delante</span></div>
-            <div><span class="dato-numero" id="mi-espera">0</span><span class="dato-texto">min de espera aprox.</span></div>
+            <div><span class="dato-numero" id="mi-espera">0</span><span class="dato-texto">minutos de espera aprox.</span></div>
           </div>
           <div class="progress" aria-hidden="true"><div class="determinate" id="mi-progreso" style="width:0%"></div></div>
-          <p class="mi-estado" id="mi-estado" aria-live="polite">En espera</p>
-          <button type="button" class="btn-flat waves-effect" id="btn-cancelar">Cancelar turno</button>
+          <p class="mi-estado" id="mi-estado">En espera</p>
+          <button type="button" class="btn-flat" id="btn-cancelar">Cancelar turno</button>
         </div>
       </div>
     </div>
   </div>
 </section>
+<!-- Avisos para lectores de pantalla -->
+<div id="aviso-lector" class="solo-lector" aria-live="assertive" aria-atomic="true"></div>
 </main>
-<footer class="page-footer">
+<footer class="pie">
   <div class="container">
-    <div class="row">
-      <div class="col l6 s12">
+    <div class="pie-grid">
+      <div>
         <div class="footer-logo"><img src="img/logo-icono-claro.webp" alt="" width="36" height="36"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span></div>
-        <p class="slogan-footer">Haz la fila <span>sin estar en ella.</span></p>
-        <p class="grey-text text-lighten-3">Sistema virtual de turnos y filas. Proyecto Integrador I, Ingeniería de Sistemas.</p>
+        <p class="slogan-footer">Haz la fila sin estar en ella.</p>
+        <p>Sistema virtual de turnos y filas. Proyecto Integrador I, Ingeniería de Sistemas.</p>
       </div>
-      <div class="col l3 offset-l1 s6">
-        <h5>Explora</h5>
+      <div role="navigation" aria-label="Explora">
+        <h2 class="pie-titulo">Explora</h2>
         <ul>
           <li><a href="index.html">Inicio</a></li>
-          <li><a href="turnos.html">Turnos en vivo</a></li>
+          <li><a href="turnos.html">Pedir un turno</a></li>
           <li><a href="nosotros.html">Nosotros</a></li>
           <li><a href="objetivos.html">Objetivos</a></li>
         </ul>
       </div>
-      <div class="col l2 s6">
-        <h5>Proyecto</h5>
+      <div role="navigation" aria-label="Proyecto">
+        <h2 class="pie-titulo">Proyecto</h2>
         <ul>
           <li><a href="avances.html">Avances</a></li>
           <li><a href="contacto.html">Contacto</a></li>
-          <li><a href="estilo.html">Estilo</a></li>
+          <li><a href="estilo.html">Guía visual</a></li>
+          <li><a href="accesibilidad.html">Pruebas de accesibilidad</a></li>
+          <li><a href="admin.html">Panel de atención</a></li>
         </ul>
+      </div>
+      <div>
+        <h2 class="pie-titulo">Accesibilidad</h2>
+        <p>Puedes agrandar el texto y activar el alto contraste desde la barra superior. El sitio no usa animaciones y se puede recorrer con el teclado.</p>
       </div>
     </div>
   </div>
-  <div class="marca-gigante" aria-hidden="true">Turno<span>Ya</span></div>
-  <div class="footer-copyright">
-    <div class="container">
-      © 2026 Grupo TurnoYa · Universidad del Valle, Sede Tuluá.
-    </div>
+  <div class="pie-copyright">
+    <div class="container">© 2026 Grupo TurnoYa · Universidad del Valle, Sede Tuluá.</div>
   </div>
 </footer>
 <!-- Materialize JS (CDN) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
 <!-- JavaScript propio -->
-<script src="js/main.js?v=20261124"></script>
+<script src="js/main.js?v=20261201"></script>
 </body>
 </html>
