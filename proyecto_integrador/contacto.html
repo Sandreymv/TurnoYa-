@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="TurnoYa: haz la fila sin estar en ella. Sistema virtual de turnos y filas.">
-  <meta name="theme-color" content="#FAF6EE">
+  <meta name="theme-color" content="#15153F">
   <link rel="icon" type="image/webp" href="img/logo-icono.webp">
   <title>Contacto | TurnoYa</title>
-  <!-- Marca que hay JavaScript para activar las animaciones de aparición -->
-  <script>document.documentElement.classList.add("js");</script>
+  <!-- Aplica antes de pintar las preferencias de accesibilidad guardadas (tamaño de texto y contraste) -->
+  <script>(function(){var h=document.documentElement;try{var t=localStorage.getItem("ty-texto");if(t)h.setAttribute("data-texto",t);if(localStorage.getItem("ty-contraste")==="1")h.setAttribute("data-contraste","alto");}catch(e){}})();</script>
   <!-- Materialize CSS (CDN) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
   <!-- Iconos y tipografía -->
@@ -16,73 +16,83 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Tipografía primaria: Poppins (títulos, logo, botones) · Secundaria: Inter (texto) -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap">
   <!-- Estilos propios (?v= obliga al navegador a descargar la versión nueva) -->
-  <link rel="stylesheet" href="css/style.css?v=20261124">
+  <link rel="stylesheet" href="css/style.css?v=20261201">
 </head>
 <body data-pagina="contacto">
-<header>
-  <nav class="navbar-turnoya" role="navigation">
-    <div class="nav-wrapper container">
-      <a href="index.html" class="brand-logo" aria-label="TurnoYa, ir al inicio"><img src="img/logo-icono.webp" alt="" class="logo-icono" width="40" height="40"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span></a>
-      <a href="#" data-target="menu-movil" class="sidenav-trigger" aria-label="Abrir menú"><i class="material-icons">menu</i></a>
-      <ul class="right hide-on-med-and-down"><li><a href="index.html">Inicio</a></li><li><a href="turnos.html">Turnos</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="objetivos.html">Objetivos</a></li><li><a href="avances.html">Avances</a></li><li class="active"><a href="contacto.html">Contacto</a></li><li><a href="estilo.html">Estilo</a></li></ul>
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+<div class="barra-superior" role="region" aria-label="Accesibilidad y acceso de funcionarios">
+  <div class="container barra-superior-contenido">
+    <p>Proyecto Integrador I · Universidad del Valle, Sede Tuluá</p>
+    <a class="barra-enlace" href="admin.html"><i class="material-icons" aria-hidden="true">badge</i>Acceso funcionarios</a>
+    <div class="acc" role="group" aria-label="Opciones de accesibilidad">
+      <span class="acc-titulo" aria-hidden="true">Texto:</span>
+      <button type="button" class="acc-btn" data-acc="menos" aria-label="A− reducir el tamaño del texto">A−</button>
+      <button type="button" class="acc-btn" data-acc="normal" aria-label="A tamaño de texto normal">A</button>
+      <button type="button" class="acc-btn" data-acc="mas" aria-label="A+ aumentar el tamaño del texto">A+</button>
+      <button type="button" class="acc-btn" data-acc="contraste" aria-pressed="false"><i class="material-icons" aria-hidden="true">contrast</i>Alto contraste</button>
     </div>
+  </div>
+</div>
+<header class="cabecera">
+  <div class="container cabecera-contenido">
+    <a href="#" data-target="menu-movil" class="sidenav-trigger boton-menu cabecera-izq" aria-label="Abrir menú de navegación"><i class="material-icons" aria-hidden="true">menu</i><span aria-hidden="true">Menú</span></a>
+    <a href="index.html" class="marca"><img src="img/logo-icono.webp" alt="" width="44" height="44"><span class="marca-texto"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span><span class="marca-slogan">Haz la fila sin estar en ella</span></span><span class="solo-lector"> (ir al inicio)</span></a>
+    <a class="btn cabecera-cta" href="turnos.html">Pedir turno</a>
+  </div>
+  <nav class="menu-principal" aria-label="Menú principal">
+    <div class="container"><ul><li><a href="index.html">Inicio</a></li><li><a href="turnos.html">Turnos</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="objetivos.html">Objetivos</a></li><li><a href="avances.html">Avances</a></li><li><a href="contacto.html" aria-current="page">Contacto</a></li><li><a href="estilo.html">Estilo</a></li><li><a href="accesibilidad.html">Accesibilidad</a></li></ul></div>
   </nav>
 </header>
-<ul class="sidenav" id="menu-movil"><li><div class="sidenav-logo"><img src="img/logo-icono.webp" alt="" width="40" height="40"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span></div></li><li><a href="index.html">Inicio</a></li><li><a href="turnos.html">Turnos</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="objetivos.html">Objetivos</a></li><li><a href="avances.html">Avances</a></li><li class="active"><a href="contacto.html">Contacto</a></li><li><a href="estilo.html">Estilo</a></li></ul>
-<main>
+<div role="navigation" aria-label="Menú para celular"><ul class="sidenav" id="menu-movil"><li><div class="sidenav-logo"><img src="img/logo-icono.webp" alt="" width="40" height="40"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span></div></li><li><a href="index.html">Inicio</a></li><li><a href="turnos.html">Turnos</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="objetivos.html">Objetivos</a></li><li><a href="avances.html">Avances</a></li><li><a href="contacto.html" aria-current="page">Contacto</a></li><li><a href="estilo.html">Estilo</a></li><li><a href="accesibilidad.html">Accesibilidad</a></li><li class="sidenav-separado"><a href="admin.html">Acceso funcionarios</a></li></ul></div>
+<main id="contenido" tabindex="-1">
 <section class="encabezado-pagina">
-  <div class="burbuja" aria-hidden="true"></div>
-  <span class="numero-pagina" aria-hidden="true">06</span>
   <div class="container">
-    <p class="eyebrow">06 — Contacto</p>
-    <h1>Hablemos. <span class="resaltado">Sin hacer</span> fila.</h1>
-    <p class="encabezado-intro">¿Preguntas, ideas o comentarios sobre TurnoYa? Escríbenos y te respondemos.</p>
+    <div class="migas" role="navigation" aria-label="Estás aquí"><ol><li><a href="index.html">Inicio</a></li><li aria-current="page">Contacto</li></ol></div>
+    <h1>Contacto</h1>
+    <p class="encabezado-intro">¿Tienes preguntas, ideas o comentarios sobre TurnoYa? Escríbenos.</p>
   </div>
-  <span class="sticker sticker-pildora" aria-hidden="true">Respuesta rápida ✦</span>
-  <div class="sello" aria-hidden="true">
-        <svg viewBox="0 0 130 130"><defs><path id="sello-contacto" d="M65,65 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs><circle class="sello-fondo" cx="65" cy="65" r="63"/><text><textPath href="#sello-contacto" textLength="299" lengthAdjust="spacing">Turno virtual ✦ Sin filas ✦ </textPath></text></svg>
-        <div class="sello-centro"><img src="img/logo-icono.webp" alt="" width="42" height="42"></div>
-      </div>
 </section>
-<section class="seccion">
+<section class="seccion" aria-labelledby="titulo-form">
 <div class="container">
-  <h2 class="titulo-seccion revelar">Contáctanos</h2>
   <div class="row fila-uniforme">
     <div class="col s12 m7">
-      <form id="form-contacto" class="formulario-contacto revelar" novalidate>
-        <div class="input-field">
-          <i class="material-icons prefix" aria-hidden="true">person</i>
-          <input id="nombre" type="text" autocomplete="name">
+      <form id="form-contacto" class="formulario-contacto" novalidate aria-labelledby="titulo-form">
+        <h2 class="titulo-seccion" id="titulo-form">Envíanos un mensaje</h2>
+        <p class="texto-suave">Todos los campos son obligatorios.</p>
+        <div class="campo">
           <label for="nombre">Nombre</label>
-          <span class="helper-text" data-error="Escribe tu nombre" data-success="¡Bien!"></span>
+          <input id="nombre" class="browser-default" type="text" autocomplete="name" aria-describedby="error-nombre">
+          <span class="mensaje-error" id="error-nombre" aria-live="polite"></span>
         </div>
-        <div class="input-field">
-          <i class="material-icons prefix" aria-hidden="true">email</i>
-          <input id="correo" type="email" autocomplete="email">
+        <div class="campo">
           <label for="correo">Correo electrónico</label>
-          <span class="helper-text" data-error="Correo inválido" data-success="¡Bien!"></span>
+          <span class="ayuda" id="ayuda-correo">Por ejemplo: nombre@correo.com</span>
+          <input id="correo" class="browser-default" type="email" autocomplete="email" aria-describedby="ayuda-correo error-correo">
+          <span class="mensaje-error" id="error-correo" aria-live="polite"></span>
         </div>
-        <div class="input-field">
-          <i class="material-icons prefix" aria-hidden="true">message</i>
-          <textarea id="mensaje" class="materialize-textarea"></textarea>
+        <div class="campo">
           <label for="mensaje">Mensaje</label>
-          <span class="helper-text" data-error="Escribe tu mensaje" data-success="¡Bien!"></span>
+          <span class="ayuda" id="ayuda-mensaje">Mínimo 10 caracteres.</span>
+          <textarea id="mensaje" class="browser-default" aria-describedby="ayuda-mensaje error-mensaje"></textarea>
+          <span class="mensaje-error" id="error-mensaje" aria-live="polite"></span>
         </div>
-        <button class="btn btn-large waves-effect waves-light" type="submit">Enviar mensaje<i class="material-icons right" aria-hidden="true">send</i></button>
-        <p class="nota-formulario"><i class="material-icons tiny" aria-hidden="true">info_outline</i> Formulario de demostración: comprueba que los campos estén bien diligenciados, pero no envía correos realmente.</p>
+        <button class="btn btn-large" type="submit">Enviar mensaje<i class="material-icons" aria-hidden="true">send</i></button>
+        <p class="nota-formulario"><i class="material-icons" aria-hidden="true">info_outline</i> Formulario de demostración: comprueba que los campos estén bien diligenciados, pero no envía correos realmente.</p>
       </form>
     </div>
     <div class="col s12 m5">
-      <div class="card card-datos revelar retraso-1">
+      <div class="card card-datos">
         <div class="card-content">
-          <span class="card-title">Datos del grupo</span>
-          <p><i class="material-icons tiny" aria-hidden="true">school</i> Universidad del Valle, Sede Tuluá</p>
-          <p><i class="material-icons tiny" aria-hidden="true">book</i> Proyecto Integrador I</p>
-          <p><i class="material-icons tiny" aria-hidden="true">person</i> Sebastian Cardona Murillo</p>
-          <p><i class="material-icons tiny" aria-hidden="true">person</i> Santiago Andrey Morales Valencia</p>
-          <p><i class="material-icons tiny" aria-hidden="true">person</i> Juan Martinez Orobio</p>
+          <h2 class="card-title">Datos del grupo</h2>
+          <ul>
+            <li><i class="material-icons" aria-hidden="true">school</i> Universidad del Valle, Sede Tuluá</li>
+            <li><i class="material-icons" aria-hidden="true">book</i> Proyecto Integrador I</li>
+            <li><i class="material-icons" aria-hidden="true">person</i> Sebastian Cardona Murillo</li>
+            <li><i class="material-icons" aria-hidden="true">person</i> Santiago Andrey Morales Valencia</li>
+            <li><i class="material-icons" aria-hidden="true">person</i> Juan Martinez Orobio</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -91,53 +101,58 @@
 </section>
 
 <!-- Modal de confirmación -->
-<div id="modal-exito" class="modal">
+<div id="modal-exito" class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal">
   <div class="modal-content center-align">
     <i class="material-icons icono-exito" aria-hidden="true">check_circle</i>
-    <h4>¡Formulario completado!</h4>
+    <h2 id="titulo-modal">Formulario completado</h2>
     <p>Gracias, <b id="resumen-nombre"></b>. Todos los campos son válidos.</p>
     <p class="nota-formulario">Esta es una demostración académica: el mensaje no se envía a ningún correo.</p>
   </div>
-  <div class="modal-footer"><a href="#!" class="modal-close waves-effect btn-flat">Cerrar</a></div>
+  <div class="modal-footer"><button type="button" class="modal-close btn">Cerrar</button></div>
 </div>
+<!-- Avisos para lectores de pantalla -->
+<div id="aviso-lector" class="solo-lector" aria-live="assertive" aria-atomic="true"></div>
 </main>
-<footer class="page-footer">
+<footer class="pie">
   <div class="container">
-    <div class="row">
-      <div class="col l6 s12">
+    <div class="pie-grid">
+      <div>
         <div class="footer-logo"><img src="img/logo-icono-claro.webp" alt="" width="36" height="36"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span></div>
-        <p class="slogan-footer">Haz la fila <span>sin estar en ella.</span></p>
-        <p class="grey-text text-lighten-3">Sistema virtual de turnos y filas. Proyecto Integrador I, Ingeniería de Sistemas.</p>
+        <p class="slogan-footer">Haz la fila sin estar en ella.</p>
+        <p>Sistema virtual de turnos y filas. Proyecto Integrador I, Ingeniería de Sistemas.</p>
       </div>
-      <div class="col l3 offset-l1 s6">
-        <h5>Explora</h5>
+      <div role="navigation" aria-label="Explora">
+        <h2 class="pie-titulo">Explora</h2>
         <ul>
           <li><a href="index.html">Inicio</a></li>
-          <li><a href="turnos.html">Turnos en vivo</a></li>
+          <li><a href="turnos.html">Pedir un turno</a></li>
           <li><a href="nosotros.html">Nosotros</a></li>
           <li><a href="objetivos.html">Objetivos</a></li>
         </ul>
       </div>
-      <div class="col l2 s6">
-        <h5>Proyecto</h5>
+      <div role="navigation" aria-label="Proyecto">
+        <h2 class="pie-titulo">Proyecto</h2>
         <ul>
           <li><a href="avances.html">Avances</a></li>
           <li><a href="contacto.html">Contacto</a></li>
-          <li><a href="estilo.html">Estilo</a></li>
+          <li><a href="estilo.html">Guía visual</a></li>
+          <li><a href="accesibilidad.html">Pruebas de accesibilidad</a></li>
+          <li><a href="admin.html">Panel de atención</a></li>
         </ul>
+      </div>
+      <div>
+        <h2 class="pie-titulo">Accesibilidad</h2>
+        <p>Puedes agrandar el texto y activar el alto contraste desde la barra superior. El sitio no usa animaciones y se puede recorrer con el teclado.</p>
       </div>
     </div>
   </div>
-  <div class="marca-gigante" aria-hidden="true">Turno<span>Ya</span></div>
-  <div class="footer-copyright">
-    <div class="container">
-      © 2026 Grupo TurnoYa · Universidad del Valle, Sede Tuluá.
-    </div>
+  <div class="pie-copyright">
+    <div class="container">© 2026 Grupo TurnoYa · Universidad del Valle, Sede Tuluá.</div>
   </div>
 </footer>
 <!-- Materialize JS (CDN) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
 <!-- JavaScript propio -->
-<script src="js/main.js?v=20261124"></script>
+<script src="js/main.js?v=20261201"></script>
 </body>
 </html>

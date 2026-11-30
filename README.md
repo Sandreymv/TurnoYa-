@@ -11,9 +11,13 @@ La carpeta [`proyecto_integrador`](proyecto_integrador) contiene el sitio web:
 - `objetivos.html` — Objetivos
 - `avances.html` — Avances
 - `contacto.html` — Contacto
+- `turnos.html` — Pedir un turno (vista del ciudadano)
+- `admin.html` — Panel de atención (rol de administrador: llamar, repetir llamado, finalizar, ausencias)
+- `estilo.html` — Guía visual
+- `accesibilidad.html` — Pruebas de accesibilidad con WAVE, Lighthouse y axe (pregunta 9)
 - `css/style.css` — Estilos propios
 - `js/main.js` — Interacciones y validación del formulario
-- `img/` — Banner, logo e imágenes del equipo (todo en WebP)
+- `img/` — Banner, logo, imágenes del equipo y capturas de las pruebas en `img/accesibilidad/` (todo en WebP)
 
 ## Guía visual (Actividad 2: Tipografía y color)
 

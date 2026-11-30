@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="TurnoYa: haz la fila sin estar en ella. Guía visual: tipografía, color, logo y slogan.">
-  <meta name="theme-color" content="#FAF6EE">
+  <meta name="theme-color" content="#15153F">
   <link rel="icon" type="image/webp" href="img/logo-icono.webp">
   <title>Estilo | TurnoYa</title>
-  <!-- Marca que hay JavaScript para activar las animaciones de aparición -->
-  <script>document.documentElement.classList.add("js");</script>
+  <!-- Aplica antes de pintar las preferencias de accesibilidad guardadas (tamaño de texto y contraste) -->
+  <script>(function(){var h=document.documentElement;try{var t=localStorage.getItem("ty-texto");if(t)h.setAttribute("data-texto",t);if(localStorage.getItem("ty-contraste")==="1")h.setAttribute("data-contraste","alto");}catch(e){}})();</script>
   <!-- Materialize CSS (CDN) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
   <!-- Iconos y tipografía -->
@@ -16,66 +16,122 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Tipografía primaria: Poppins (títulos, logo, botones) · Secundaria: Inter (texto) -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap">
   <!-- Estilos propios (?v= obliga al navegador a descargar la versión nueva) -->
-  <link rel="stylesheet" href="css/style.css?v=20261124">
+  <link rel="stylesheet" href="css/style.css?v=20261201">
 </head>
 <body data-pagina="estilo">
-<header>
-  <nav class="navbar-turnoya" role="navigation">
-    <div class="nav-wrapper container">
-      <a href="index.html" class="brand-logo" aria-label="TurnoYa, ir al inicio"><img src="img/logo-icono.webp" alt="" class="logo-icono" width="40" height="40"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span></a>
-      <a href="#" data-target="menu-movil" class="sidenav-trigger" aria-label="Abrir menú"><i class="material-icons">menu</i></a>
-      <ul class="right hide-on-med-and-down"><li><a href="index.html">Inicio</a></li><li><a href="turnos.html">Turnos</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="objetivos.html">Objetivos</a></li><li><a href="avances.html">Avances</a></li><li><a href="contacto.html">Contacto</a></li><li class="active"><a href="estilo.html">Estilo</a></li></ul>
+<a class="saltar" href="#contenido">Saltar al contenido principal</a>
+<div class="barra-superior" role="region" aria-label="Accesibilidad y acceso de funcionarios">
+  <div class="container barra-superior-contenido">
+    <p>Proyecto Integrador I · Universidad del Valle, Sede Tuluá</p>
+    <a class="barra-enlace" href="admin.html"><i class="material-icons" aria-hidden="true">badge</i>Acceso funcionarios</a>
+    <div class="acc" role="group" aria-label="Opciones de accesibilidad">
+      <span class="acc-titulo" aria-hidden="true">Texto:</span>
+      <button type="button" class="acc-btn" data-acc="menos" aria-label="A− reducir el tamaño del texto">A−</button>
+      <button type="button" class="acc-btn" data-acc="normal" aria-label="A tamaño de texto normal">A</button>
+      <button type="button" class="acc-btn" data-acc="mas" aria-label="A+ aumentar el tamaño del texto">A+</button>
+      <button type="button" class="acc-btn" data-acc="contraste" aria-pressed="false"><i class="material-icons" aria-hidden="true">contrast</i>Alto contraste</button>
     </div>
+  </div>
+</div>
+<header class="cabecera">
+  <div class="container cabecera-contenido">
+    <a href="#" data-target="menu-movil" class="sidenav-trigger boton-menu cabecera-izq" aria-label="Abrir menú de navegación"><i class="material-icons" aria-hidden="true">menu</i><span aria-hidden="true">Menú</span></a>
+    <a href="index.html" class="marca"><img src="img/logo-icono.webp" alt="" width="44" height="44"><span class="marca-texto"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span><span class="marca-slogan">Haz la fila sin estar en ella</span></span><span class="solo-lector"> (ir al inicio)</span></a>
+    <a class="btn cabecera-cta" href="turnos.html">Pedir turno</a>
+  </div>
+  <nav class="menu-principal" aria-label="Menú principal">
+    <div class="container"><ul><li><a href="index.html">Inicio</a></li><li><a href="turnos.html">Turnos</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="objetivos.html">Objetivos</a></li><li><a href="avances.html">Avances</a></li><li><a href="contacto.html">Contacto</a></li><li><a href="estilo.html" aria-current="page">Estilo</a></li><li><a href="accesibilidad.html">Accesibilidad</a></li></ul></div>
   </nav>
 </header>
-<ul class="sidenav" id="menu-movil"><li><div class="sidenav-logo"><img src="img/logo-icono.webp" alt="" width="40" height="40"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span></div></li><li><a href="index.html">Inicio</a></li><li><a href="turnos.html">Turnos</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="objetivos.html">Objetivos</a></li><li><a href="avances.html">Avances</a></li><li><a href="contacto.html">Contacto</a></li><li class="active"><a href="estilo.html">Estilo</a></li></ul>
-<main>
+<div role="navigation" aria-label="Menú para celular"><ul class="sidenav" id="menu-movil"><li><div class="sidenav-logo"><img src="img/logo-icono.webp" alt="" width="40" height="40"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span></div></li><li><a href="index.html">Inicio</a></li><li><a href="turnos.html">Turnos</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="objetivos.html">Objetivos</a></li><li><a href="avances.html">Avances</a></li><li><a href="contacto.html">Contacto</a></li><li><a href="estilo.html" aria-current="page">Estilo</a></li><li><a href="accesibilidad.html">Accesibilidad</a></li><li class="sidenav-separado"><a href="admin.html">Acceso funcionarios</a></li></ul></div>
+<main id="contenido" tabindex="-1">
 <section class="encabezado-pagina">
-  <div class="burbuja" aria-hidden="true"></div>
-  <span class="numero-pagina" aria-hidden="true">07</span>
   <div class="container">
-    <p class="eyebrow">07 — Estilo</p>
-    <h1>Así se <span class="resaltado">ve</span> TurnoYa.</h1>
-    <p class="encabezado-intro">Nuestra guía visual: tipografía, color, logo y slogan, y por qué elegimos cada uno.</p>
+    <div class="migas" role="navigation" aria-label="Estás aquí"><ol><li><a href="index.html">Inicio</a></li><li aria-current="page">Estilo</li></ol></div>
+    <h1>Guía visual de TurnoYa</h1>
+    <p class="encabezado-intro">Tipografía, color, logo y las decisiones de accesibilidad del sitio, con las referencias que seguimos.</p>
   </div>
-  <span class="sticker sticker-pildora" aria-hidden="true">Guía visual ✦</span>
+</section>
+<!-- 1. Punto de partida -->
+<section class="seccion" aria-labelledby="titulo-partida">
+<div class="container">
+  <p class="antetitulo">Punto de partida</p>
+  <h2 class="titulo-seccion" id="titulo-partida">Tres ideas guían el diseño</h2>
+  <ol class="pasos">
+    <li class="paso"><span class="paso-numero" aria-hidden="true">1</span><h3>Público muy amplio</h3><p>Estudiantes, adultos mayores, pacientes y personas con baja visión. Primero que todo, legible y accesible.</p></li>
+    <li class="paso"><span class="paso-numero" aria-hidden="true">2</span><h3>Uso rápido</h3><p>Entras, pides tu turno y te vas. La forma sigue a la función: nada decorativo se interpone.</p></li>
+    <li class="paso"><span class="paso-numero" aria-hidden="true">3</span><h3>Calma y confianza</h3><p>Esperar genera ansiedad. Un diseño quieto, ordenado y serio transmite que el servicio es confiable.</p></li>
+  </ol>
+</div>
 </section>
 
-<!-- 1. Punto de partida -->
-<section class="seccion">
+<!-- 2. Referencias -->
+<section class="seccion seccion-papel" aria-labelledby="titulo-referencias">
 <div class="container">
-  <p class="eyebrow revelar">Punto de partida</p>
-  <h2 class="titulo-seccion revelar">Tres ideas guían <span class="resaltado">todo</span> el diseño.</h2>
-  <div class="pasos">
-    <div class="paso revelar">
-      <span class="paso-numero">01</span>
-      <h3>Público muy amplio</h3>
-      <p>Estudiantes, adultos mayores, pacientes y personas con baja visión. Primero que todo, legible y accesible.</p>
-    </div>
-    <div class="paso revelar retraso-1">
-      <span class="paso-numero">02</span>
-      <h3>Uso rápido</h3>
-      <p>Entras, pides tu turno y te vas. La forma sigue a la función.</p>
-    </div>
-    <div class="paso revelar retraso-2">
-      <span class="paso-numero">03</span>
-      <h3>Momento de espera</h3>
-      <p>Esperar genera ansiedad. El diseño debe transmitir calma, orden y confianza.</p>
-    </div>
+  <p class="antetitulo">Referencias</p>
+  <h2 class="titulo-seccion" id="titulo-referencias">Sitios de servicios y turnos que tomamos como guía</h2>
+  <p class="limite-texto">Revisamos portales públicos que atienden a toda la población, incluidas personas mayores y con discapacidad. Todos comparten lo mismo: nada se mueve, el texto es grande y cada página tiene una sola tarea principal.</p>
+  <div class="referencias">
+    <article class="referencia">
+      <h3>GOV.UK Design System</h3>
+      <p class="referencia-tipo">Reino Unido · servicios del gobierno</p>
+      <ul class="lista-puntos">
+        <li>Texto base de 19 px y una sola columna de lectura.</li>
+        <li>Foco del teclado muy visible (amarillo con borde oscuro).</li>
+        <li>Botones grandes y formularios con etiqueta siempre visible.</li>
+      </ul>
+      <p><a href="https://design-system.service.gov.uk/" rel="noopener">Ver el sitio</a></p>
+    </article>
+    <article class="referencia">
+      <h3>Portales GOV.CO</h3>
+      <p class="referencia-tipo">Colombia · Resolución MinTIC 1519 de 2020</p>
+      <ul class="lista-puntos">
+        <li>Barra superior con opciones de accesibilidad: tamaño del texto y contraste.</li>
+        <li>Barra superior que identifica al sitio como oficial.</li>
+        <li>Migas de pan para saber siempre dónde estás.</li>
+      </ul>
+      <p><a href="https://normograma.icfes.gov.co/docs/pdf/resolucion_mintic_1519_2020.pdf" rel="noopener">Ver la resolución</a></p>
+    </article>
+    <article class="referencia">
+      <h3>Mi Argentina · Turnos</h3>
+      <p class="referencia-tipo">Argentina · sistema de turnos del Estado</p>
+      <ul class="lista-puntos">
+        <li>Pedir el turno en pocos pasos y con lenguaje claro.</li>
+        <li>Framework Poncho: todos los sitios del Estado se ven y se usan igual.</li>
+        <li>Diseño institucional: fondo claro y un solo color de marca.</li>
+      </ul>
+      <p><a href="https://www.argentina.gob.ar/node/52680" rel="noopener">Ver el sitio</a></p>
+    </article>
   </div>
 </div>
 </section>
 
-<!-- 2. Tipografía -->
-<section class="seccion seccion-borde">
+<!-- 3. Accesibilidad -->
+<section class="seccion" aria-labelledby="titulo-acc">
 <div class="container">
-  <p class="eyebrow revelar">Tipografía</p>
-  <h2 class="titulo-seccion revelar">Dos fuentes, un <span class="resaltado">trabajo</span> cada una.</h2>
+  <p class="antetitulo">Rediseño accesible</p>
+  <h2 class="titulo-seccion" id="titulo-acc">Misma identidad, más seria y más fácil de usar</h2>
+  <div class="funciones">
+    <article class="funcion"><span class="funcion-icono"><i class="material-icons" aria-hidden="true">motion_photos_off</i></span><h3>Sin movimiento</h3><p>Quitamos la cinta, los stickers que giraban y las apariciones al hacer scroll. El movimiento distrae y puede marear (WCAG 2.2.2).</p></article>
+    <article class="funcion"><span class="funcion-icono"><i class="material-icons" aria-hidden="true">format_size</i></span><h3>Texto de 18 px</h3><p>Ningún texto baja de 16 px. Desde la barra superior se puede agrandar hasta un 137 %.</p></article>
+    <article class="funcion"><span class="funcion-icono"><i class="material-icons" aria-hidden="true">contrast</i></span><h3>Alto contraste</h3><p>Un botón pasa el sitio a blanco y negro puro, y la preferencia se guarda al cambiar de página.</p></article>
+    <article class="funcion"><span class="funcion-icono"><i class="material-icons" aria-hidden="true">keyboard</i></span><h3>Uso con teclado</h3><p>Enlace «Saltar al contenido», foco ámbar visible y todos los controles alcanzables con Tab.</p></article>
+    <article class="funcion"><span class="funcion-icono"><i class="material-icons" aria-hidden="true">record_voice_over</i></span><h3>Lectores de pantalla</h3><p>Los avisos («Es tu turno») se anuncian en voz alta y los errores del formulario se leen como texto.</p></article>
+    <article class="funcion"><span class="funcion-icono"><i class="material-icons" aria-hidden="true">badge</i></span><h3>Rol de administrador</h3><p>Los turnos ya no avanzan solos: los llama el personal desde el Panel de atención, a su ritmo. El ciudadano recibe el aviso en pantalla y en voz alta.</p></article>
+  </div>
+</div>
+</section>
+
+<!-- 4. Tipografía -->
+<section class="seccion seccion-borde" aria-labelledby="titulo-tipo">
+<div class="container">
+  <p class="antetitulo">Tipografía</p>
+  <h2 class="titulo-seccion" id="titulo-tipo">Dos fuentes, un trabajo cada una</h2>
 
   <div class="fuentes">
-    <article class="fuente-muestra revelar">
+    <article class="fuente-muestra">
       <div class="fuente-cabecera">
         <span class="fuente-aa fuente-poppins" aria-hidden="true">Aa</span>
         <div>
@@ -83,13 +139,13 @@
           <h3 class="fuente-poppins">Poppins</h3>
         </div>
       </div>
-      <p class="fuente-pesos fuente-poppins"><span style="font-weight:500">A012</span><span style="font-weight:600">A012</span><span style="font-weight:700">A012</span><span style="font-weight:800">A012</span></p>
-      <ul class="fuente-razones">
+      <p class="fuente-pesos fuente-poppins"><span style="font-weight:500">A012</span><span style="font-weight:600">A012</span><span style="font-weight:700">A012</span></p>
+      <ul class="lista-puntos">
         <li>Geométrica y redondeada: un servicio moderno y amable.</li>
         <li>Se usa en el logo, títulos, botones, menú y códigos de turno.</li>
       </ul>
     </article>
-    <article class="fuente-muestra revelar retraso-1">
+    <article class="fuente-muestra">
       <div class="fuente-cabecera">
         <span class="fuente-aa fuente-inter" aria-hidden="true">Aa</span>
         <div>
@@ -98,135 +154,116 @@
         </div>
       </div>
       <p class="fuente-pesos fuente-inter"><span>I l 1</span><span>O 0</span><span class="fuente-nota">no se confunden</span></p>
-      <ul class="fuente-razones">
-        <li>Diseñada para pantallas: se lee bien a 14–16 px, incluso en el celular.</li>
+      <ul class="lista-puntos">
+        <li>Diseñada para pantallas: se lee bien incluso en el celular.</li>
         <li>Se usa en párrafos, formularios, notas y fechas.</li>
       </ul>
     </article>
   </div>
 
-  <div class="tipo-extra revelar">
-    <div>
-      <h3>¿Por qué sans serif?</h3>
-      <p>Es más fácil de escanear para adultos mayores y personas con baja visión o dislexia, y es lo que el usuario espera en una app de servicios (Ley de Jakob).</p>
-    </div>
-    <div>
-      <h3>Descartadas</h3>
-      <div class="descartadas">
-        <span class="chip">Roboto <small>sin identidad</small></span>
-        <span class="chip">Merriweather <small>muy editorial</small></span>
-        <span class="chip">Pacifico / Lobster <small>poco legibles</small></span>
-      </div>
-    </div>
-  </div>
-
-  <h3 class="subtitulo-estilo revelar">Escala tipográfica · proporción 1.25</h3>
-  <ul class="escala revelar">
-    <li><span class="escala-dato"><code>--texto-2xl</code>Hero · fluido</span><span class="escala-ej" style="font-size:var(--texto-2xl)">Haz la fila</span></li>
-    <li><span class="escala-dato"><code>--texto-xl</code>Secciones · fluido</span><span class="escala-ej" style="font-size:var(--texto-xl)">Haz la fila</span></li>
-    <li><span class="escala-dato"><code>--texto-lg</code>25 px</span><span class="escala-ej" style="font-size:var(--texto-lg)">Haz la fila</span></li>
-    <li><span class="escala-dato"><code>--texto-md</code>20 px</span><span class="escala-ej" style="font-size:var(--texto-md)">Haz la fila</span></li>
-    <li><span class="escala-dato"><code>--texto-base</code>16 px · Inter</span><span class="escala-ej escala-texto" style="font-size:var(--texto-base)">Haz la fila sin estar en ella.</span></li>
-    <li><span class="escala-dato"><code>--texto-sm</code>14 px · Inter</span><span class="escala-ej escala-texto" style="font-size:var(--texto-sm)">Haz la fila sin estar en ella.</span></li>
+  <h3 class="subtitulo-estilo">Escala tipográfica</h3>
+  <ul class="escala">
+    <li><span class="escala-dato"><code>--texto-2xl</code>Título de página</span><span class="escala-ej" style="font-size:var(--texto-2xl)">Haz la fila</span></li>
+    <li><span class="escala-dato"><code>--texto-xl</code>Secciones</span><span class="escala-ej" style="font-size:var(--texto-xl)">Haz la fila</span></li>
+    <li><span class="escala-dato"><code>--texto-lg</code>Bloques</span><span class="escala-ej" style="font-size:var(--texto-lg)">Haz la fila</span></li>
+    <li><span class="escala-dato"><code>--texto-md</code>Tarjetas</span><span class="escala-ej" style="font-size:var(--texto-md)">Haz la fila</span></li>
+    <li><span class="escala-dato"><code>--texto-base</code>18 px · Inter</span><span class="escala-ej escala-texto" style="font-size:var(--texto-base)">Haz la fila sin estar en ella.</span></li>
+    <li><span class="escala-dato"><code>--texto-sm</code>16 px · Inter</span><span class="escala-ej escala-texto" style="font-size:var(--texto-sm)">Haz la fila sin estar en ella.</span></li>
   </ul>
 </div>
 </section>
 
-<!-- 3. Color -->
-<section class="seccion seccion-borde">
+<!-- 5. Color -->
+<section class="seccion seccion-papel" aria-labelledby="titulo-color">
 <div class="container">
-  <p class="eyebrow revelar">Color</p>
-  <h2 class="titulo-seccion revelar">Un color de marca y un <span class="resaltado">acento</span>.</h2>
+  <p class="antetitulo">Color</p>
+  <h2 class="titulo-seccion" id="titulo-color">Un color de marca y un acento</h2>
 
   <div class="regla-color">
-    <div class="regla revelar">
+    <div class="regla">
       <span class="regla-muestra" style="background:var(--color-primario)"></span>
       <div>
-        <h3>Índigo = lo que se <em>pulsa</em></h3>
-        <p>Botones, enlaces, menú. Transmite confianza y calma, y baja la ansiedad de la espera.</p>
-        <a class="btn waves-effect waves-light" href="turnos.html">Pedir turno</a>
+        <h3>Índigo: lo que se pulsa</h3>
+        <p>Botones, enlaces y menú. Transmite confianza y calma, y baja la ansiedad de la espera.</p>
+        <a class="btn" href="turnos.html">Pedir turno</a>
       </div>
     </div>
-    <div class="regla revelar retraso-1">
+    <div class="regla">
       <span class="regla-muestra" style="background:var(--color-acento)"></span>
       <div>
-        <h3>Ámbar = lo que se <em>mira</em></h3>
-        <p>Complementario del índigo. Llama la atención como "prepárate" en un semáforo, sin parecer un error como el rojo.</p>
-        <p class="regla-ejemplo">Tu turno es el <span class="resaltado">A012</span></p>
+        <h3>Ámbar: lo que se mira</h3>
+        <p>El foco del teclado, la página activa del menú y tu turno cuando te llaman. Llama la atención sin parecer un error como el rojo.</p>
+        <p class="regla-ejemplo">Tu turno es el <span class="codigo-ejemplo">A012</span></p>
       </div>
     </div>
   </div>
 
-  <h3 class="subtitulo-estilo revelar">La paleta</h3>
-  <div class="paleta revelar">
+  <h3 class="subtitulo-estilo">La paleta</h3>
+  <div class="paleta">
     <div class="muestra muestra-grande" style="--m:#3333af;--t:#fff"><b>Índigo</b><code>#3333AF</code><span>Marca · interactivo · 9.4:1</span></div>
-    <div class="muestra muestra-grande" style="--m:#ffb020;--t:#1e1e2e"><b>Ámbar</b><code>#FFB020</code><span>Acento · 9.0:1 con texto</span></div>
+    <div class="muestra muestra-grande" style="--m:#ffb020;--t:#1e1e2e"><b>Ámbar</b><code>#FFB020</code><span>Acento y foco · 9.0:1 con texto</span></div>
     <div class="muestra" style="--m:#2a2a8f;--t:#fff"><b>Índigo oscuro</b><code>#2A2A8F</code><span>Hover</span></div>
-    <div class="muestra" style="--m:#15153f;--t:#fff"><b>Noche</b><code>#15153F</code><span>Footer y bloques oscuros</span></div>
-    <div class="muestra" style="--m:#faf6ee;--t:#1e1e2e"><b>Papel</b><code>#FAF6EE</code><span>Fondo</span></div>
-    <div class="muestra" style="--m:#ececf9;--t:#1e1e2e"><b>Índigo claro</b><code>#ECECF9</code><span>Estados activos</span></div>
+    <div class="muestra" style="--m:#15153f;--t:#fff"><b>Noche</b><code>#15153F</code><span>Barra superior, footer y pantalla</span></div>
+    <div class="muestra" style="--m:#faf6ee;--t:#1e1e2e"><b>Papel</b><code>#FAF6EE</code><span>Secciones alternas</span></div>
+    <div class="muestra" style="--m:#ececf9;--t:#1e1e2e"><b>Índigo claro</b><code>#ECECF9</code><span>Íconos y estados activos</span></div>
     <div class="muestra" style="--m:#1e1e2e;--t:#fff"><b>Texto</b><code>#1E1E2E</code><span>15.2:1 sobre papel</span></div>
-    <div class="muestra" style="--m:#555b6e;--t:#fff"><b>Texto suave</b><code>#555B6E</code><span>6.3:1 sobre papel</span></div>
+    <div class="muestra" style="--m:#4a4f60;--t:#fff"><b>Texto suave</b><code>#4A4F60</code><span>7.6:1 sobre blanco</span></div>
   </div>
-  <p class="nota-paleta revelar">Tonos de apoyo del rediseño, solo para stickers, bloques y entidades (nunca botones):</p>
-  <div class="paleta paleta-apoyo revelar">
+  <p class="nota-paleta">Tonos de apoyo, solo para identificar a cada entidad en la página de turnos (nunca en botones):</p>
+  <div class="paleta paleta-apoyo">
     <div class="muestra" style="--m:#a9a9f5;--t:#1e1e2e"><b>Lavanda</b><code>#A9A9F5</code></div>
     <div class="muestra" style="--m:#ffb999;--t:#1e1e2e"><b>Durazno</b><code>#FFB999</code></div>
     <div class="muestra" style="--m:#bfe8d4;--t:#1e1e2e"><b>Menta</b><code>#BFE8D4</code></div>
   </div>
-  <p class="nota-paleta revelar">Todos los textos cumplen el contraste mínimo de WCAG (4.5:1).</p>
+  <p class="nota-paleta">Todos los textos cumplen el contraste mínimo de WCAG AA (4.5:1); la mayoría supera el nivel AAA (7:1).</p>
 </div>
 </section>
 
-<!-- 4. Logo y slogan -->
-<section class="seccion seccion-oscura">
+<!-- 6. Logo y slogan -->
+<section class="seccion" aria-labelledby="titulo-logo">
 <div class="container">
-  <div class="cabecera-seccion revelar">
-    <div>
-      <p class="eyebrow">Logo y slogan</p>
-      <h2 class="titulo-seccion">Un ticket de turno confirmado.</h2>
-    </div>
-    <p>El "papelito" de la fila de siempre, con muescas, línea punteada ámbar como corte y un check adentro.</p>
-  </div>
+  <p class="antetitulo">Logo y slogan</p>
+  <h2 class="titulo-seccion" id="titulo-logo">Un ticket de turno confirmado</h2>
+  <p class="limite-texto">El «papelito» de la fila de siempre, con muescas, línea punteada ámbar como corte y un check adentro.</p>
 
   <div class="logo-grid">
-    <div class="logo-pieza logo-pieza-clara revelar">
+    <div class="logo-pieza">
       <img src="img/logo.webp" alt="Logo completo de TurnoYa con el slogan" width="826" height="187" loading="lazy">
       <span>Logo completo · fondos claros</span>
     </div>
-    <div class="logo-pieza revelar retraso-1">
-      <img src="img/logo-icono.webp" alt="Símbolo índigo de TurnoYa" width="96" height="96" loading="lazy" class="logo-sobre-papel">
-      <span>Símbolo índigo · favicon y navbar</span>
+    <div class="logo-pieza">
+      <img src="img/logo-icono.webp" alt="Símbolo índigo de TurnoYa" width="96" height="96" loading="lazy">
+      <span>Símbolo índigo · favicon y cabecera</span>
     </div>
-    <div class="logo-pieza revelar retraso-2">
+    <div class="logo-pieza logo-pieza-oscura">
       <img src="img/logo-icono-claro.webp" alt="Símbolo blanco de TurnoYa" width="96" height="96" loading="lazy">
       <span>Símbolo blanco · footer y fondos oscuros</span>
     </div>
   </div>
 
-  <ul class="logo-datos revelar">
-    <li><b>Turno<span class="ya-acento">Ya</span></b> en Poppins 700: el "Ya" en ámbar refuerza la inmediatez.</li>
+  <ul class="logo-datos">
+    <li><b>Turno<span class="logo-ya">Ya</span></b> en Poppins 700: el «Ya» en índigo refuerza la inmediatez.</li>
     <li>Todo en <b>WebP</b>: pesa menos que PNG/JPG y conserva la transparencia.</li>
-    <li>Íconos exportados a 128 px aunque se ven a 40 px, para que sean nítidos en pantallas retina.</li>
+    <li>Íconos exportados a 128 px aunque se ven a 44 px, para que sean nítidos en pantallas retina.</li>
   </ul>
 
-  <div class="slogan-grande revelar">
-    <p>Haz la fila <span class="resaltado">sin estar</span> <em>en ella.</em></p>
+  <div class="slogan-caja">
+    <p>Haz la fila sin estar en ella.</p>
     <span>Corto, se dice en un respiro y tiene un juego de palabras fácil de recordar.</span>
   </div>
 </div>
 </section>
 
-<!-- 5. Antes y después -->
-<section class="seccion">
+<!-- 7. Antes y después -->
+<section class="seccion seccion-papel" aria-labelledby="titulo-comparar">
 <div class="container">
-  <p class="eyebrow revelar">Antes y después</p>
-  <h2 class="titulo-seccion revelar">Desliza para <span class="resaltado">comparar</span>.</h2>
+  <p class="antetitulo">Antes y después</p>
+  <h2 class="titulo-seccion" id="titulo-comparar">Desliza para comparar</h2>
 
-  <div class="comparador revelar" id="comparador">
-    <img src="img/capturas/nuevo-index.webp" alt="Inicio con el rediseño actual" width="1366" height="1000" loading="lazy">
+  <div class="comparador" id="comparador">
+    <img src="img/capturas/sobrio-index.webp" alt="Inicio con el rediseño accesible actual" width="1366" height="1000" loading="lazy">
     <div class="comparador-antes">
-      <img src="img/capturas/despues-index.webp" alt="Inicio en la versión anterior" width="1366" height="1000" loading="lazy">
+      <img src="img/capturas/nuevo-index.webp" alt="Inicio en la versión anterior, con stickers y animaciones" width="1366" height="1000" loading="lazy">
     </div>
     <span class="comparador-etiqueta izq">Antes</span>
     <span class="comparador-etiqueta der">Ahora</span>
@@ -234,99 +271,72 @@
     <input type="range" min="0" max="100" value="50" aria-label="Mover para comparar la versión anterior con la actual">
   </div>
 
-  <div class="cambios revelar">
-    <div><span class="cambio-num">48 → 99 px</span><p>El título del inicio ahora es el slogan y crece con la pantalla.</p></div>
-    <div><span class="cambio-num">Frío → cálido</span><p>El fondo pasó de <code>#F7F7FC</code> al papel <code>#FAF6EE</code>.</p></div>
-    <div><span class="cambio-num">Navbar clara</span><p>La navbar ya no es una barra índigo: es transparente sobre el papel.</p></div>
-    <div><span class="cambio-num">5 → 7</span><p>Páginas: se sumaron Turnos en vivo y esta guía de estilo.</p></div>
+  <div class="cambios">
+    <div><span class="cambio-num">16 → 18 px</span><p>Texto base más grande y ningún texto por debajo de 16 px.</p></div>
+    <div><span class="cambio-num">Sin animaciones</span><p>Se quitaron la cinta, los stickers, la burbuja, el sello giratorio y las apariciones al hacer scroll.</p></div>
+    <div><span class="cambio-num">Barra nueva</span><p>Tamaño del texto y alto contraste, como en los portales GOV.CO.</p></div>
+    <div><span class="cambio-num">Menú claro</span><p>Franja índigo con la página actual marcada y migas de pan.</p></div>
   </div>
 </div>
 </section>
 
-<!-- 6. Rediseño -->
-<section class="seccion seccion-borde">
-<div class="container">
-  <p class="eyebrow revelar">Rediseño editorial</p>
-  <h2 class="titulo-seccion revelar">Misma identidad, <span class="resaltado">nueva</span> cara.</h2>
-  <div class="bento">
-    <div class="funcion funcion-papel funcion-borde revelar">
-      <span class="funcion-num">01</span>
-      <span class="funcion-icono"><i class="material-icons" aria-hidden="true">description</i></span>
-      <div><h3>Fondo papel</h3><p>Más cálido y cercano; combina con el ámbar.</p></div>
-    </div>
-    <div class="funcion funcion-indigo revelar retraso-1">
-      <span class="funcion-num">02</span>
-      <span class="funcion-icono"><i class="material-icons" aria-hidden="true">format_size</i></span>
-      <div><h3>Títulos grandes y fluidos</h3><p>Crecen con la pantalla y se achican en el celular.</p></div>
-    </div>
-    <div class="funcion funcion-durazno revelar retraso-2">
-      <span class="funcion-num">03</span>
-      <span class="funcion-icono"><i class="material-icons" aria-hidden="true">auto_awesome</i></span>
-      <div><h3>Stickers y burbuja</h3><p>Le dan personalidad sin tapar el contenido.</p></div>
-    </div>
-    <div class="funcion funcion-lavanda ancha revelar">
-      <span class="funcion-num">04</span>
-      <span class="funcion-icono"><i class="material-icons" aria-hidden="true">animation</i></span>
-      <div><h3>Movimiento</h3><p>Cinta, aparición al hacer scroll y conteo del progreso. Se apaga si el usuario pide menos movimiento.</p></div>
-    </div>
-    <div class="funcion funcion-menta ancha revelar retraso-1">
-      <span class="funcion-num">05</span>
-      <span class="funcion-icono"><i class="material-icons" aria-hidden="true">confirmation_number</i></span>
-      <div><h3>Color por entidad</h3><p>En Turnos cada entidad tiene sigla y color de la paleta: un turno se reconoce como <b>HC</b> A012.</p></div>
-    </div>
-  </div>
-</div>
-</section>
-
-<section class="cta">
-  <span class="sticker sticker-estrella" aria-hidden="true"><span>¡Ya!</span></span>
+<section class="cta" aria-labelledby="titulo-cta">
   <div class="container">
-    <h2 class="revelar">Todo vive en <span class="resaltado">un solo</span> lugar.</h2>
-    <p class="cta-texto revelar">Colores y tamaños son variables CSS al inicio de <code>style.css</code>: se cambian una vez y se aplican a todo el sitio.</p>
-    <div class="hero-acciones revelar">
-      <a class="btn btn-large waves-effect waves-light" href="turnos.html">Verlo en Turnos<i class="material-icons right" aria-hidden="true">arrow_forward</i></a>
-      <a class="btn-flat waves-effect" href="index.html">Ir al inicio</a>
-    </div>
-  </div>
-</section>
-</main>
-<footer class="page-footer">
-  <div class="container">
-    <div class="row">
-      <div class="col l6 s12">
-        <div class="footer-logo"><img src="img/logo-icono-claro.webp" alt="" width="36" height="36"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span></div>
-        <p class="slogan-footer">Haz la fila <span>sin estar en ella.</span></p>
-        <p class="grey-text text-lighten-3">Sistema virtual de turnos y filas. Proyecto Integrador I, Ingeniería de Sistemas.</p>
+    <div class="cta-caja">
+      <div>
+        <h2 id="titulo-cta">Todo vive en un solo lugar</h2>
+        <p>Colores y tamaños son variables CSS al inicio de <code>style.css</code>: se cambian una vez y se aplican a todo el sitio.</p>
       </div>
-      <div class="col l3 offset-l1 s6">
-        <h5>Explora</h5>
+      <div class="acciones">
+        <a class="btn btn-large" href="turnos.html">Verlo en Turnos<i class="material-icons" aria-hidden="true">arrow_forward</i></a>
+        <a class="btn-flat" href="index.html">Ir al inicio</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Avisos para lectores de pantalla -->
+<div id="aviso-lector" class="solo-lector" aria-live="assertive" aria-atomic="true"></div>
+</main>
+<footer class="pie">
+  <div class="container">
+    <div class="pie-grid">
+      <div>
+        <div class="footer-logo"><img src="img/logo-icono-claro.webp" alt="" width="36" height="36"><span class="logo-texto">Turno<span class="logo-ya">Ya</span></span></div>
+        <p class="slogan-footer">Haz la fila sin estar en ella.</p>
+        <p>Sistema virtual de turnos y filas. Proyecto Integrador I, Ingeniería de Sistemas.</p>
+      </div>
+      <div role="navigation" aria-label="Explora">
+        <h2 class="pie-titulo">Explora</h2>
         <ul>
           <li><a href="index.html">Inicio</a></li>
-          <li><a href="turnos.html">Turnos en vivo</a></li>
+          <li><a href="turnos.html">Pedir un turno</a></li>
           <li><a href="nosotros.html">Nosotros</a></li>
           <li><a href="objetivos.html">Objetivos</a></li>
         </ul>
       </div>
-      <div class="col l2 s6">
-        <h5>Proyecto</h5>
+      <div role="navigation" aria-label="Proyecto">
+        <h2 class="pie-titulo">Proyecto</h2>
         <ul>
           <li><a href="avances.html">Avances</a></li>
           <li><a href="contacto.html">Contacto</a></li>
-          <li><a href="estilo.html">Estilo</a></li>
+          <li><a href="estilo.html">Guía visual</a></li>
+          <li><a href="accesibilidad.html">Pruebas de accesibilidad</a></li>
+          <li><a href="admin.html">Panel de atención</a></li>
         </ul>
+      </div>
+      <div>
+        <h2 class="pie-titulo">Accesibilidad</h2>
+        <p>Puedes agrandar el texto y activar el alto contraste desde la barra superior. El sitio no usa animaciones y se puede recorrer con el teclado.</p>
       </div>
     </div>
   </div>
-  <div class="marca-gigante" aria-hidden="true">Turno<span>Ya</span></div>
-  <div class="footer-copyright">
-    <div class="container">
-      © 2026 Grupo TurnoYa · Universidad del Valle, Sede Tuluá.
-    </div>
+  <div class="pie-copyright">
+    <div class="container">© 2026 Grupo TurnoYa · Universidad del Valle, Sede Tuluá.</div>
   </div>
 </footer>
 <!-- Materialize JS (CDN) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
 <!-- JavaScript propio -->
-<script src="js/main.js?v=20261124"></script>
+<script src="js/main.js?v=20261201"></script>
 </body>
 </html>
